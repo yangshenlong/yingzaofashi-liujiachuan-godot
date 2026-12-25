@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.1.0",
+  "frozen_date": "2026-12-20",
+  "title": "《营造法式》六架椽屋厅堂大木作十步营造装配有向无环图（DAG）",
+  "cidoc_crm_alignment": {
+    "activity_class": "E7_Activity",
+    "precedence_property": "P120_occurs_before (domain alias: precedes_in_assembly)",
+    "support_property": "supports",
+    "interlock_property": "intersects_with / ties_together"
+  },
+  "dag_topology_properties": {
+    "node_count": 10,
+    "edge_count": 14,
+    "adjacent_chain_edge_count": 9,
+    "transitive_support_edge_count": 5,
+    "transitive_shortcut_edges": [
+      ["STEP_03_Columns_LanE_Chuan", "STEP_05_Lower_Main_Beams"],
+      ["STEP_05_Lower_Main_Beams", "STEP_07_PingLiang_ZhongPingTuan"],
+      ["STEP_04_Puzuo_Assembly", "STEP_09_LiaoYanFang_JiaoLiang_NiuJiTuan"],
+      ["STEP_06_TuoFeng_XiaPingTuan", "STEP_09_LiaoYanFang_JiaoLiang_NiuJiTuan"],
+      ["STEP_07_PingLiang_ZhongPingTuan", "STEP_09_LiaoYanFang_JiaoLiang_NiuJiTuan"]
+    ],
+    "unique_topological_order_count": 1,
+    "max_antichain_width": 1,
+    "sequencing_semantics_note": "本宏观十步工序图由9条相邻顺序主链边（STEP_01→…→STEP_10）与5条跨步重力承托传递冗余边组成，传递归约后仅存在唯一1种合法拓扑排序（非并行分叉施工图）。5条跨步边用于在沙盒自由试错中显式揭示多重重力承托前置依赖，且须与古代现场分缝/分段并发施工组织严格区分。"
+  },
+  "cross_step_shared_components": {
+    "TuoFeng": {"primary_step": 6, "all_steps": [6, 7], "note": "STEP_06 承下平槫；STEP_07 承平梁下矮支承（三维模型中平梁下矮支承统一归 TuoFeng，ShuZhu 专指 STEP_08 屋脊蜀柱）"},
+    "ShuZhu": {"primary_step": 8, "all_steps": [8], "note": "仅用于 STEP_08 平梁上脊槫蜀柱，与三维 .glb 实例步骤完全一致"},
+    "LuDou": {"primary_step": 4, "all_steps": [4, 8], "note": "主步骤为 STEP_04 外檐铺作，并在 STEP_08 脊槫蜀柱顶复现"},
+    "JiaoHuDou": {"primary_step": 4, "all_steps": [4, 6, 7], "note": "主步骤为 STEP_04 外檐铺作，并在 STEP_06 下平槫驼峰顶与 STEP_07 中平槫平梁端复现"},
+    "TuoJiao": {"primary_step": 6, "all_steps": [6, 7], "note": "中下平槫缝斜撑抱槫"},
+    "PanJian": {"primary_step": 6, "all_steps": [6, 7, 8], "note": "下平槫、中平槫、脊槫三道槫位通贯复用"},
+    "TiMu": {"primary_step": 6, "all_steps": [6, 7, 8], "note": "下平槫、中平槫、脊槫三道槫位通贯复用"}
+  },
+  "variants_supported": ["V1", "V2", "V3", "V2_P5"],
+  "steps": [
+    {
+      "step_no": 1,
+      "step_id": "STEP_01_DianCaoJia",
+      "ku_id": "L4_S01",
+      "zh_name": "平壁点草架定侧样与丈尺放样",
+      "en_name": "Full-Scale Cross-Section Layout (Dian Caojia)",
+      "prerequisites": [],
+      "subsystem": "SUB0_Planning",
+      "component_codes": [],
+      "paradata_level": "A",
+      "primary_text_ref": "卷五《举折》：先以尺为丈，以寸为尺，以分为寸……侧画所建之屋于平正壁上，定其举之峻慢，折之圜和，然后可见屋内梁柱之高下，卯眼之远近。（今俗谓之定侧样，亦曰点草架。）",
+      "structural_role": "在动木前通过1:10壁面放样锁定橑檐方心跨度L、㼧瓦举高H=0.27L、一/二缝折高及三种侧样屋内柱实高与卯眼坐标，是全部后续木作下料与装配的几何母本。",
+      "gravity_support_constraints": "无物理悬空构件；为全部实体构件提供绝对高程与卯眼定位基准。",
+      "illegal_action_feedback": "尚未完成“点草架（定侧样）”放样即直接加工或立柱，将导致屋内柱实高与梁栿卯眼错位，违背《营造法式》卷五“然后可见屋内梁柱之高下，卯眼之远近”的法定工序。",
+      "variant_notes": {
+        "V1": "锁定中柱（分心柱）y=0、实高413.33分°及前后三椽栿对接卯口。",
+        "V2": "锁定前内柱y=-125分°、实高413.33分°及乳栿/四椽栿不等跨对接卯口。",
+        "V3": "锁定前内柱413.33分°（y=-125）与后内柱385.66分°（y=+250）两级内柱实高。",
+        "V2_P5": "因五铺作外檐出两跳（60分°），跨度增至870分°、举高增至234.90分°，前内柱须同步放样加高至448.91分°并标定牛脊槫与挑斡定位线。"
+      }
+    },
+    {
+      "step_no": 2,
+      "step_id": "STEP_02_ZhuChu_DiFu",
+      "ku_id": "L4_S02",
+      "zh_name": "抄平定柱础与安设地栿",
+      "en_name": "Leveling Plinths (ZhuChu) & Ground Sill Beams (DiFu)",
+      "prerequisites": ["STEP_01_DianCaoJia"],
+      "subsystem": "SUB1_ColumnFrame",
+      "component_codes": ["ZhuChu", "DiFu"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷三《柱础》：其方倍柱之径……每方一尺，覆盆高一寸；卷五《阑额》：凡地栿，广加材二分至三分，厚取广三分之二，至角出柱一材。",
+      "structural_role": "按柱脚侧脚外移墨心（正面每尺一分、侧面八厘）抄平就位石质柱础，并于柱脚间安设地栿拉结底部地盘，构成全屋竖向荷载落地基底。",
+      "gravity_support_constraints": "直接坐落于台基顶面（Z=0）；为步骤3全部檐柱与屋内柱提供水平承压支座。",
+      "illegal_action_feedback": "柱础与地栿尚未抄平就位即强行立柱，柱脚缺乏石础防潮承压与侧脚十字墨心定位，将引发柱底沉降偏斜与受潮糟朽。",
+      "variant_notes": {
+        "V1": "布设12组柱础（4缝×3柱：前檐、分心中柱、后檐）。",
+        "V2": "布设12组柱础（4缝×3柱：前檐、前内柱y=-125、后檐）。",
+        "V3": "布设16组柱础（4缝×4柱：前檐、前内柱y=-125、后内柱y=+250、后檐）。",
+        "V2_P5": "与V2共用完全相同的12组台基柱础地盘，体现四/五铺作同地盘演化特征。"
+      }
+    },
+    {
+      "step_no": 3,
+      "step_id": "STEP_03_Columns_LanE_Chuan",
+      "ku_id": "L4_S03",
+      "zh_name": "立檐柱与屋内柱（校生起侧脚）、安阑额由额普拍方与贯顺栿串",
+      "en_name": "Erecting Columns (with Shengqi & Cejiao) and Tying Tie-Beams",
+      "prerequisites": ["STEP_02_ZhuChu_DiFu"],
+      "subsystem": "SUB1_ColumnFrame",
+      "component_codes": ["YanZhu", "NeiZhu", "LanE", "YouE", "ChuoMuFang", "PuPaiFang", "WuNeiE", "ShunFuChuan"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷五《柱》：厅堂柱径两材一栔……三间生高二寸……每屋正面每一尺侧脚一分，侧面八厘；卷五《阑额》：广加材一倍，入柱卯减厚之半；卷五《侏儒柱》后：凡顺栿串并出柱作丁头栱。",
+      "structural_role": "立起全部檐柱与随举势升高的屋内柱，以阑额、由额、绰幕方、普拍方（Level C宋金实践）和屋内额实现面阔方向拉结，以顺栿串实现进深方向檐柱—内柱锁合，形成稳定空间柱网框架。",
+      "gravity_support_constraints": "立柱坐于STEP_02柱础覆盆顶面；阑额、屋内额与顺栿串须与立柱同步穿卯就位，构成后续铺作与主梁的刚性水平承托圈。",
+      "illegal_action_feedback": "立柱尚未站立并经阑额、顺栿串纵横拉结锁合，严禁直接安放柱头/补间铺作或吊装大梁——否则立柱将因缺乏侧向约束而失稳倾覆，且补间铺作在无阑额/普拍方承托下处于违规悬空状态。",
+      "variant_notes": {
+        "V1": "中柱y=0立高413.33分°，前后顺栿串贯通檐柱与分心柱。",
+        "V2": "前内柱y=-125立高413.33分°，顺栿串位于前乳栿下方拉结前檐柱与前内柱。",
+        "V3": "前内柱413.33分°、后内柱385.66分°分两级立起，前后顺栿串拉结四柱列。",
+        "V2_P5": "前内柱随五铺作举折联动增高至448.91分°，外檐阑额上置普拍方承托五铺作柱头与补间铺作。"
+      }
+    },
+    {
+      "step_no": 4,
+      "step_id": "STEP_04_Puzuo_Assembly",
+      "ku_id": "L4_S04",
+      "zh_name": "攒装外檐柱头铺作、补间铺作与转角铺作",
+      "en_name": "Assembling Column-Head, Intercolumnar & Corner Bracket Sets (Puzuo)",
+      "prerequisites": ["STEP_03_Columns_LanE_Chuan"],
+      "subsystem": "SUB2_Puzuo",
+      "component_codes": ["LuDou", "JiaoHuDou", "QiXinDou", "SanDou", "HuaGong", "NiDaoGong", "GuaZiGong", "ManGong", "LingGong", "ShuaTou", "ChenFangTou", "XiaAng", "HuaTouZi", "AngShuan", "TiaoWo"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷四《总铺作次序》：出一跳谓之四铺作，出两跳谓之五铺作；卷四《飞昂》：若从下第一昂……以华头子承之……五铺作昂栓于第二跳上用之；屋内彻上明造即用挑斡。",
+      "structural_role": "在檐柱顶覆盆与阑额/普拍方上由下而上逐层攒装栌枓、泥道栱、华栱、交互枓、（P5增设瓜子栱/下昂/华头子/昂栓/补间挑斡）、令栱、齐心枓与散枓，完成由柱网层向屋盖深出檐过渡的悬挑支座。",
+      "gravity_support_constraints": "柱头铺作栌枓坐于檐柱覆盆顶面，补间铺作坐于阑额/普拍方之上；铺作未攒装到位前，外檐主梁首与橑檐方无处落位。",
+      "illegal_action_feedback": "铺作（含柱头栌枓、华栱、交互枓及P5下昂）尚未完成攒装即试图架设乳栿、四椽栿或橑檐方，将导致梁首无枓口承坐、下昂缺华头子/昂栓锁固，严重违背大木自下而上的重力承托传递次序。",
+      "variant_notes": {
+        "V1": "全檐严守四铺作单抄（单栱计心，出跳30分°，总高84分°），不用瓜子栱与下昂。",
+        "V2": "同V1，基准态严守四铺作单抄。",
+        "V3": "同V1，基准态严守四铺作单抄。",
+        "V2_P5": "升级为五铺作单抄单下昂（重栱计心，出两跳60分°，总高105分°），增设瓜子栱、下昂、华头子、第二跳昂栓，并预置柱头下昂尾待梁栿压固及补间挑斡斜上至下平槫线（Level B/C）。"
+      }
+    },
+    {
+      "step_no": 5,
+      "step_id": "STEP_05_Lower_Main_Beams",
+      "ku_id": "L4_S05",
+      "zh_name": "吊装底层主梁栿并就位于柱头铺作与内柱支座",
+      "en_name": "Hoisting Lower Primary Beams (RuFu / SanChuanFu / SiChuanFu / ZhaQian)",
+      "prerequisites": ["STEP_03_Columns_LanE_Chuan", "STEP_04_Puzuo_Assembly"],
+      "subsystem": "SUB3_BeamFrame",
+      "component_codes": ["RuFu", "SanChuanFu", "SiChuanFu", "ZhaQian"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷五《梁·造月梁之制》：乳栿、三椽栿各广四十二分，四椽栿广五十分，劄牵广三十五分；梁首不以大小，从下高二十一分；卷四《飞昂》：如当柱头，即以草栿或丁栿压之。",
+      "structural_role": "将进深方向底层主梁栿吊装就位：外端梁首落于柱头铺作交互枓/耍头层（P5中主梁基准底面位于z_rel=75.00分°，经柱头栿压承接垫块与理想21.84°下昂后尾72.04分°实现柱头栿压承压衔接），内端接连屋内柱身并与对侧主梁对接，承担全屋下部抬梁主要荷载。",
+      "gravity_support_constraints": "外端由STEP_04柱头铺作承托，内端由STEP_03屋内柱与顺栿串承托；是步骤6驼峰与步骤7中层平梁的必备荷载下传载体。",
+      "illegal_action_feedback": "底层主梁栿（乳栿/三椽栿/四椽栿/劄牵）尚未架设并就位于柱头铺作与内柱支座，绝不可在其上方预先放置驼峰、下平槫或平梁——构件将完全失去竖向承托而悬空失稳。",
+      "variant_notes": {
+        "V1": "对称架设前三椽栿（轴跨375分°、扣柱径净跨339分°，月梁广42分°）与后三椽栿（同），于分心柱中段对接。",
+        "V2": "非对称架设前乳栿（轴跨250分°/净跨214分°，月梁广42分°）与后四椽栿（轴跨500分°/净跨464分°，月梁广50分°），于前内柱对接。",
+        "V3": "三段架设前乳栿（250/214分°，42分°）、中三椽栿（375/339分°，42分°）与后劄牵（125/89分°，35分°）。",
+        "V2_P5": "前乳栿与后四椽栿基准底面抬升至z_rel=75.00分°（高出理想21.84°下昂柱心顶背72.04分°计2.96分°=36.89mm），经柱头栿压承接垫块（Level C）与下昂尾实接。"
+      }
+    },
+    {
+      "step_no": 6,
+      "step_id": "STEP_06_TuoFeng_XiaPingTuan",
+      "ku_id": "L4_S06",
+      "zh_name": "安设下层驼峰、托脚、下平槫襻间替木与下平槫",
+      "en_name": "Installing Lower TuoFeng, TuoJiao, PanJian, TiMu & XiaPingTuan",
+      "prerequisites": ["STEP_05_Lower_Main_Beams"],
+      "subsystem": "SUB3_BeamFrame",
+      "component_codes": ["TuoFeng", "JiaoHuDou", "TuoJiao", "PanJian", "TiMu", "XiaPingTuan"],
+      "paradata_level": "B",
+      "primary_text_ref": "卷五《梁》：梁头相叠处须随举势高下用驼峰，长加高一倍，厚一材；卷五《侏儒柱》：中下平槫缝于梁首向里斜安托脚……枓上安随间襻间；卷五《柎》：替木高十二分厚十分。",
+      "structural_role": "在底层主梁背上（y=±250分°处，V3后侧则直接在后内柱顶栌枓上）安放驼峰、交互枓、随间襻间与替木，架通前后下平槫并斜安托脚，实现四道横向间缝在屋架下层的纵向连结。",
+      "gravity_support_constraints": "坐落于STEP_05底层主梁背（及V3后内柱顶）；在V2_P5中，补间挑斡斜上尾端（122.14分°）经4.00分°挑斡承枓垫木（Level C）抵承下平槫下交互枓底面（126.14分°）。",
+      "illegal_action_feedback": "尚未在主梁背安设驼峰、襻间、替木与下平槫（或未就位底层主梁）即尝试铺椽或安装上层屋面，将导致下平槫悬空或各缝梁架缺乏纵向襻间/槫拉结而侧倾。",
+      "variant_notes": {
+        "V1": "前后三椽栿背上各置高16.66分°驼峰承下平槫。",
+        "V2": "前乳栿背置高16.66分°驼峰，后四椽栿背置高8.66分°低驼峰承下平槫。",
+        "V3": "前乳栿背置16.66分°驼峰；后下平槫直接落于后内柱（实高385.66分°）柱头栌枓+襻间+替木之上，无需后驼峰。",
+        "V2_P5": "前乳栿背置9.14分°驼峰，后四椽栿背置1.14分°隐枓垫（14.19mm，实体必建防悬空）承下平槫；补间挑斡尾端经4.00分°挑斡承枓垫木（斜率无关叠厚恒等差，Level C）抵承下平槫下交互枓底。"
+      }
+    },
+    {
+      "step_no": 7,
+      "step_id": "STEP_07_PingLiang_ZhongPingTuan",
+      "ku_id": "L4_S07",
+      "zh_name": "叠架平梁下驼峰支承、架设平梁及中平槫襻间替木体系",
+      "en_name": "Installing PingLiang, Lower Supporting TuoFeng & ZhongPingTuan System",
+      "prerequisites": ["STEP_05_Lower_Main_Beams", "STEP_06_TuoFeng_XiaPingTuan"],
+      "subsystem": "SUB3_BeamFrame",
+      "component_codes": ["PingLiang", "TuoFeng", "JiaoHuDou", "TuoJiao", "PanJian", "TiMu", "ZhongPingTuan"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷五《梁》：若平梁，四椽、六椽上用者，其广三十五分……上背下䫜皆以四瓣卷杀；卷五《侏儒柱》：托脚从上梁角过，抱槫出卯，以托向上槫缝。",
+      "structural_role": "在底层主梁背与内柱顶栌枓之上架设跨两椽的平梁（y=-125..+125），于平梁两端安设交互枓、襻间、替木与前后中平槫，并由下层梁首斜安托脚上抱中平槫，完成屋架中层抬梁闭环（平梁下底层梁背矮支承在三维资产中统一归入TuoFeng，ShuZhu专用于步骤8屋脊蜀柱）。",
+      "gravity_support_constraints": "平梁支承于内柱柱头栌枓（V1分心柱中支、V2/V3/V2_P5前内柱前支）与底层主梁背上之平梁下驼峰支承；未安平梁前，严禁架设屋脊蜀柱、叉手与脊槫。",
+      "illegal_action_feedback": "平梁及中平槫尚未安装就位，屋脊蜀柱与叉手无下方支承基座，强行安装脊槫属于严重重力悬空违规！",
+      "variant_notes": {
+        "V1": "平梁中部由分心柱柱头栌枓托举，两端由前后三椽栿背上50.33分°平梁下驼峰支承。",
+        "V2": "平梁前端由前内柱柱头栌枓承托，后端由四椽栿背上42.33分°平梁下驼峰支承。",
+        "V3": "平梁前端由前内柱承托，后端由中三椽栿背上50.33分°平梁下驼峰支承。",
+        "V2_P5": "平梁随举折抬升至z_rel=160.91..195.91分°，前端坐于448.91分°前内柱顶栌枓，后端由四椽栿背上35.91分°平梁下驼峰支承。"
+      }
+    },
+    {
+      "step_no": 8,
+      "step_id": "STEP_08_Ridge_Truss_JiTuan",
+      "ku_id": "L4_S08",
+      "zh_name": "立平梁蜀柱与叉手、安丁华抹颏栱、贯顺脊串并上架脊槫",
+      "en_name": "Erecting Ridge ShuZhu, ChaShou, DingHuaMoKeGong, ShunJiChuan & JiTuan",
+      "prerequisites": ["STEP_07_PingLiang_ZhongPingTuan"],
+      "subsystem": "SUB3_BeamFrame",
+      "component_codes": ["ShuZhu", "LuDou", "ChaShou", "DingHuaMoKeGong", "ShunJiChuan", "PanJian", "TiMu", "JiTuan"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷五《侏儒柱》：造蜀柱之制，于平梁上，长随举势高下……两面各顺平栿随举势斜安叉手……叉手上角内安栱两面出耍头者，谓之丁华抹颏栱……于蜀柱中心安顺脊串，隔间用之。",
+      "structural_role": "在平梁正中立蜀柱（下设合㭼），顶安栌枓，两侧斜安八字形叉手夹托脊槫，上角安丁华抹颏栱、随间襻间与替木，于蜀柱腰部贯穿顺脊串拉结各缝，最后上架脊槫合龙，形成稳定的屋脊空间三角桁架。",
+      "gravity_support_constraints": "蜀柱与叉手下脚坐于STEP_07平梁之上；脊槫坐于蜀柱顶栌枓/襻间/替木及叉手上口，合龙全屋主体排架。",
+      "illegal_action_feedback": "平梁上蜀柱、叉手与顺脊串尚未组装锁合即企图安放脊槫或上屋椽，屋脊缺乏竖向托举与纵向抗倾覆拉结，违背宋式彻上明造屋脊三角稳定机制。",
+      "variant_notes": {
+        "V1": "平梁上蜀柱净高89.37分°（3.575尺/1.115m），脊槫背绝对标高7.67146m（六等材）。",
+        "V2": "同V1（均四铺作P4基准态），平梁上蜀柱净高89.37分°。",
+        "V3": "同V1，平梁上蜀柱净高89.37分°。",
+        "V2_P5": "因五铺作举折耦合增量（ΔH=+202.18mm、ΔP=+262.08mm，合计ΔZ_脊=+464.26mm），平梁上蜀柱净高增至90.99分°（3.640尺/1.136m），脊槫背绝对标高抬升至8.13571m。"
+      }
+    },
+    {
+      "step_no": 9,
+      "step_id": "STEP_09_LiaoYanFang_JiaoLiang_NiuJiTuan",
+      "ku_id": "L4_S09",
+      "zh_name": "布设橑檐方、转角阳马角梁、梢间生头木（及P5牛脊槫与矮柱）",
+      "en_name": "Placing LiaoYanFang, Corner Beams (YangMa), ShengTouMu & P5 NiuJiTuan",
+      "prerequisites": ["STEP_04_Puzuo_Assembly", "STEP_06_TuoFeng_XiaPingTuan", "STEP_07_PingLiang_ZhongPingTuan", "STEP_08_Ridge_Truss_JiTuan"],
+      "subsystem": "SUB4_RoofFrame",
+      "component_codes": ["LiaoYanFang", "ShengTouMu", "DaJiaoLiang", "ZiJiaoLiang", "YinJiaoLiang", "NiuJiTuan", "NiuJiAiZhu"],
+      "paradata_level": "B",
+      "primary_text_ref": "卷五《栋》：凡橑檐方当心间之广加材一倍，厚十分……两头梢间槫背上并安生头木……凡下昂作，第一跳心之上用槫承椽，谓之牛脊槫，下用矮柱敦㮇；卷五《阳马》：造角梁之制。",
+      "structural_role": "在外檐铺作最外跳令栱上安放通长橑檐方（P5同时于第一跳心安设牛脊矮柱与牛脊槫），于两梢间槫背垫置生头木使角部生势圜和，并于转角安设大角梁、子角梁与隐角梁，完备全部屋面承椽支承线。",
+      "gravity_support_constraints": "橑檐方坐于STEP_04铺作最外跳齐心枓/散枓；生头木与角梁跨搭于各道已就位之槫背（STEP_06/07/08）与橑檐方；P5牛脊槫经牛脊矮柱坐于第一跳昂背/罗汉方。",
+      "illegal_action_feedback": "橑檐方、角梁、生头木（及五铺作之牛脊槫）尚未完全就位即开始铺钉屋椽，檐椽与翼角椽外端将悬空无依，且角部生起曲线无法顺接。",
+      "variant_notes": {
+        "V1": "四铺作不设牛脊槫，檐椽自下平槫直披至橑檐方（y=±405分°）。",
+        "V2": "同V1，四铺作不设牛脊槫。",
+        "V3": "同V1，四铺作不设牛脊槫。",
+        "V2_P5": "在第一跳心（y=±405分°）增设承牛脊垫方（60.02→75.00分°，Level C）、牛脊矮柱（75.00→99.02分°，高24.02分°，Level C）与牛脊槫（径18分°，槫背标高5.35420m），协同橑檐方（y=±435分°）分担深出跳檐椽荷载。"
+      }
+    },
+    {
+      "step_no": 10,
+      "step_id": "STEP_10_Chuan_FeiZi_RoofBoundary",
+      "ku_id": "L4_S10",
+      "zh_name": "自下而上斜批搭钉各架椽、安飞子及铺设望版瓦作边界",
+      "en_name": "Fixing Rafters (Chuan), Flying Rafters (FeiZi), Roof Boarding & Tile Boundary",
+      "prerequisites": ["STEP_09_LiaoYanFang_JiaoLiang_NiuJiTuan"],
+      "subsystem": "SUB4_RoofFrame",
+      "component_codes": ["Chuan", "FeiZi", "WangBan", "RoofBoundary"],
+      "paradata_level": "A",
+      "primary_text_ref": "卷五《椽》：厅堂椽径七分至八分，每槫上为缝斜批相搭钉之，布椽厅堂广八寸五分至八寸；卷五《檐》：檐外别加飞檐，每檐一尺出飞子六寸；卷五《抟风版》：广两材至三材，六椽屋出三尺五寸至四尺。",
+      "structural_role": "按厅堂椽距8.0寸（并披露卷五《椽》通行电子本“令一间当间心”与现代释读“一椽当间心”异文，1925陶湘本原刻字形待亲核）自檐口向上逐架铺钉檐椽、中架椽、上架椽（各槫背斜批相搭钉之，形成21.37°→28.78°→35.56°三折屋坡），外挑加钉三瓣卷杀飞子，最后铺设望版与瓦作边界（表达维度示意退隐）及悬山出际抟风版边界，完成六架椽屋全部大木营造。",
+      "gravity_support_constraints": "椽木必须以STEP_06/07/08/09全部槫与橑檐方（及P5牛脊槫）为下支承点；望版与瓦作边界依附于椽背之上。",
+      "illegal_action_feedback": "屋面椽木、飞子与望版须在全部槫与橑檐方就位后方可铺钉；提前铺设屋面基层将造成无支承悬空并阻挡内部大木构件吊装空间。",
+      "variant_notes": {
+        "V1": "六架椽折坡：上架35.56°、中架28.78°、下架21.37°；山面出际90分°（3.60尺）。",
+        "V2": "与V1共用完全相同的四铺作屋面举折几何与布椽规律。",
+        "V3": "与V1共用完全相同的四铺作屋面举折几何与布椽规律。",
+        "V2_P5": "五铺作举折后屋面三段坡度联动调整为36.05°→29.17°→21.84°，檐椽跨越下平槫—牛脊槫—橑檐方三点共线贴合。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Normalize text files
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Godot source & config
+*.gd text diff=python
+*.gdshader text
+*.tscn text
+*.tres text
+*.godot text
+*.import text
+*.uid text
+*.cfg text
+*.json text
+*.md text
+*.cff text
+*.svg text
+
+# Binary assets
+*.glb binary
+*.gltf text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff2 binary

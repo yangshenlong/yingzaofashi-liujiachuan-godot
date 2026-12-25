@@ -1,0 +1,546 @@
+{
+  "schema_version": "1.0.0",
+  "description": "《营造法式》六架椽屋全量 54 项构件（52 类实模 + 2 项概念卡）深度教学讲解与邻接拓扑底座（严格不修改 liujiachuan_params.json 冻结真值）",
+  "details": {
+    "ZhuChu": {
+      "structural_role": "承受上部檐柱与屋内柱传递的全部竖向轴压荷载，将其扩散至台基夯土，并隔绝地面潮气防止柱脚糟朽。",
+      "construction_method": "依卷三《柱础》“其方倍柱之径”，础方取柱径两倍（72分°×72分°），表面做覆盆素模（雕饰花纹按表达近似简化），每方一尺覆盆高一寸。",
+      "section_summary": "第六等材（1分°=12.48 mm）：方宽 72×72 分°（898.56×898.56 mm），露明高 12 分°（149.76 mm），覆盆高 7.2 分°（89.86 mm）。",
+      "placement_rule": "V1/V2/V2_P5 布设 12 组（4 缝×3 柱），V3 布设 16 组（4 缝×4 柱）；柱脚十字墨心须按正面 1%、侧面 0.8% 侧脚定位。",
+      "upper_contacts": ["YanZhu", "NeiZhu"],
+      "lower_contacts": [],
+      "lateral_contacts": ["DiFu"],
+      "evidence_boundary_note": "复原依据 A（卷三《柱础》）；表达保真度近似（仰覆莲瓣雕饰素模化）。"
+    },
+    "YanZhu": {
+      "structural_role": "外檐主要竖向承重构件，承托柱头铺作及底层梁首荷载，并通过侧脚与生起维持整体木构架抗侧稳定性。",
+      "construction_method": "卷五《柱》规定厅堂柱径“两材一栔”（36分°），柱身三分做梭柱卷杀，顶紧杀覆盆与栌枓底相副；正面每尺侧脚 1 分，侧面每尺侧脚 8 厘。",
+      "section_summary": "第六等材：柱径 36 分°（449.28 mm），平柱高 300 分°（3744.00 mm）；三间角柱生起固定 2 宋寸（62.40 mm），实高 3806.40 mm。",
+      "placement_rule": "四套方案外檐均设前、后各 4 根檐柱（共 8 根）；角柱生高 2 寸属绝对丈尺规则，不可随材等直接乘 1.10。",
+      "upper_contacts": ["LuDou"],
+      "lower_contacts": ["ZhuChu"],
+      "lateral_contacts": ["DiFu", "LanE", "YouE", "ChuoMuFang", "ShunFuChuan"],
+      "evidence_boundary_note": "复原依据 A（卷五《柱》）；表达保真度近似（梭柱曲线分段平滑近似）。清式易混：清称“檐柱/老檐柱”，但无宋式严格侧脚与生起规定。"
+    },
+    "NeiZhu": {
+      "structural_role": "承受屋架内部双栿对接端与平梁支座荷载，直接决定六架椽厅堂的室内进深净跨分布。",
+      "construction_method": "随卷五“点草架”举折势确定实高（以下檐柱为则），柱径同檐柱 36 分°，顶部承接栌枓或直接对接主梁、平梁。",
+      "section_summary": "第六等材：柱径 36 分°（449.28 mm）；V1 中柱与 V2 前内柱实高 413.33 分°（5158.36 mm）；V3 后内柱 385.66 分°（4813.04 mm）；V2_P5 前内柱联动增至 448.91 分°（5602.40 mm）。",
+      "placement_rule": "V1 居中（y=0）；V2/V2_P5 前移（y=-125 分°）形成 2+4 移柱扩跨；V3 设前、后两列内柱（y=-125、+250 分°）形成 2+3+1 四柱。",
+      "upper_contacts": ["LuDou", "RuFu", "SanChuanFu", "SiChuanFu", "ZhaQian", "PingLiang"],
+      "lower_contacts": ["ZhuChu"],
+      "lateral_contacts": ["DiFu", "WuNeiE", "ShunFuChuan"],
+      "evidence_boundary_note": "复原依据 A（卷五《柱》、卷三十一侧样）；注：卷三十一未单列宋金遗构常见的“前后乳栿用四柱(2+2+2)”。"
+    },
+    "LanE": {
+      "structural_role": "外檐面阔方向核心拉结与水平承托构件，锁合相邻檐柱并共同承托补间铺作（经普拍方或直接坐枓）。",
+      "construction_method": "卷五《阑额》定广加材一倍（30分°）、厚减广三分之一（20分°），入柱卯减厚之半，两肩四瓣卷杀。",
+      "section_summary": "第六等材：30×20 分°（374.40×249.60 mm），无补间铺作时厚减为广之半（15 分°）。",
+      "placement_rule": "贯通前后檐各开间柱顶下方；四套方案均有配置，V2_P5 上承普拍方与五铺作补间铺作。",
+      "upper_contacts": ["PuPaiFang", "LuDou"],
+      "lower_contacts": ["YouE", "ChuoMuFang"],
+      "lateral_contacts": ["YanZhu"],
+      "evidence_boundary_note": "复原依据 A（卷五《阑额》）；表达保真度近似（端头榫卯暗部简化）。清式易混：清称“大额枋”。"
+    },
+    "YouE": {
+      "structural_role": "位于阑额正下方，增强外檐柱间面阔方向抗剪与平面框架刚度，协助分担柱间拉结。",
+      "construction_method": "卷五《阑额》附条规定广减阑额二分至三分，出卯与卷杀同阑额法；无副阶时随宜加减令高下得中。",
+      "section_summary": "第六等材：取广 27 分°（336.96 mm）、厚 18 分°（224.64 mm）。",
+      "placement_rule": "平行置于前后檐阑额之下，连接各开间檐柱上部；四套方案通用。",
+      "upper_contacts": ["LanE"],
+      "lower_contacts": [],
+      "lateral_contacts": ["YanZhu", "ChuoMuFang"],
+      "evidence_boundary_note": "复原依据 A（卷五《阑额》）；表达保真度近似。清式易混：清称“小额枋”。"
+    },
+    "ChuoMuFang": {
+      "structural_role": "设于柱侧阑额/由额下缘的装饰兼加强雀替类构件，缩短梁额有效跨度并强化柱额节点刚度。",
+      "construction_method": "卷五《阑额》载“广减檐额三分之一，出柱长至补间，相对作㭼头或三瓣头”。",
+      "section_summary": "第六等材：截面按 20×10 分°（249.60×124.80 mm）控制，长度自柱边伸向补间。",
+      "placement_rule": "布置于前后檐柱侧上部与阑额交角处；四套方案通用。",
+      "upper_contacts": ["LanE"],
+      "lower_contacts": [],
+      "lateral_contacts": ["YanZhu", "YouE"],
+      "evidence_boundary_note": "复原依据 A（卷五《阑额》）；表达保真度近似。清式易混：清称“雀替”。"
+    },
+    "PuPaiFang": {
+      "structural_role": "平置在阑额顶面，将柱头与补间铺作的竖向荷载均匀分散到阑额与檐柱上，形成宋金常见“T”形额。",
+      "construction_method": "卷四《平坐》仅明载平坐用普拍方“厚随材（15分°）”；外檐厅堂配置系参校宋金现存木构遗存实践。",
+      "section_summary": "第六等材：厚 15 分°（187.20 mm），宽 32–36 分°（399.36–449.28 mm），全宽平贴阑额顶面。",
+      "placement_rule": "通贯前后檐柱头与开间阑额之上，直接承托柱头与补间铺作栌枓底面。",
+      "upper_contacts": ["LuDou"],
+      "lower_contacts": ["LanE"],
+      "lateral_contacts": ["YanZhu"],
+      "evidence_boundary_note": "复原依据 C（卷四正文仅限平坐语境，厅堂外檐参照宋金遗构推断）；表达保真度完整。清式易混：清称“平板枋”。"
+    },
+    "WuNeiE": {
+      "structural_role": "沿面阔方向拉结各缝屋内柱，约束内柱侧移，形成厅堂内部纵向框架。",
+      "construction_method": "卷五《阑额》规定广一材三分至一材一栔（18–21分°），厚取广三分之一（6–7分°），两头至柱心或驼峰心。",
+      "section_summary": "第六等材：按广 21 分°（262.08 mm）、厚 7 分°（87.36 mm）建模。",
+      "placement_rule": "布置于各方案内柱列间（V1 中柱列、V2/V2_P5 前内柱列、V3 前后双内柱列）。",
+      "upper_contacts": ["PingLiang", "PanJian"],
+      "lower_contacts": [],
+      "lateral_contacts": ["NeiZhu", "ShunFuChuan"],
+      "evidence_boundary_note": "复原依据 A（卷五《阑额》）；表达保真度完整。"
+    },
+    "DiFu": {
+      "structural_role": "沿台基顶面连接各柱脚，构成底部地盘刚性拉结圈，辅助防止柱础相对位移并兼作装修门窗槛基。",
+      "construction_method": "卷五《阑额》规定“广加材二分至三分，厚取广三分之二，至角出柱一材”。",
+      "section_summary": "第六等材：广 18 分°（224.64 mm）、厚 12 分°（149.76 mm），角部外伸 15 分°。",
+      "placement_rule": "坐落于台基顶面各柱础间，四套方案通用。",
+      "upper_contacts": ["YanZhu", "NeiZhu"],
+      "lower_contacts": [],
+      "lateral_contacts": ["ZhuChu"],
+      "evidence_boundary_note": "复原依据 A（卷五《阑额》）；表达保真度完整。"
+    },
+    "ShunFuChuan": {
+      "structural_role": "沿进深方向位于乳栿或牵梁下方，直接拉结外檐柱与屋内柱，防止排架沿进深方向倾覆。",
+      "construction_method": "卷五《侏儒柱》后载“凡顺栿串并出柱作丁头栱，其广一足材，或不及即作㭼头，厚如材，在牵梁或乳栿下”。",
+      "section_summary": "第六等材：足材广 21 分°（262.08 mm）、厚 10 分°（124.80 mm）。",
+      "placement_rule": "V1 前后檐均设；V2/V2_P5 设于前槽乳栿下；V3 设于前乳栿与后劄牵下。",
+      "upper_contacts": ["RuFu", "SanChuanFu", "ZhaQian"],
+      "lower_contacts": [],
+      "lateral_contacts": ["YanZhu", "NeiZhu", "WuNeiE"],
+      "evidence_boundary_note": "复原依据 B（跨条文配置于厅堂排架）；表达保真度完整。清式易混：清称“穿插枋”。"
+    },
+    "LuDou": {
+      "structural_role": "铺作最底层承重核心（或脊槫蜀柱顶大斗），将上部各向华栱、泥道栱或令栱荷载汇集传递至柱头或普拍方。",
+      "construction_method": "卷四《枓》定平柱方 32 分°（角柱方 36 分°），总高 20 分°（耳 8 + 平 4 + 欹 8），十字开口广 10 分°、深 8 分°，底净高 12 分°。",
+      "section_summary": "第六等材：32×32×20 分°（399.36×399.36×249.60 mm）；角柱 36×36 分°（449.28 mm）。",
+      "placement_rule": "主步骤 STEP_04 用于外檐柱头/补间/转角铺作底部；亦在 STEP_08 脊槫蜀柱顶复现。",
+      "upper_contacts": ["HuaGong", "NiDaoGong", "LingGong", "DingHuaMoKeGong", "TiMu"],
+      "lower_contacts": ["YanZhu", "PuPaiFang", "LanE", "NeiZhu", "ShuZhu"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 A（卷四《枓》）；表达保真度完整。清式易混：清称“坐斗/大斗”。"
+    },
+    "JiaoHuDou": {
+      "structural_role": "置于华栱出跳跳头或下昂昂头，承接上层横向令栱/瓜子栱与纵向华栱/耍头之十字相交荷载。",
+      "construction_method": "卷四《枓》定长 18 分°、广 16 分°、高 10 分°（耳 4 + 平 2 + 欹 4），开口深 4 分°，底至口净高恰为 6 分°（1 栔）。",
+      "section_summary": "第六等材：18×16×10 分°（224.64×199.68×124.80 mm）。",
+      "placement_rule": "主用于 STEP_04 外檐出跳跳头与昂头；并在 STEP_06 下平槫驼峰顶、STEP_07 中平槫平梁端复现。",
+      "upper_contacts": ["LingGong", "GuaZiGong", "ShuaTou", "XiaAng", "PanJian", "TiMu"],
+      "lower_contacts": ["HuaGong", "XiaAng", "TuoFeng", "PingLiang"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 A（卷四《枓》）；表达保真度完整。清式易混：清称“十八斗”。"
+    },
+    "QiXinDou": {
+      "structural_role": "置于栱心正中，支承上层素方、衬方头或橑檐方正中位置，确保横向构件传力居中。",
+      "construction_method": "卷四《枓》定方 16 分°、高 10 分°（耳 4 + 平 2 + 欹 4），开口深 4 分°。",
+      "section_summary": "第六等材：16×16×10 分°（199.68×199.68×124.80 mm）。",
+      "placement_rule": "位于外檐铺作泥道栱/瓜子栱/令栱中心位置；四套方案通用。",
+      "upper_contacts": ["LiaoYanFang", "ChenFangTou", "ManGong"],
+      "lower_contacts": ["LingGong", "NiDaoGong", "GuaZiGong"],
+      "lateral_contacts": ["SanDou"],
+      "evidence_boundary_note": "复原依据 A（卷四《枓》）；表达保真度完整。清式易混：清称“槽升子”。"
+    },
+    "SanDou": {
+      "structural_role": "置于各类横向栱两端卷杀肩上，直接承托上方素方、慢栱、橑檐方及替木端部荷载。",
+      "construction_method": "卷四《枓》定长 16 分°、广 14 分°、高 10 分°（开口深 4 分°，底至口净高 6 分°=1 栔）。",
+      "section_summary": "第六等材：16×14×10 分°（199.68×174.72×124.80 mm）。",
+      "placement_rule": "位于令栱、瓜子栱、泥道栱、慢栱左右两端；四套方案通用。",
+      "upper_contacts": ["LiaoYanFang", "ManGong", "ChenFangTou"],
+      "lower_contacts": ["LingGong", "NiDaoGong", "GuaZiGong", "ManGong"],
+      "lateral_contacts": ["QiXinDou"],
+      "evidence_boundary_note": "复原依据 A（卷四《枓》）；表达保真度完整。清式易混：清称“三才升”。"
+    },
+    "HuaGong": {
+      "structural_role": "沿进深方向自栌枓口前后出跳的核心悬挑构件，将橑檐方与屋檐荷载折回柱头或补间中心。",
+      "construction_method": "卷四《栱》定柱头用足材栱（21×10 分°）、补间用单材（15×10 分°），两卷头长 72 分°，每跳心距不过 30 分°。",
+      "section_summary": "第六等材：足材 72×21×10 分°（898.56×262.08×124.80 mm），单跳出 30 分°（374.40 mm）。",
+      "placement_rule": "四铺作单抄出 1 跳；五铺作单抄单下昂作为第一跳抄出（30 分°）并上承下昂。",
+      "upper_contacts": ["JiaoHuDou", "ShuaTou", "XiaAng", "HuaTouZi"],
+      "lower_contacts": ["LuDou"],
+      "lateral_contacts": ["LingGong", "NiDaoGong"],
+      "evidence_boundary_note": "复原依据 A（卷四《栱》）；表达保真度近似（端头四瓣卷杀简化）。清式易混：清称“翘”。"
+    },
+    "NiDaoGong": {
+      "structural_role": "五铺作及以上重栱造柱心底层横向短栱，与第一跳华栱十字正交于栌枓口内，承托柱心慢栱与散枓。",
+      "construction_method": "卷四《栱》明确规定：泥道栱长 62 分°（“若枓口跳及铺作全用单栱造者，只用令栱”），每头四瓣卷杀。",
+      "section_summary": "第六等材：单材 62×15×10 分°（773.76×187.20×124.80 mm）。",
+      "placement_rule": "严守制度口径：仅五铺作（V2_P5）柱心设置 62 分° 泥道栱并叠 92 分° 慢栱；四铺作（V1/V2/V3）单栱造绝不用泥道栱！",
+      "upper_contacts": ["ManGong", "SanDou", "QiXinDou"],
+      "lower_contacts": ["LuDou"],
+      "lateral_contacts": ["HuaGong"],
+      "evidence_boundary_note": "复原依据 A（卷四《栱》）；表达保真度近似。清式易混：清称“正心瓜栱”。"
+    },
+    "GuaZiGong": {
+      "structural_role": "五铺作及以上重栱造出跳跳头上的横向短栱，承托散枓、齐心枓与慢栱，增强跳头面阔承压面。",
+      "construction_method": "卷四《栱》规定“若五铺作以上重栱造，即于令栱内泥道栱外用之（四铺作以下不用），其长六十二分”。",
+      "section_summary": "第六等材：单材 62×15×10 分°（773.76×187.20×124.80 mm）。",
+      "placement_rule": "仅五铺作（V2_P5）第一跳跳头配置；V1/V2/V3 四铺作严禁出现瓜子栱。",
+      "upper_contacts": ["ManGong", "SanDou", "QiXinDou"],
+      "lower_contacts": ["JiaoHuDou"],
+      "lateral_contacts": ["XiaAng", "HuaTouZi"],
+      "evidence_boundary_note": "复原依据 A（卷四《栱》）；表达保真度近似。"
+    },
+    "ManGong": {
+      "structural_role": "五铺作及以上重栱造叠置于泥道栱或瓜子栱之上的长栱，形成两材一栔的横向连续承重带。",
+      "construction_method": "卷四《栱》规定“施之于泥道、瓜子栱之上，其长九十二分，每头以四瓣卷杀，每瓣长三分”。",
+      "section_summary": "第六等材：单材 92×15×10 分°（1148.16×187.20×124.80 mm）。",
+      "placement_rule": "严守制度口径：仅五铺作（V2_P5）配置于柱心（叠泥道栱）与第一跳（叠瓜子栱）；四铺作（V1/V2/V3）单栱造绝不用慢栱！",
+      "upper_contacts": ["SanDou", "QiXinDou", "LiaoYanFang"],
+      "lower_contacts": ["NiDaoGong", "GuaZiGong", "SanDou"],
+      "lateral_contacts": ["XiaAng"],
+      "evidence_boundary_note": "复原依据 A（卷四《栱》）；表达保真度近似。清式易混：清称“万栱”。"
+    },
+    "LingGong": {
+      "structural_role": "最外跳或单栱造柱心的横向长栱，与耍头十字相交，直接托承橑檐方（四铺作柱心全用令栱替代泥道栱）。",
+      "construction_method": "卷四《栱》定长 72 分°，每头五瓣卷杀，每瓣长 4 分；卷四明确“铺作全用单栱造者，只用令栱”。",
+      "section_summary": "第六等材：单材 72×15×10 分°（898.56×187.20×124.80 mm）。",
+      "placement_rule": "四铺作（V1/V2/V3）柱心与外跳均用 72 分° 令栱；五铺作（V2_P5）用于最外第二跳及里转跳头。",
+      "upper_contacts": ["QiXinDou", "SanDou", "LiaoYanFang"],
+      "lower_contacts": ["LuDou", "JiaoHuDou"],
+      "lateral_contacts": ["ShuaTou", "HuaGong"],
+      "evidence_boundary_note": "复原依据 A（卷四《栱》）；表达保真度近似。清式易混：清称“厢栱”。"
+    },
+    "ShuaTou": {
+      "structural_role": "置于最外跳令栱中心与华栱/下昂之上，前出平衡挑檐，里端顺接主梁首（厅堂常由梁首直接出头做成）。",
+      "construction_method": "卷四《爵头》定足材（21分°）自枓心出长 25 分°，上棱斜杀向下 6 分，下开龙牙口与令栱相交。",
+      "section_summary": "第六等材：足材高 21 分°、厚 10 分°（262.08×124.80 mm），外伸 25 分°（312.00 mm）。",
+      "placement_rule": "四套方案外檐铺作最外跳令栱交接处均设。",
+      "upper_contacts": ["ChenFangTou", "LiaoYanFang"],
+      "lower_contacts": ["JiaoHuDou", "LingGong"],
+      "lateral_contacts": ["RuFu", "SanChuanFu", "SiChuanFu"],
+      "evidence_boundary_note": "复原依据 A（卷四《爵头》）；表达保真度近似（端头卷杀简化）。"
+    },
+    "ChenFangTou": {
+      "structural_role": "平置于耍头与梁背之上，前抵橑檐方、后至昂背，填实梁首与屋檐方木之间的竖向空隙并传递屋面荷载。",
+      "construction_method": "卷四《衬方头》载“广厚同材，前至橑檐方，后至昂背或平棊方”；若骑槽则开子荫压枓上。",
+      "section_summary": "第六等材：单材 15×10 分°（187.20×124.80 mm）。",
+      "placement_rule": "四套方案外檐铺作顶部，位于耍头之上、橑檐方之下/后侧。",
+      "upper_contacts": ["LiaoYanFang", "Chuan"],
+      "lower_contacts": ["ShuaTou", "QiXinDou"],
+      "lateral_contacts": ["LiaoYanFang"],
+      "evidence_boundary_note": "复原依据 A（卷四《衬方头》）；表达保真度完整。清式易混：清称“撑头木”。"
+    },
+    "XiaAng": {
+      "structural_role": "五铺作单抄单下昂的核心杠杆悬挑构件：昂尖外垂挑起第二跳令栱与橑檐方，昂尾上挑借柱头梁栿“栿压”或补间“挑斡”平衡。",
+      "construction_method": "卷四《飞昂》定垂尖长 23 分°，斜杀留厚 2 分（批竹昂面平直），与华头子、昂栓咬合锁定。",
+      "section_summary": "第六等材：厚 10 分°、广 15 分°（124.80×187.20 mm），第二跳出至 60 分°（748.80 mm），倾角约 21.84°。",
+      "placement_rule": "仅 V2_P5 五铺作耦合方案配置；柱头昂尾压于乳栿/四椽栿下（高平开化寺大雄宝殿实证柱头“栿压”，注该殿无补间铺作）。",
+      "upper_contacts": ["ShuaTou", "RuFu", "SiChuanFu", "NiuJiAiZhu", "TiaoWo"],
+      "lower_contacts": ["HuaTouZi", "HuaGong", "GuaZiGong"],
+      "lateral_contacts": ["AngShuan", "ManGong"],
+      "evidence_boundary_note": "复原依据 B（卷四《飞昂》+ 跨卷耦合）；表达保真度近似。遗构边界：北宋高平开化寺大雄宝殿与泽州河底成汤庙正殿无木构出跳补间铺作，仅参照柱头！"
+    },
+    "HuaTouZi": {
+      "structural_role": "在下昂底面斜垂处垫承下昂并传递压力至第一跳华栱交互枓口内，同时兼作造型过渡。",
+      "construction_method": "卷四《飞昂》载“以华头子承之（华头子自枓口外长九分，将昂势尽处匀分，刻作两卷瓣，每瓣长四分）”。",
+      "section_summary": "第六等材：厚 10 分°（124.80 mm），自枓口外伸 9 分°（112.32 mm）。",
+      "placement_rule": "仅 V2_P5 五铺作耦合方案第一跳下昂底面设置。",
+      "upper_contacts": ["XiaAng"],
+      "lower_contacts": ["HuaGong", "JiaoHuDou"],
+      "lateral_contacts": ["GuaZiGong"],
+      "evidence_boundary_note": "复原依据 B（卷四《飞昂》）；表达保真度近似。"
+    },
+    "AngShuan": {
+      "structural_role": "竖向插销穿过昂身并入下方栱身，锁死下昂与出跳栱身间的相对滑移与拔出。",
+      "construction_method": "卷四《飞昂》规定“广四分至五分，厚二分；若五铺作至八铺作并于第二跳上用之，并上彻昂背，下入栱身之半或三分之一”。",
+      "section_summary": "第六等材：广 4.5 分°、厚 2 分°（56.16×24.96 mm）。",
+      "placement_rule": "仅 V2_P5 五铺作耦合方案第二跳处设置。",
+      "upper_contacts": ["XiaAng"],
+      "lower_contacts": ["LingGong", "JiaoHuDou"],
+      "lateral_contacts": ["XiaAng"],
+      "evidence_boundary_note": "复原依据 B（卷四《飞昂》）；表达保真度完整。"
+    },
+    "TiaoWo": {
+      "structural_role": "五铺作彻上明造补间铺作中，承接下昂后尾斜上抵承下平槫下交互枓底，解决补间无梁可压的杠杆力矩平衡问题。",
+      "construction_method": "卷四《飞昂》载“若屋内彻上明造，即用挑斡”；本模型尾端 z=122.14 分° 经 4.00 分° 承枓垫木（斜率无关叠厚恒等差）抵下平槫枓底 126.14 分°。",
+      "section_summary": "第六等材：倾角约 21.84°，垂直余量恒差 4.00 分°（49.92 mm），配 Level C 承枓垫木。",
+      "placement_rule": "仅 V2_P5 五铺作耦合方案补间铺作里转配置。",
+      "upper_contacts": ["XiaPingTuan", "PanJian", "JiaoHuDou"],
+      "lower_contacts": ["XiaAng"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 C（学界对挑斡为昂尾延伸抑或独立斜杆存讨论）；表达保真度示意。遗构边界：绝不可引高平开化寺或河底成汤庙！补间挑斡须指金初陵川龙岩寺中殿(1129)与西溪二仙庙后殿(1142)。"
+    },
+    "RuFu": {
+      "structural_role": "跨两架椽的底层主梁栿，外端压于柱头铺作上（P5 兼行“栿压”昂尾），内端接入内柱，承担前槽屋架荷载。",
+      "construction_method": "卷五《梁·造月梁之制》定彻上明造乳栿广 42 分°，底厚 25 分°，梁首从下高 21 分°，上背六瓣卷杀；直梁制广两材一栔(36分°)。",
+      "section_summary": "第六等材：月梁广 42 分°（524.16 mm），轴跨 250 分°（3120.00 mm），净跨 214 分°（2670.72 mm）。",
+      "placement_rule": "V2、V3、V2_P5 前槽均配置乳栿；V1 分心用三柱前后均用三椽栿而不设乳栿。",
+      "upper_contacts": ["TuoFeng", "TuoJiao"],
+      "lower_contacts": ["JiaoHuDou", "ShuaTou", "XiaAng", "ShunFuChuan"],
+      "lateral_contacts": ["YanZhu", "NeiZhu", "SiChuanFu", "SanChuanFu"],
+      "evidence_boundary_note": "复原依据 A（卷五《梁》）；表达保真度近似（月梁曲线与琴面卷杀分段近似）。清式易混：清称“双步梁”。"
+    },
+    "SanChuanFu": {
+      "structural_role": "跨三架椽的底层主梁栿，承担半屋（V1）或中段（V3）屋架荷载并传递至内柱与外檐铺作。",
+      "construction_method": "卷五《梁·造月梁之制》定彻上明造三椽栿广 42 分°，底厚 25 分°；直梁制广两材一栔（36 分°）。",
+      "section_summary": "第六等材：月梁广 42 分°（524.16 mm），轴跨 375 分°（4680.00 mm），净跨 339 分°（4230.72 mm）。",
+      "placement_rule": "V1 前后对称各设一根（对接于分心中柱）；V3 设于中段（连接前后内柱）；V2/V2_P5 不设。",
+      "upper_contacts": ["TuoFeng", "TuoJiao", "PingLiang"],
+      "lower_contacts": ["JiaoHuDou", "ShuaTou", "ShunFuChuan"],
+      "lateral_contacts": ["YanZhu", "NeiZhu", "RuFu", "ZhaQian"],
+      "evidence_boundary_note": "复原依据 A（卷五《梁》）；表达保真度近似。清式易混：清称“三步梁”。"
+    },
+    "SiChuanFu": {
+      "structural_role": "跨四架椽的主体跨度大梁，消减殿心立柱形成深达四椽的礼仪空间，承担后槽全部平梁、驼峰及屋面荷载。",
+      "construction_method": "卷五《梁·造月梁之制》定彻上明造四椽栿广 50 分°，底厚 25 分°；P5 下其基准底面位于 z_rel=75.00 分° 压接下昂后尾。",
+      "section_summary": "第六等材：月梁广 50 分°（624.00 mm），轴跨 500 分°（6240.00 mm），净跨 464 分°（5790.72 mm）。",
+      "placement_rule": "仅 V2 与 V2_P5 后槽配置（非对称移柱扩跨核心构件）；V1 与 V3 不设四椽栿。",
+      "upper_contacts": ["TuoFeng", "TuoJiao", "PingLiang"],
+      "lower_contacts": ["JiaoHuDou", "ShuaTou", "XiaAng"],
+      "lateral_contacts": ["YanZhu", "NeiZhu", "RuFu"],
+      "evidence_boundary_note": "复原依据 A（卷五《梁》）；表达保真度近似。清式易混：清称“五架梁”。"
+    },
+    "PingLiang": {
+      "structural_role": "跨两架椽的中上层水平主梁，承托脊槫蜀柱、叉手与两端中平槫体系，是抬梁式屋架收顶核心。",
+      "construction_method": "卷五《梁·造月梁之制》定“四椽、六椽上用者，其广三十五分”，上背下䫜四瓣卷杀；直梁制广加材一倍（30分°）。",
+      "section_summary": "第六等材：月梁广 35 分°（436.80 mm），轴跨 250 分°（3120.00 mm）。",
+      "placement_rule": "四套方案均横跨两道中平槫之间；V2_P5 随举折抬升至 z_rel=160.91–195.91 分°。",
+      "upper_contacts": ["ShuZhu", "ChaShou", "JiaoHuDou", "PanJian", "TiMu"],
+      "lower_contacts": ["NeiZhu", "TuoFeng", "TuoJiao"],
+      "lateral_contacts": ["ZhongPingTuan"],
+      "evidence_boundary_note": "复原依据 A（卷五《梁》）；表达保真度近似。清式易混：清称“三架梁”。"
+    },
+    "ZhaQian": {
+      "structural_role": "跨一架椽的短梁，仅见于 V3 后檐外跨（2+3+1 四柱排架），将后下平槫荷载传递至后檐柱头铺作。",
+      "construction_method": "卷五《梁·造月梁之制》定劄牵广 35 分°，牵首从下高 15 分° 上以六瓣卷杀；不出跳直梁不过一材一栔。",
+      "section_summary": "第六等材：广 35 分°（436.80 mm），轴跨 125 分°（1560.00 mm），净跨 89 分°（1110.72 mm）。",
+      "placement_rule": "仅 V3（前乳栿后劄牵用四柱）后檐配置；V1/V2/V2_P5 不设。",
+      "upper_contacts": ["XiaPingTuan", "PanJian"],
+      "lower_contacts": ["JiaoHuDou", "ShuaTou", "ShunFuChuan"],
+      "lateral_contacts": ["YanZhu", "NeiZhu", "SanChuanFu"],
+      "evidence_boundary_note": "复原依据 A（卷五《梁》）；表达保真度近似。遗构对照：山西定襄洪福寺毗卢殿（金代）。清式易混：清称“单步梁”。"
+    },
+    "TuoFeng": {
+      "structural_role": "位于上下层梁背相叠处，随举势填补高差并稳固承托上层交互枓、下平槫或平梁。",
+      "construction_method": "卷五《梁》载“梁头相叠处须随举势高下用驼峰，长加高一倍，厚一材（15分°）”。",
+      "section_summary": "第六等材：厚恒 15 分°（187.20 mm）；实高随方案变化（P4 下平槫 16.66/8.66 分°，V2_P5 后四椽栿背仅余薄隐枓垫 1.14 分°=14.19 mm）。",
+      "placement_rule": "主步 STEP_06 承下平槫；STEP_07 复用于承平梁下矮支承（本模型统一归类为 TuoFeng，ShuZhu 专指脊槫蜀柱）。",
+      "upper_contacts": ["JiaoHuDou", "PanJian", "TiMu", "PingLiang"],
+      "lower_contacts": ["RuFu", "SanChuanFu", "SiChuanFu"],
+      "lateral_contacts": ["TuoJiao"],
+      "evidence_boundary_note": "复原依据 A（卷五《梁》）；表达保真度近似。V2_P5 换瓦改瓪瓦（k=0.2625）将使后隐枓垫变为 −11.51 mm 几何干涉！清式易混：清称“柁墩”。"
+    },
+    "ShuZhu": {
+      "structural_role": "立于平梁正中，直接竖向托举脊槫顶栌枓、丁华抹颏栱及脊槫，是屋脊三角形核心支柱。",
+      "construction_method": "卷五《侏儒柱》载“于平梁上，长随举势高下……径一材半，馀屋量栿厚加减”，下设合㭼。",
+      "section_summary": "第六等材：P4 净高 89.37 分°（1115.34 mm）；V2_P5 耦合增至 90.99 分°（1135.56 mm，净增量 +1.62 分°=+20.22 mm）。",
+      "placement_rule": "仅用于 STEP_08 四套方案各缝平梁正中托举脊槫。",
+      "upper_contacts": ["LuDou", "DingHuaMoKeGong", "TiMu", "JiTuan"],
+      "lower_contacts": ["PingLiang"],
+      "lateral_contacts": ["ChaShou", "ShunJiChuan"],
+      "evidence_boundary_note": "复原依据 A（卷五《侏儒柱》）；表达保真度完整。清式易混：清称“瓜柱/童柱”。"
+    },
+    "DingHuaMoKeGong": {
+      "structural_role": "置于屋脊叉手上角与蜀柱顶之间，向两侧伸出耍头/栱端，分担脊槫荷载并装饰彻上明造屋脊。",
+      "construction_method": "卷五《侏儒柱》载“叉手上角内安栱两面出耍头者，谓之丁华抹颏栱”。",
+      "section_summary": "第六等材：断面按单材 15×10 分°（187.20×124.80 mm）控制。",
+      "placement_rule": "四套方案 STEP_08 屋脊蜀柱与叉手交汇三角上角处均设。",
+      "upper_contacts": ["PanJian", "TiMu", "JiTuan"],
+      "lower_contacts": ["LuDou", "ShuZhu"],
+      "lateral_contacts": ["ChaShou"],
+      "evidence_boundary_note": "复原依据 B（卷五条文与校注综合）；表达保真度近似。"
+    },
+    "ChaShou": {
+      "structural_role": "自平梁两侧斜升至脊槫两侧，与蜀柱、平梁构成刚劲的屋脊三角形桁架，显著抵抗横向风荷载与倾覆。",
+      "construction_method": "卷五《侏儒柱》定“广随材或加二分至三分，厚取广三分之一”，顺平栿随举势斜安。",
+      "section_summary": "第六等材：广 15–18 分°（187.20–224.64 mm），厚 5–6 分°（62.40–74.88 mm）。",
+      "placement_rule": "四套方案 STEP_08 平梁两侧斜夹蜀柱与脊槫。",
+      "upper_contacts": ["JiTuan", "DingHuaMoKeGong"],
+      "lower_contacts": ["PingLiang"],
+      "lateral_contacts": ["ShuZhu"],
+      "evidence_boundary_note": "复原依据 A（卷五《侏儒柱》）；表达保真度完整。"
+    },
+    "TuoJiao": {
+      "structural_role": "自底层梁首或平梁端向屋心斜安，上抱中平槫或下平槫，形成侧向三角形稳定斜撑。",
+      "construction_method": "卷五《侏儒柱》载“从上梁角过，抱槫出卯，以托向上槫缝”，广随材、厚三分之一。",
+      "section_summary": "第六等材：广 15 分°（187.20 mm），厚 5 分°（62.40 mm）。",
+      "placement_rule": "主步 STEP_06，亦在 STEP_07 中平槫缝复现；四套方案通用。",
+      "upper_contacts": ["ZhongPingTuan", "XiaPingTuan"],
+      "lower_contacts": ["RuFu", "SanChuanFu", "SiChuanFu", "PingLiang"],
+      "lateral_contacts": ["TuoFeng"],
+      "evidence_boundary_note": "复原依据 A（卷五《侏儒柱》）；表达保真度完整。"
+    },
+    "PanJian": {
+      "structural_role": "沿面阔方向贯通于各道槫缝替木之下，实现四道横向排架在屋架上部的纵向连续拉结。",
+      "construction_method": "卷五《侏儒柱》载两材造“隔间上下相闪，令慢栱在上，瓜子栱在下”，一材造用令栱；广厚如材（15×10分°）。",
+      "section_summary": "第六等材：单材断面 15×10 分°（187.20×124.80 mm）。",
+      "placement_rule": "于 STEP_06 下平槫、STEP_07 中平槫、STEP_08 脊槫三道槫位通贯复用。",
+      "upper_contacts": ["TiMu"],
+      "lower_contacts": ["JiaoHuDou", "TuoFeng", "PingLiang", "DingHuaMoKeGong"],
+      "lateral_contacts": ["PanJian"],
+      "evidence_boundary_note": "复原依据 B（卷五条文跨句合成）；表达保真度完整。"
+    },
+    "TiMu": {
+      "structural_role": "紧贴槫底承托圆槫并扩大槫位支承长度，减少槫木受剪与跨中弯矩。",
+      "construction_method": "卷五《柎》定“厚十分，高一十二分”，单枓上长 96 分°、令栱上 104 分°、重栱上 126 分°，两端下杀三瓣卷杀。",
+      "section_summary": "第六等材：高 12 分°×厚 10 分°（149.76×124.80 mm）。",
+      "placement_rule": "复用在 STEP_06 下平槫、STEP_07 中平槫、STEP_08 脊槫正下方（槫 20 + 替木 12 + 襻间 15 + 枓 6 = 53 分° 叠厚闭环）。",
+      "upper_contacts": ["XiaPingTuan", "ZhongPingTuan", "JiTuan"],
+      "lower_contacts": ["PanJian", "LuDou", "JiaoHuDou"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 A（卷五《柎》）；表达保真度近似（两端卷杀简化）。"
+    },
+    "ShunJiChuan": {
+      "structural_role": "沿面阔方向贯穿于各缝蜀柱腰部，防止高耸脊槫蜀柱面阔方向倾覆，锁合屋脊三角桁架。",
+      "construction_method": "卷五《侏儒柱》载“于蜀柱中心安顺脊串，广厚如材，或加三分至四分，长随间，隔间用之”。",
+      "section_summary": "第六等材：广 15–18 分°（187.20–224.64 mm），厚 10–14 分°。",
+      "placement_rule": "四套方案 STEP_08 屋脊蜀柱中部通贯布置。",
+      "upper_contacts": [],
+      "lower_contacts": [],
+      "lateral_contacts": ["ShuZhu"],
+      "evidence_boundary_note": "复原依据 B（卷五条文）；表达保真度完整。清式易混：清称“脊枋”。"
+    },
+    "JiTuan": {
+      "structural_role": "全屋最高处纵向水平承椽圆木，汇集两侧上架椽荷载并传至蜀柱、叉手与脊槫桁架。",
+      "construction_method": "卷五《栋》定厅堂槫径加材三分至一栔（18–21分°，算例取 20 分°）；六椽屋悬山两际出际 3.5–4.0 宋尺（取 90 分°）。",
+      "section_summary": "第六等材：径 20 分°（249.60 mm）；P4 槫背绝对标高 7.67146 m，V2_P5 抬升至 8.13571 m（ΔZ_脊=+464.26 mm）。",
+      "placement_rule": "STEP_08 合龙安于屋脊蜀柱与叉手之上，通贯三开间并向两山出际。",
+      "upper_contacts": ["Chuan", "WangBan", "RoofBoundary"],
+      "lower_contacts": ["TiMu", "ShuZhu", "ChaShou"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 A（卷五《栋》）；表达保真度完整。清式易混：清称“脊檩”。"
+    },
+    "ZhongPingTuan": {
+      "structural_role": "位于第一折屋缝（y=±125 分°），承接上架椽下端与中架椽上端斜批搭钉，构成屋面举折转折线。",
+      "construction_method": "卷五《栋》定径 20 分°；按卷五《举折》一缝折高 H/10 定位。",
+      "section_summary": "第六等材：径 20 分°（249.60 mm）；P4 槫背标高 6.55612 m，V2_P5 升至 7.00016 m（+444.04 mm）。",
+      "placement_rule": "STEP_07 置于平梁两端替木之上，四套方案前后各一道。",
+      "upper_contacts": ["Chuan", "ShengTouMu"],
+      "lower_contacts": ["TiMu", "PanJian", "TuoJiao"],
+      "lateral_contacts": ["PingLiang"],
+      "evidence_boundary_note": "复原依据 A（卷五《栋》《举折》）；表达保真度完整。清式易混：清称“上金檩”。"
+    },
+    "XiaPingTuan": {
+      "structural_role": "位于第二折屋缝（y=±250 分°），承接中架椽下端与檐椽上端，在 V2_P5 中亦为补间挑斡抵承目标。",
+      "construction_method": "卷五《栋》定径 20 分°；按卷五《举折》二缝折高 H/20 定位。",
+      "section_summary": "第六等材：径 20 分°（249.60 mm）；P4 槫背标高 5.69910 m，V2_P5 升至 6.12939 m（+430.29 mm）。",
+      "placement_rule": "STEP_06 置于下层驼峰/替木之上（V3 后侧直坐后内柱顶）；V2_P5 下方接补间挑斡承枓垫木。",
+      "upper_contacts": ["Chuan", "ShengTouMu"],
+      "lower_contacts": ["TiMu", "PanJian", "TuoJiao", "TiaoWo"],
+      "lateral_contacts": ["DaJiaoLiang", "YinJiaoLiang"],
+      "evidence_boundary_note": "复原依据 A（卷五《栋》《举折》）；表达保真度完整。清式易混：清称“下金檩”。"
+    },
+    "NiuJiTuan": {
+      "structural_role": "五铺作下昂深出跳专设承椽辅助槫，位于第一跳心上方，分担檐椽跨越长挑跨度并协助角梁收势。",
+      "construction_method": "卷五《栋》载“凡下昂作，第一跳心之上，用槫承椽，谓之牛脊槫；安于草栿之上，至角即抱角梁，下用矮柱敦㮇”。",
+      "section_summary": "第六等材：径 18 分°（224.64 mm），槫背标高 5.35420 m。",
+      "placement_rule": "仅 V2_P5 五铺作耦合方案 STEP_09 配置（第一跳心 y=±405 分°）；四铺作不设。",
+      "upper_contacts": ["Chuan"],
+      "lower_contacts": ["NiuJiAiZhu"],
+      "lateral_contacts": ["DaJiaoLiang"],
+      "evidence_boundary_note": "复原依据 B（卷五《栋》明确须设，但原文含“安于草栿之上”，彻上明造支承须见 NiuJiAiZhu 说明）；表达保真度完整。"
+    },
+    "NiuJiAiZhu": {
+      "structural_role": "在彻上明造无草栿的五铺作厅堂中，作为牛脊槫下部的短柱与垫方支座，将牛脊槫荷载传至第一跳昂背。",
+      "construction_method": "据卷五“下用矮柱敦㮇”结合彻上明造推演，坐于承牛脊垫方顶 75.00 分° 至 99.02 分°。",
+      "section_summary": "第六等材：净高 24.02 分°（299.79 mm），下配 Level C 承牛脊垫方。",
+      "placement_rule": "仅 V2_P5 五铺作耦合方案 STEP_09 配置于牛脊槫下方各间缝。",
+      "upper_contacts": ["NiuJiTuan"],
+      "lower_contacts": ["XiaAng", "GuaZiGong"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 C（彻上明造无草栿时如何敦㮇矮柱属跨卷推断与学界讨论细部）；表达保真度示意。"
+    },
+    "LiaoYanFang": {
+      "structural_role": "外檐最外跳铺作顶部通长方木，承托全部檐椽与飞子外端荷载，直接决定举折总跨度 L。",
+      "construction_method": "卷五《栋》载“凡橑檐方（更不用撩风槫及替木），当心间之广加材一倍（30分°），厚十分”。",
+      "section_summary": "第六等材：30×10 分°（374.40×124.80 mm）；P4 总跨 L=810 分°（10.109 m），V2_P5 外移至 870 分°（10.858 m，+748.80 mm）。",
+      "placement_rule": "四套方案 STEP_09 外檐最外跳齐心枓/散枓顶面。",
+      "upper_contacts": ["Chuan", "FeiZi", "DaJiaoLiang", "ZiJiaoLiang"],
+      "lower_contacts": ["QiXinDou", "SanDou", "ChenFangTou", "ShuaTou"],
+      "lateral_contacts": ["ShengTouMu"],
+      "evidence_boundary_note": "复原依据 A（卷五《栋》）；表达保真度完整。清式易混：清称“挑檐桁”。"
+    },
+    "ShengTouMu": {
+      "structural_role": "在两梢间槫背与橑檐方间垫高收势，使转角处屋面坡线呈柔和曲线（角部生势圜和）衔接角梁。",
+      "construction_method": "卷五《栋》载“广厚并如材，长随梢间，斜杀向里，令生势圜和，与前后橑檐方相应”。",
+      "section_summary": "第六等材：单材 15×10 分°（187.20×124.80 mm）。",
+      "placement_rule": "四套方案 STEP_09 两梢间槫背上。",
+      "upper_contacts": ["Chuan", "DaJiaoLiang"],
+      "lower_contacts": ["ZhongPingTuan", "XiaPingTuan", "LiaoYanFang"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 B（卷五《栋》）；表达保真度近似。"
+    },
+    "DaJiaoLiang": {
+      "structural_role": "厦两头造（歇山）四角主承重斜梁，向外挑出翼角椽与子角梁，承载转角巨大屋面荷载。",
+      "construction_method": "卷五《阳马》定“广二十八分至加材一倍，厚十八分至二十分，头下斜杀长三分之二”，两梢间转过两椽。",
+      "section_summary": "第六等材：广 28–30 分°、厚 18–20 分°（约 374.40×249.60 mm）。",
+      "placement_rule": "四套方案 STEP_09 四角斜向架设。",
+      "upper_contacts": ["ZiJiaoLiang", "Chuan"],
+      "lower_contacts": ["LiaoYanFang", "XiaPingTuan", "ShengTouMu"],
+      "lateral_contacts": ["YinJiaoLiang", "NiuJiTuan"],
+      "evidence_boundary_note": "复原依据 B（卷五《阳马》）；表达保真度近似。清式易混：清称“老角梁”。"
+    },
+    "ZiJiaoLiang": {
+      "structural_role": "叠置于大角梁前端上方，进一步向外挑出以承托飞檐翼角椽，形成宋代舒展轻盈的角部起翘。",
+      "construction_method": "卷五《阳马》定“广十八分至二十分，厚减大角梁三分，头杀四分，上折七分”。",
+      "section_summary": "第六等材：广 18–20 分°、厚 15–17 分°（约 249.60×199.68 mm）。",
+      "placement_rule": "四套方案 STEP_09 四角大角梁前端上方。",
+      "upper_contacts": ["FeiZi", "RoofBoundary"],
+      "lower_contacts": ["DaJiaoLiang"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 B（卷五《阳马》）；表达保真度近似。"
+    },
+    "YinJiaoLiang": {
+      "structural_role": "位于转角屋架内部斜向承接大角梁后尾及平槫交角，将外挑翼角弯矩平衡引入主体梁架。",
+      "construction_method": "卷五《阳马》系角梁体系，连接中平槫、下平槫角部并抵承大角梁内端。",
+      "section_summary": "第六等材：截面按 18×14 分°（约 224.64×174.72 mm）配置。",
+      "placement_rule": "四套方案 STEP_09 四角内部。",
+      "upper_contacts": ["Chuan", "WangBan"],
+      "lower_contacts": ["ZhongPingTuan", "XiaPingTuan"],
+      "lateral_contacts": ["DaJiaoLiang"],
+      "evidence_boundary_note": "复原依据 B（卷五《阳马》及校注）；表达保真度近似。"
+    },
+    "Chuan": {
+      "structural_role": "直接承受望版与瓦作屋面荷载的密集倾斜构件，分段架设于各道槫间，形成刚劲的三折坡面。",
+      "construction_method": "卷五《椽》定厅堂椽径 7–8 分°，步架平长不过 6 宋尺，椽距 8.0–8.5 宋寸（六等材取 20 分°=8.0 寸）；每槫斜批相搭钉之。",
+      "section_summary": "第六等材：径 8 分°（99.84 mm），布椽心距 20 分°（249.60 mm）；注意卷五通行电子本“令一间当间心”与“一椽当间心”异文并陈。",
+      "placement_rule": "STEP_10 自檐口向上逐架铺钉；换用第五等材时保持 20 分° 将达 8.80 寸超限，需重求开间（如 266/342/266 分°）。",
+      "upper_contacts": ["WangBan", "RoofBoundary"],
+      "lower_contacts": ["JiTuan", "ZhongPingTuan", "XiaPingTuan", "NiuJiTuan", "LiaoYanFang"],
+      "lateral_contacts": ["FeiZi"],
+      "evidence_boundary_note": "复原依据 A（卷五《椽》）；表达保真度完整。"
+    },
+    "FeiZi": {
+      "structural_role": "钉附于檐椽外端并向外悬挑，平缓延长出檐深远度以保护柱网与墙体免受雨水侵蚀。",
+      "construction_method": "卷五《檐》载“每檐一尺出飞子六寸……如椽径十分则广八分、厚七分，皆以三瓣卷杀”。",
+      "section_summary": "第六等材：断面 6.4×5.6 分°（79.87×69.89 mm）。",
+      "placement_rule": "STEP_10 檐口外挑处，角部从次角柱补间铺作心渐次生出。",
+      "upper_contacts": ["RoofBoundary"],
+      "lower_contacts": ["LiaoYanFang", "Chuan"],
+      "lateral_contacts": ["ZiJiaoLiang"],
+      "evidence_boundary_note": "复原依据 A（卷五《檐》）；表达保真度近似（端头三瓣卷杀简化）。"
+    },
+    "WangBan": {
+      "structural_role": "平铺于各架椽背之上的屋面基层木板（教学模型中以 D 层半透明浅暖灰退隐，凸显下方大木结构传力）。",
+      "construction_method": "覆盖三段折坡椽架上方，在三维表达中兼作遮椽版与望版包络示意层。",
+      "section_summary": "第六等材：厚约 2.5 分°（31.20 mm），沿三折坡面铺设。",
+      "placement_rule": "STEP_10 铺设于椽背之上；在 Paradata 光谱模式下呈浅暖灰半透明（alpha=0.38）。",
+      "upper_contacts": ["RoofBoundary"],
+      "lower_contacts": ["Chuan", "FeiZi", "JiTuan"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "双轴分离典型：复原依据 A（原典有明文）；几何表达保真度示意（D 层非承重退隐包络）。"
+    },
+    "RoofBoundary": {
+      "structural_role": "代表屋面泥背与瓦作厚度的非承重包络边界（教学退隐 D 层），同时标示悬山出际 3.6 宋尺之抟风边界。",
+      "construction_method": "以半透明轻薄壳体包络三折屋面与檐口飞檐，避免遮挡内部梁栿、挑斡与驼峰结构。",
+      "section_summary": "第六等材：按出际 90 分°（3.60 宋尺 / 1.123 m）及三折坡面（P4: 35.56°/28.78°/21.37°；P5: 36.05°/29.17°/21.84°）包络。",
+      "placement_rule": "STEP_10 最后合龙；支持在 X-Ray 或剖切模式下精准穿透拾取深层木构件。",
+      "upper_contacts": [],
+      "lower_contacts": ["WangBan", "Chuan", "FeiZi", "JiTuan", "ZiJiaoLiang"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "双轴分离典型：复原依据 A（举折轮廓合卷五）；几何表达保真度示意（D 层瓦作概括包络）。"
+    },
+    "BoFengBan": {
+      "structural_role": "悬山屋顶两山出际槫头之外的封山保护构件，遮护槫头端面免遭风雨侵蚀并形成悬山立面轮廓。",
+      "construction_method": "卷五《抟风版》载“广两材至三材（30–45分°），厚三分至四分，上架两面各斜出搭掌长二尺五寸至三尺”。",
+      "section_summary": "第六等材：广 30 分°（374.40 mm）、厚 3.5 分°（43.68 mm）；悬山出际 3.60 宋尺（五等材 3.96 宋尺，均合 3.5–4.0 尺规定）。",
+      "placement_rule": "【概念条文卡 · 未单建实体】本平台主体采用厦两头造角梁演示，抟风版边界映射至 RoofBoundary 两山边缘供对比学习。",
+      "upper_contacts": [],
+      "lower_contacts": ["RoofBoundary", "JiTuan", "ZhongPingTuan", "XiaPingTuan"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 A（卷五《抟风版》《栋》）；表达保真度省略（概念条文卡）。"
+    },
+    "ZheChuanBan": {
+      "structural_role": "铺作方上（柱头方/罗汉方）斜安之木板，用于遮封外檐铺作间缝隙，防鸟雀风雪进入室内。",
+      "construction_method": "卷四《总铺作次序》明确“单栱/重栱方上斜安（斜施）遮椽版”。",
+      "section_summary": "第六等材：厚约 2.5 分°（31.20 mm），沿铺作外跳坡面斜安。",
+      "placement_rule": "【概念条文卡 · 未单建实体】空间位置对应外檐铺作方上缘斜铺线，教学映射至 WangBan 基层示意层。",
+      "upper_contacts": ["WangBan", "Chuan"],
+      "lower_contacts": ["LingGong", "ManGong", "ChenFangTou"],
+      "lateral_contacts": [],
+      "evidence_boundary_note": "复原依据 A（卷四《总铺作次序》）；表达保真度省略（概念条文卡，保留 D 层教学色标）。"
+    }
+  }
+}

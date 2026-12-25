@@ -1,0 +1,44 @@
+{
+  "_security_notice": "严禁在此文件或任何源码中硬编码 API Key / Token / Secret。运行时由 GDScript 自动读取对应环境变量。",
+  "active_provider": "anthropic",
+  "providers": {
+    "anthropic": {
+      "protocol": "anthropic_messages",
+      "base_url_env": "ANTHROPIC_BASE_URL",
+      "default_base_url": "https://api.anthropic.com",
+      "api_key_env": "ANTHROPIC_AUTH_TOKEN",
+      "fallback_api_key_env": "ANTHROPIC_API_KEY",
+      "model_env": "ANTHROPIC_MODEL",
+      "default_model": "opencode-go/deepseek-v4.1-flash",
+      "endpoint_path": "/v1/messages",
+      "temperature": 0.1,
+      "max_tokens": 2400
+    },
+    "zhipu": {
+      "protocol": "openai_chat",
+      "base_url_env": "ZHIPU_BASE_URL",
+      "default_base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "api_key_env": "ZHIPU_API_KEY",
+      "model_env": "ZHIPU_MODEL",
+      "default_model": "glm-4-plus",
+      "endpoint_path": "/chat/completions",
+      "temperature": 0.1,
+      "max_tokens": 2400
+    },
+    "openai_compatible": {
+      "protocol": "openai_chat",
+      "base_url_env": "OPENAI_BASE_URL",
+      "default_base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_env": "OPENAI_MODEL",
+      "default_model": "gpt-4o-mini",
+      "endpoint_path": "/chat/completions",
+      "temperature": 0.1,
+      "max_tokens": 2400
+    },
+    "offline_deterministic": {
+      "protocol": "offline_graphrag_synthesizer",
+      "description": "无网络或未配置环境变量密钥时，直接由内置 GraphRAG 检索引擎基于结构化图谱与原典切片生成四段式教学答复"
+    }
+  }
+}

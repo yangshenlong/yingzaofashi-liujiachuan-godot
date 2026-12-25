@@ -1,0 +1,35 @@
+# Godot 4.8+ cache & build outputs
+.godot/
+.nomedia
+export/
+exports/
+build/
+*.pck
+*.exe
+*.apk
+*.aab
+*.wasm
+
+# Local audit, presentation, and raw benchmark outputs
+audits/
+
+# Python cache (for benchmark helper scripts)
+__pycache__/
+*.py[cod]
+.venv/
+*venv*/
+
+# Local user configs & secrets (never commit API keys)
+llm_user_config.json
+learning_progress.json
+.env
+.env.*
+
+# OS & editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.swp
+*~

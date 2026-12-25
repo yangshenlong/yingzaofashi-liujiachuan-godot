@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.1.0",
+  "module": "F-05",
+  "title": "《营造法式》六架椽屋制度理解与构造思辨综合练习题库（v1.0.0 二十题五类版）",
+  "categories": [
+    {
+      "id": "sizing_selection",
+      "name": "选型核算",
+      "description": "给定厅堂净跨诉求与材等条件，选配卷三十一六架椽侧样并校核柱径、月梁断面、第五等材非线性与举折尺度"
+    },
+    {
+      "id": "diagram_picking",
+      "name": "读图指认",
+      "description": "直接在三维视口中左键点选目标构件完成作答（亦支持选项按钮兜底）"
+    },
+    {
+      "id": "structural_diagnosis",
+      "name": "错漏诊断",
+      "description": "在三维构架与制度陈述中识别违背卷四、卷五条文的构造错漏并分析传力后果"
+    },
+    {
+      "id": "assembly_sequencing",
+      "name": "工序试错",
+      "description": "掌握从平壁点草架到屋盖合龙的十步营造 DAG 承托前置约束"
+    },
+    {
+      "id": "paradata_discrimination",
+      "name": "依据辨析",
+      "description": "辨析原典直据/跨卷合成/遗构推断/表达示意双轴分离与宋金遗构边界"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "EX-01",
+      "category": "sizing_selection",
+      "question_type": "mcq",
+      "title": "厅堂非对称移柱扩跨侧样选型与四椽栿断面校核",
+      "prompt": "拟建三开间六架椽㼧瓦厅堂（第六等材，1分°=12.48mm），要求在不增加内柱数量的前提下消减殿心障碍，营造深达四架椽的主体空间。应选用卷三十一三种侧样中的哪一种？其后部四椽栿月梁广度与厅堂柱径分别为多少分°？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "explode_level": 0, "ortho_section": true, "comp_codes": ["SiChuanFu", "RuFu"]},
+      "options": [
+        "A. 分心用三柱（3+3）；四椽栿广42分°；柱径30分°（两材）",
+        "B. 乳栿对四椽栿用三柱（2+4）；四椽栿月梁广50分°；柱径36分°（两材一栔）",
+        "C. 前乳栿后劄牵用四柱（2+3+1）；四椽栿月梁广55分°；柱径36分°",
+        "D. 前后乳栿用四柱（2+2+2）；四椽栿月梁广50分°；柱径42分°"
+      ],
+      "correct_index": 1,
+      "explanation": "V2“乳栿对四椽栿用三柱（2+4）”仍设 1 根内柱（非对称移柱扩跨），前乳栿 42 分°、后四椽栿月梁广 50 分°，柱径两材一栔 = 36 分°（449.28 mm）。",
+      "citations": ["《营造法式》卷三十一《大木作制度图样下》", "《营造法式》卷五《柱》《梁》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-02",
+      "category": "sizing_selection",
+      "question_type": "mcq",
+      "title": "㼧瓦六架椽厅堂举屋总高与中、下平槫折屋核算",
+      "prompt": "六架椽㼧瓦厅堂四铺作单抄基准态下，设前后橑檐方心总跨度为 L，按卷五《举折》举屋并“每尺折一寸，每架自上递减半”折屋。其脊槫背总举高 H 占 L 的比例与中、下平槫折高分别为？",
+      "viewport_action": {"variant": "V1", "material_mode": "realistic", "explode_level": 0, "ortho_section": true, "comp_codes": ["JiTuan", "ZhongPingTuan", "XiaPingTuan"]},
+      "options": [
+        "A. H = 0.2500L；第一缝折 H/10，第二缝折 H/10",
+        "B. H = 0.2700L；第一缝折 H/10，第二缝折 H/20",
+        "C. H = 0.2625L；第一缝折 H/8，第二缝折 H/16",
+        "D. H = 0.3333L；连续抛物曲面平滑降落"
+      ],
+      "correct_index": 1,
+      "explanation": "㼧瓦厅堂先四分举一（0.25L），再每尺加八分（0.25×1.08=0.2700L）；折屋第一缝（中平槫）折 H/10，第二缝（下平槫）折 H/20。",
+      "citations": ["《营造法式》卷五《举折》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-03",
+      "category": "sizing_selection",
+      "question_type": "mcq",
+      "title": "第五等材非线性换算与 266/342/266 分档求解",
+      "prompt": "将六等材（1分°=12.48mm）六架椽屋升为五等材（1分°=13.728mm）时，为何不能对全屋尺寸直接 ×1.10？在保留 1-2-1 补间及 14/18 档整数对正前提下，合规的五等材平面开间解为？",
+      "viewport_action": {"variant": "V3", "material_mode": "realistic", "explode_level": 1, "ortho_section": false, "comp_codes": ["YanZhu", "Chuan"]},
+      "options": [
+        "A. 可直接全屋 ×1.10，开间仍保持 280/360/280 分°",
+        "B. 角柱生起固定 2 寸(62.40mm)致差 6.24mm，原 20 分°椽距扩至 8.80 寸超限；取整数 d=19.0 分°(8.36 寸)得次间 266 / 当心间 342 / 次间 266 分°（通面阔 874 分°）",
+        "C. 仅把当心间拓至 390 分°即可完美对正无错位",
+        "D. 五等材布椽上限放宽至 10 宋寸"
+      ],
+      "correct_index": 1,
+      "explanation": "三间角柱生起固定 2 宋寸（62.40mm，直接 ×1.10 多算 6.24mm），布椽心距固定 8.0–8.5 宋寸（原 20 分°达 8.80 寸超限）；仅拓 390 分°时心间心至耍头心为 3.5 档错半档。取 d=19.0 分°（8.36 寸）得 266/342/266 分°（通面阔 874 分°=11.9983m）。",
+      "citations": ["《营造法式》卷四《材》、卷五《柱》《椽》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-04",
+      "category": "sizing_selection",
+      "question_type": "mcq",
+      "title": "五铺作后檐换瓦敏感性净余量与临界系数核算",
+      "prompt": "五铺作耦合方案（M-04，L=870分°，后四椽栿背=125分°，叠厚=53分°）若从㼧瓦（k=0.2700）改为坡度更缓的瓪瓦（k=0.2625）而保持梁背与柱网不动，下平槫交互枓底距后四椽栿背的净余量将如何变化？临界系数 k 约为？",
+      "viewport_action": {"variant": "V2_P5", "material_mode": "realistic", "ortho_section": true, "comp_codes": ["XiaPingTuan", "TuoFeng", "SiChuanFu"]},
+      "options": [
+        "A. 由 +14.19 mm 增大至 +28.30 mm；无临界干涉",
+        "B. 由 +14.19 mm 变为 −11.51 mm（发生几何干涉冲突）；临界点 k ≈ 0.26586",
+        "C. 始终保持恒定 49.92 mm",
+        "D. 由 +14.19 mm 变为 +2.10 mm；临界点 k ≈ 0.2500"
+      ],
+      "correct_index": 1,
+      "explanation": "㼧瓦（0.2700）时枓底 126.1368 分°，净余量 +1.1368 分°=+14.19 mm（设薄隐枓垫）；瓪瓦（0.2625）时枓底降至 124.0774 分°，低于梁背 −0.9226 分°=−11.51 mm 发生碰撞！临界点 k ≈ 0.26586。",
+      "citations": ["《营造法式》卷五《举折》", "F-04 换瓦敏感性试算工具"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-05",
+      "category": "diagram_picking",
+      "question_type": "pick_3d",
+      "target_comp_codes": ["TuoJiao"],
+      "title": "【三维点选】指认中下平槫缝斜撑“托脚”",
+      "prompt": "🎯 请直接在三维视口中左键点击「托脚」（自底层梁首或平梁端向屋心斜安、抱槫出卯的斜撑构件），也可点击下方备选按钮提交。",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "explode_level": 1, "ortho_section": false, "comp_codes": []},
+      "options": ["点选：托脚 (TuoJiao)", "点选：叉手 (ChaShou)", "点选：驼峰 (TuoFeng)", "点选：蜀柱 (ShuZhu)"],
+      "correct_index": 0,
+      "explanation": "托脚位于中下平槫缝，自梁首向里斜撑抱槫；叉手位于平梁上夹持脊槫，二者位置与作用不同。",
+      "citations": ["《营造法式》卷五《侏儒柱》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-06",
+      "category": "diagram_picking",
+      "question_type": "pick_3d",
+      "target_comp_codes": ["DingHuaMoKeGong"],
+      "title": "【三维点选】指认屋脊三角上角“丁华抹颏栱”",
+      "prompt": "🎯 请直接在三维视口中左键点击「丁华抹颏栱」（叉手上角内安栱两面出耍头者，位于脊槫蜀柱顶与叉手交汇处）。",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "explode_level": 0, "ortho_section": true, "comp_codes": []},
+      "options": ["点选：丁华抹颏栱 (DingHuaMoKeGong)", "点选：替木 (TiMu)", "点选：顺脊串 (ShunJiChuan)", "点选：令栱 (LingGong)"],
+      "correct_index": 0,
+      "explanation": "卷五《侏儒柱》载：“叉手上角内安栱两面出耍头者，谓之丁华抹颏栱”。",
+      "citations": ["《营造法式》卷五《侏儒柱》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-07",
+      "category": "diagram_picking",
+      "question_type": "pick_3d",
+      "target_comp_codes": ["XiaAng"],
+      "title": "【三维点选】指认五铺作核心杠杆斜件“下昂”",
+      "prompt": "🎯 视口已切换至 M-04 五铺作耦合态，请直接在三维视口中左键点击「下昂」（垂尖向外挑起第二跳令栱与橑檐方的斜置构件）。",
+      "viewport_action": {"variant": "V2_P5", "material_mode": "realistic", "explode_level": 0, "ortho_section": true, "comp_codes": []},
+      "options": ["点选：下昂 (XiaAng)", "点选：华栱 (HuaGong)", "点选：华头子 (HuaTouZi)", "点选：耍头 (ShuaTou)"],
+      "correct_index": 0,
+      "explanation": "下昂（飞昂）在五铺作单抄单下昂中位于第一跳华栱之上、第二跳处斜垂出尖，外挑橑檐方、内借栿压或挑斡平衡。",
+      "citations": ["《营造法式》卷四《飞昂》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-08",
+      "category": "diagram_picking",
+      "question_type": "pick_3d",
+      "target_comp_codes": ["TiaoWo"],
+      "title": "【三维点选】指认补间铺作彻上明造“挑斡”",
+      "prompt": "🎯 请在 M-04 五铺作耦合态三维视口中直接左键点击「挑斡」（补间铺作里转斜上抵承下平槫下交互枓的斜杆，Level C）。",
+      "viewport_action": {"variant": "V2_P5", "material_mode": "realistic", "explode_level": 0, "ortho_section": true, "comp_codes": []},
+      "options": ["点选：挑斡 (TiaoWo)", "点选：昂栓 (AngShuan)", "点选：牛脊矮柱 (NiuJiAiZhu)", "点选：托脚 (TuoJiao)"],
+      "correct_index": 0,
+      "explanation": "挑斡用于五铺作彻上明造补间铺作无横梁可压之时，实证应援引金初陵川龙岩寺中殿（1129）与西溪二仙庙后殿（1142）。",
+      "citations": ["《营造法式》卷四《飞昂》", "宋金遗构 A-06/A-07"],
+      "paradata_level": "C"
+    },
+    {
+      "id": "EX-09",
+      "category": "structural_diagnosis",
+      "question_type": "mcq",
+      "title": "四铺作单抄铺作制度错漏诊断（单栱造禁配泥道/慢栱）",
+      "prompt": "某复原模型在四铺作单抄基准方案（V1/V2/V3）的柱心处放置了 62 分° 泥道栱并叠加 92 分° 慢栱，还在跳头放置了 62 分° 瓜子栱。下列诊断完全正确的是？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "ortho_section": false, "comp_codes": ["LingGong", "HuaGong"]},
+      "options": [
+        "A. 完全符合《营造法式》四铺作单抄规制",
+        "B. 严重违背卷四《栱》规定：四铺作单抄全用单栱造，柱心只用 72 分° 令栱（无泥道栱与慢栱）；瓜子栱与重栱仅用于五铺作以上重栱造",
+        "C. 只需删掉慢栱，保留泥道栱和瓜子栱即可",
+        "D. 四铺作单抄应当只用慢栱不用令栱"
+      ],
+      "correct_index": 1,
+      "explanation": "卷四《栱》明载：“（泥道栱）若枓口跳及铺作全用单栱造者，只用令栱”；“（瓜子栱）四铺作以下不用”。故 V1/V2/V3 严守单栱造（72 分° 令栱），仅 M-04 五铺作柱心设 62 分° 泥道栱叠 92 分° 慢栱、第一跳置 62 分° 瓜子栱。",
+      "citations": ["《营造法式》卷四《栱》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-10",
+      "category": "structural_diagnosis",
+      "question_type": "mcq",
+      "title": "上部梁架纵向稳定错漏诊断：襻间与托脚违例",
+      "prompt": "检查模型下平槫与中平槫缝发现：两材襻间在相邻开间处同高直通拼接，且托脚从梁尾向外檐斜插而非向里斜抵上层平槫。这违背了哪两项规则？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "explode_level": 2, "ortho_section": false, "comp_codes": ["TuoJiao", "PanJian"]},
+      "options": [
+        "A. 仅影响美观，不影响结构",
+        "B. 违背两材襻间“隔间上下相闪”与托脚“自梁首向里斜安、抱槫出卯托向上槫缝”之制，削弱纵向连续性与侧向三角稳定",
+        "C. 襻间不应用于厅堂，托脚仅用于草架",
+        "D. 托脚应垂直立于梁背正中"
+      ],
+      "correct_index": 1,
+      "explanation": "两材襻间须“隔间上下相闪”交错搭接；托脚须自梁首向屋心斜抱上层平槫形成三角稳定。",
+      "citations": ["《营造法式》卷五《侏儒柱》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-11",
+      "category": "structural_diagnosis",
+      "question_type": "mcq",
+      "title": "五铺作单抄单下昂耦合联动错漏诊断",
+      "prompt": "把 V2 从四铺作单抄升为五铺作单抄单下昂时，若仅加装下昂而未外移橑檐方、未重算举高、未设牛脊槫且将补间昂尾悬空，哪项诊断最全面？",
+      "viewport_action": {"variant": "V2_P5", "material_mode": "realistic", "ortho_section": true, "show_force_flow": true, "comp_codes": ["XiaAng", "NiuJiTuan", "TiaoWo"]},
+      "options": [
+        "A. 只需加一根下昂即可，其余不必联动",
+        "B. 违背多重联动：橑檐方外移→跨度 L 增 60 分°→举高 H 增 16.2 分°（连同铺作高增 21 分°总升脊槫 +37.2 分°）；第一跳心须增设牛脊槫；补间彻上明造须以挑斡抵下平槫",
+        "C. 必须将三柱改为四柱才可用下昂",
+        "D. 补间下昂后尾锯短悬空即可"
+      ],
+      "correct_index": 1,
+      "explanation": "四升五铺作是全局几何耦合：橑檐方跨度、铺作总高、举折高程、前内柱实高、蜀柱净高与牛脊槫/挑斡均须联动重算。",
+      "citations": ["《营造法式》卷四《飞昂》、卷五《栋》《举折》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-12",
+      "category": "structural_diagnosis",
+      "question_type": "mcq",
+      "title": "大角梁与梢间生头木缺失的屋面错漏诊断",
+      "prompt": "若厦两头造（歇山）六架椽厅堂在 STEP_09 遗漏了梢间生头木与子角梁，仅将直槫平通至角部，将直接引发何种构造缺陷？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "explode_level": 0, "ortho_section": false, "comp_codes": ["DaJiaoLiang", "ZiJiaoLiang", "ShengTouMu"]},
+      "options": [
+        "A. 仅造成脊槫偏低 1 寸",
+        "B. 无法实现转角生势圜和与翼角飞檐外挑，翼角椽与飞子外端失依悬空，违背卷五《栋》《阳马》转过两椽之制",
+        "C. 柱础将直接沉降",
+        "D. 内柱高度需要改为与檐柱等高"
+      ],
+      "correct_index": 1,
+      "explanation": "卷五《栋》载两梢间槫背并安生头木令生势圜和；卷五《阳马》载厦两头造转过两椽并叠子角梁挑飞檐。",
+      "citations": ["《营造法式》卷五《栋》《阳马》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-13",
+      "category": "assembly_sequencing",
+      "question_type": "mcq",
+      "title": "STEP_01“平壁点草架”前置法定地位",
+      "prompt": "在十步营造工序 DAG 中，为什么 STEP_01「平壁点草架定侧样」必须严格排在立柱、下料和攒装之前？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "ortho_section": true, "comp_codes": []},
+      "options": [
+        "A. 仅供匠人绘画留念，与下料无关",
+        "B. 卷五明载先按 1:10 侧画平正壁上定举之峻慢、折之圜和，“然后可见屋内梁柱之高下，卯眼之远近”，是全屋下料与卯口坐标母本",
+        "C. 只有五铺作才需要点草架",
+        "D. 可以等铺椽后再补做点草架"
+      ],
+      "correct_index": 1,
+      "explanation": "未完成点草架放样即加工立柱，会导致屋内柱实高（413.33 / 385.66 / 448.91 分°）与主梁卯眼全面错位。",
+      "citations": ["《营造法式》卷五《举折》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-14",
+      "category": "assembly_sequencing",
+      "question_type": "mcq",
+      "title": "跳过 STEP_03 柱额顺栿串锁合直接攒装铺作的后果",
+      "prompt": "沙盒中若柱础刚铺好（完成 STEP_02），学生直接点击 STEP_04 攒装外檐柱头与补间铺作，DAG 引擎将拦截并红光高亮哪一步？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "ortho_section": false, "comp_codes": ["YanZhu", "LanE", "ShunFuChuan"]},
+      "options": [
+        "A. STEP_01 点草架",
+        "B. STEP_03 立柱、安阑额由额普拍方与贯顺栿串（立柱未立、阑额未就位则补间铺作完全悬空）",
+        "C. STEP_06 驼峰与下平槫",
+        "D. 不会被拦截，铺作可直接坐台基"
+      ],
+      "correct_index": 1,
+      "explanation": "柱头铺作须坐于檐柱覆盆顶，补间铺作须坐于阑额/普拍方之上，故 STEP_03 为 STEP_04 的直接前置依赖。",
+      "citations": ["assembly_dag.json", "《营造法式》卷五《阑额》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-15",
+      "category": "assembly_sequencing",
+      "question_type": "mcq",
+      "title": "脊槫与平梁的跨步重力承托依赖",
+      "prompt": "尝试执行 STEP_08「立蜀柱叉手并上架脊槫」之前，哪一项是必不可少的直接承托前置工序？",
+      "viewport_action": {"variant": "V2", "material_mode": "realistic", "ortho_section": true, "comp_codes": ["PingLiang", "ShuZhu", "ChaShou", "JiTuan"]},
+      "options": [
+        "A. STEP_10 铺钉飞子与望版",
+        "B. STEP_07 叠架平梁下驼峰支承、架设平梁及中平槫体系",
+        "C. STEP_09 安设大角梁与生头木",
+        "D. 无需平梁，脊槫可直接跨在檐柱上"
+      ],
+      "correct_index": 1,
+      "explanation": "蜀柱与叉手下脚必须坐于 STEP_07 平梁背上，无平梁则屋脊三角桁架完全悬空失稳。",
+      "citations": ["assembly_dag.json", "《营造法式》卷五《侏儒柱》"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-16",
+      "category": "assembly_sequencing",
+      "question_type": "mcq",
+      "title": "五铺作牛脊槫就位与屋面铺椽（STEP_10）的先后次序",
+      "prompt": "在 M-04 五铺作耦合方案中，为何必须先完成 STEP_09（橑檐方、角梁、生头木及牛脊槫与矮柱）才能进入 STEP_10 斜批搭钉各架椽与飞子？",
+      "viewport_action": {"variant": "V2_P5", "material_mode": "realistic", "ortho_section": true, "comp_codes": ["NiuJiTuan", "LiaoYanFang", "Chuan"]},
+      "options": [
+        "A. 仅因为动画播放顺序这样安排",
+        "B. 檐椽外端须三点共线搭承于下平槫—牛脊槫—橑檐方之上，翼角椽须搭于大/子角梁之上，未完备全部承椽支承线即铺椽将造成悬空",
+        "C. 可以先铺飞子和望版再插橑檐方",
+        "D. 牛脊槫属于非承重装饰件，最后贴上即可"
+      ],
+      "correct_index": 1,
+      "explanation": "卷五《椽》要求各架椽斜批搭钉于全部已就位之槫与橑檐方（P5 含牛脊槫）上，是典型的重力承托偏序。",
+      "citations": ["《营造法式》卷五《栋》《椽》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-17",
+      "category": "paradata_discrimination",
+      "question_type": "mcq",
+      "title": "开化寺/河底成汤庙 vs 龙岩寺/西溪二仙庙遗构实证边界",
+      "prompt": "以下关于北宋高平开化寺大雄宝殿、泽州河底成汤庙正殿与金初陵川龙岩寺中殿、西溪二仙庙后殿在“五铺作补间挑斡”论证中的角色辨析，完全正确的是？",
+      "viewport_action": {"variant": "V2_P5", "material_mode": "paradata", "ortho_section": true, "comp_codes": ["XiaAng", "TiaoWo"]},
+      "options": [
+        "A. 四座殿宇两柱间均有木构补间挑斡，可互为实证",
+        "B. 高平开化寺大雄宝殿与泽州河底成汤庙正殿两柱间均无木构出跳补间铺作，仅可参照柱头“栿压”，绝不可实证补间挑斡；补间挑斡须指向金初陵川龙岩寺中殿（1129）与西溪二仙庙后殿（1142）",
+        "C. 只有高平开化寺能证补间挑斡，龙岩寺不能",
+        "D. 高平开化寺属于八架椽殿阁，不可参照六架椽"
+      ],
+      "correct_index": 1,
+      "explanation": "严守宋金遗构边界：开化寺仅在双重柱头枋隐刻影作、河底成汤庙无补间，二殿绝不可用于实证补间挑斡；补间挑斡核心实证为陵川龙岩寺中殿与西溪二仙庙后殿（Paradata Level C）。",
+      "citations": ["songjin_cases_corpus.json", "俞莉娜、徐怡涛(2016)"],
+      "paradata_level": "C"
+    },
+    {
+      "id": "EX-18",
+      "category": "paradata_discrimination",
+      "question_type": "mcq",
+      "title": "双轴 Paradata 分离原则：D 层望版与瓦作边界的依据等级",
+      "prompt": "在平台采用的双轴 Paradata（复原依据来源 A/B/C/U × 几何表达保真度 完整/近似/示意/省略）中，非承重退隐 D 层（望版 WangBan / 瓦作边界 RoofBoundary）应如何正确标注？",
+      "viewport_action": {"variant": "V2", "material_mode": "paradata", "explode_level": 1, "ortho_section": false, "comp_codes": ["WangBan", "RoofBoundary"]},
+      "options": [
+        "A. 依据来源为 D，因为模型将它半透明化了",
+        "B. 复原依据来源仍为 A（原典有举折轮廓与出际明文），仅几何表达保真度为“示意”（D 层为视口退隐显示层）",
+        "C. 依据来源为 U（完全未知臆造）",
+        "D. 依据来源为 C，表达保真度为“完整”"
+      ],
+      "correct_index": 1,
+      "explanation": "双轴解耦避免把“几何简化程度”误等同于“历史证据弱”。D 层屋面边界在原典中有明确轮廓规定，故依据仍为 A、几何表达为示意。",
+      "citations": ["The London Charter (2009)", "YFS_C24"],
+      "paradata_level": "A"
+    },
+    {
+      "id": "EX-19",
+      "category": "paradata_discrimination",
+      "question_type": "mcq",
+      "title": "卷三十一陶湘本图十九、图二十版本校勘辨析",
+      "prompt": "关于 1925 年武进陶湘本《营造法式》卷三十一六架椽屋图十九与图二十的学术校订，下列陈述准确的是？",
+      "viewport_action": {"variant": "V3", "material_mode": "paradata", "ortho_section": true, "show_overlay": true, "comp_codes": ["NeiZhu", "RuFu", "ZhaQian"]},
+      "options": [
+        "A. 陶本原图无任何讹误，均称“草架侧样”",
+        "B. 卷三十一应称“厅堂等间缝内用梁柱侧样”；图十九误题“四柱”且多绘一柱（校订为三柱 V2），图二十左内柱偏内须外移一步架（校订为四柱 V3）",
+        "C. 图十九应改作五柱，图二十应改作两柱",
+        "D. 原图外檐已精确绘出五铺作单抄单下昂与牛脊槫"
+      ],
+      "correct_index": 1,
+      "explanation": "参校梁思成、陈明达、潘谷西校订：图十九订正为乳栿对四椽栿用三柱（V2），图二十左内柱外移一步架订正为前乳栿后劄牵用四柱（V3），且六架椽原图均简绘四铺作单抄。",
+      "citations": ["卷三十一校勘记", "梁思成《营造法式注释》"],
+      "paradata_level": "B"
+    },
+    {
+      "id": "EX-20",
+      "category": "paradata_discrimination",
+      "question_type": "mcq",
+      "title": "普拍方原典限定语境与四级 Paradata 综合归类",
+      "prompt": "为什么外檐厅堂栏额上的「普拍方」在本平台中被标为 Paradata Level C，而厅堂柱径 36 分° 标为 Level A？",
+      "viewport_action": {"variant": "V2", "material_mode": "paradata", "ortho_section": false, "comp_codes": ["PuPaiFang", "YanZhu"]},
+      "options": [
+        "A. 因为普拍方是清代才发明的构件",
+        "B. 《营造法式》正文仅在卷四《平坐》明载普拍方，卷五《阑额》未明言外檐柱头必施，厅堂配置系参照宋金遗构推断（Level C）；柱径“两材一栔=36分°”由卷五《柱》直接锁定（Level A）",
+        "C. 因为普拍方不影响任何力学传导",
+        "D. 二者其实都应统一标为 Level D"
+      ],
+      "correct_index": 1,
+      "explanation": "严格区分文本直接规定（Level A）与跨语境/遗构参照推断（Level C），确保数字复原过程的认识论透明。",
+      "citations": ["《营造法式》卷四《平坐》、卷五《柱》"],
+      "paradata_level": "C"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <!-- 《营造法式》卷三十一图样四十八：六架椽屋前乳栿后劄牵用四柱（2+3+1，四铺作单抄） -->
+  <rect width="1200" height="720" fill="none"/>
+  <g stroke="#f0d9a7" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <line x1="120" y1="620" x2="1080" y2="620" stroke-dasharray="10,6" stroke-width="1.6"/>
+    <!-- 四柱：前檐柱(240)、前内柱(480)、后内柱(840)、后檐柱(960) -->
+    <rect x="228" y="370" width="24" height="250"/>
+    <rect x="468" y="218" width="24" height="402"/>
+    <rect x="828" y="264" width="24" height="356"/>
+    <rect x="948" y="370" width="24" height="250"/>
+    <!-- 前乳栿(2架) + 中三椽栿(3架) + 后劄牵(1架) -->
+    <rect x="240" y="302" width="230" height="26"/>
+    <rect x="490" y="298" width="340" height="28"/>
+    <rect x="850" y="304" width="110" height="22"/>
+    <!-- 平梁与屋顶 -->
+    <rect x="480" y="198" width="240" height="22"/>
+    <line x1="600" y1="198" x2="600" y2="112"/>
+    <line x1="505" y1="198" x2="600" y2="112" stroke="#f5a64a"/>
+    <line x1="695" y1="198" x2="600" y2="112" stroke="#f5a64a"/>
+    <polyline points="183,294 360,252 480,186 600,108 720,186 840,252 1017,294" stroke="#ffd166" stroke-width="2.6"/>
+  </g>
+  <g fill="#f6e7c1" font-family="Microsoft YaHei, SimSun, sans-serif" font-size="18">
+    <text x="48" y="48" font-size="22" font-weight="bold">卷三十一图样四十八对照叠合：六架椽屋前乳栿后劄牵用四柱（2+3+1 · 四铺作单抄）</text>
+    <text x="305" y="352" font-size="15">前乳栿（2架）</text>
+    <text x="605" y="352" font-size="15">中三椽栿（3架）</text>
+    <text x="862" y="352" font-size="15">后劄牵（1架）</text>
+    <text x="445" y="644" font-size="14">前内柱</text>
+    <text x="805" y="644" font-size="14">后内柱（下平槫缝）</text>
+  </g>
+</svg>

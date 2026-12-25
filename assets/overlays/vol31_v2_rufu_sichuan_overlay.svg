@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <!-- 《营造法式》卷三十一图样四十八：六架椽屋乳栿对四椽栿用三柱（2+4，四铺作单抄）古今正交叠合参考线图 -->
+  <rect width="1200" height="720" fill="none"/>
+  <g stroke="#f0d9a7" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <line x1="120" y1="620" x2="1080" y2="620" stroke-dasharray="10,6" stroke-width="1.6"/>
+    <!-- 三柱：前檐柱(x=240)、前内柱(x=480，偏前2架)、后檐柱(x=960) -->
+    <rect x="228" y="370" width="24" height="250"/>
+    <rect x="468" y="218" width="24" height="402"/>
+    <rect x="948" y="370" width="24" height="250"/>
+    <!-- 外檐四铺作单抄 -->
+    <path d="M210 370 L270 370 L270 342 L195 342 L195 322 L285 322 L285 304 L182 304 L182 370 Z" stroke="#58d5c9" stroke-width="2"/>
+    <path d="M930 370 L990 370 L990 342 L1005 342 L1005 322 L915 322 L915 304 L1018 304 L1018 370 Z" stroke="#58d5c9" stroke-width="2"/>
+    <!-- 前乳栿(2架)对后四椽栿(4架) -->
+    <rect x="240" y="302" width="230" height="26"/>
+    <rect x="490" y="298" width="470" height="32"/>
+    <!-- 平梁(2架)叠置于内柱及后四椽栿驼峰上 -->
+    <rect x="480" y="198" width="240" height="22"/>
+    <rect x="708" y="220" width="24" height="78" stroke="#f5a64a"/>
+    <line x1="600" y1="198" x2="600" y2="112"/>
+    <line x1="505" y1="198" x2="600" y2="112" stroke="#f5a64a"/>
+    <line x1="695" y1="198" x2="600" y2="112" stroke="#f5a64a"/>
+    <!-- 槫位与举折线 -->
+    <circle cx="600" cy="108" r="10" stroke="#ff7a59" stroke-width="2.5"/>
+    <circle cx="480" cy="186" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="720" cy="186" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="360" cy="252" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="840" cy="252" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <polyline points="183,294 360,252 480,186 600,108 720,186 840,252 1017,294" stroke="#ffd166" stroke-width="2.6"/>
+  </g>
+  <g fill="#f6e7c1" font-family="Microsoft YaHei, SimSun, sans-serif" font-size="18">
+    <text x="48" y="48" font-size="22" font-weight="bold">卷三十一图样四十八对照叠合：六架椽屋乳栿对四椽栿用三柱（2+4 · 四铺作单抄）</text>
+    <text x="305" y="352" font-size="15">乳栿（2架 · 42分°）</text>
+    <text x="660" y="352" font-size="15">四椽栿（4架 · 50分° · 减柱扩堂）</text>
+    <text x="438" y="644" font-size="14">前内柱（承乳栿/四椽栿对接）</text>
+    <text x="550" y="92" font-size="15" fill="#ffd166">脊槫（H = 0.27L）</text>
+  </g>
+</svg>

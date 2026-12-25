@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <!-- 《营造法式》卷三十一图样四十八：六架椽屋分心用三柱（3+3，四铺作单抄）古今正交叠合参考线图 -->
+  <rect width="1200" height="720" fill="none"/>
+  <g stroke="#f0d9a7" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <!-- 地面基准线与柱脚墨心 -->
+    <line x1="120" y1="620" x2="1080" y2="620" stroke-dasharray="10,6" stroke-width="1.6"/>
+    <!-- 三柱：前檐柱(x=240)、分心中柱(x=600)、后檐柱(x=960) -->
+    <rect x="228" y="370" width="24" height="250"/>
+    <rect x="588" y="218" width="24" height="402"/>
+    <rect x="948" y="370" width="24" height="250"/>
+    <!-- 外檐四铺作单抄（无昂） -->
+    <path d="M210 370 L270 370 L270 342 L195 342 L195 322 L285 322 L285 304 L182 304 L182 370 Z" stroke="#58d5c9" stroke-width="2"/>
+    <path d="M930 370 L990 370 L990 342 L1005 342 L1005 322 L915 322 L915 304 L1018 304 L1018 370 Z" stroke="#58d5c9" stroke-width="2"/>
+    <!-- 前后三椽栿对接于中柱（3+3） -->
+    <rect x="240" y="302" width="350" height="28"/>
+    <rect x="610" y="302" width="350" height="28"/>
+    <!-- 平梁与驼峰、蜀柱、叉手、托脚 -->
+    <rect x="480" y="198" width="240" height="22"/>
+    <line x1="600" y1="198" x2="600" y2="112"/>
+    <line x1="505" y1="198" x2="600" y2="112" stroke="#f5a64a"/>
+    <line x1="695" y1="198" x2="600" y2="112" stroke="#f5a64a"/>
+    <line x1="360" y1="302" x2="480" y2="210" stroke="#f5a64a" stroke-dasharray="6,4"/>
+    <line x1="840" y1="302" x2="720" y2="210" stroke="#f5a64a" stroke-dasharray="6,4"/>
+    <!-- 槫位（脊槫、中平槫、下平槫、橑檐方） -->
+    <circle cx="600" cy="108" r="10" stroke="#ff7a59" stroke-width="2.5"/>
+    <circle cx="480" cy="186" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="720" cy="186" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="360" cy="252" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="840" cy="252" r="9" stroke="#ff7a59" stroke-width="2.2"/>
+    <rect x="176" y="294" width="14" height="16" stroke="#ff7a59" stroke-width="2.2"/>
+    <rect x="1010" y="294" width="14" height="16" stroke="#ff7a59" stroke-width="2.2"/>
+    <!-- 点草架举折基准线与折面屋坡 -->
+    <polyline points="183,294 360,252 480,186 600,108 720,186 840,252 1017,294" stroke="#ffd166" stroke-width="2.6"/>
+    <line x1="183" y1="294" x2="600" y2="108" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.6"/>
+    <line x1="1017" y1="294" x2="600" y2="108" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.6"/>
+    <!-- 跨度标注线 -->
+    <line x1="183" y1="655" x2="1017" y2="655" stroke="#58d5c9" stroke-width="1.5"/>
+    <line x1="183" y1="315" x2="183" y2="665" stroke="#58d5c9" stroke-width="1" stroke-dasharray="4,4"/>
+    <line x1="1017" y1="315" x2="1017" y2="665" stroke="#58d5c9" stroke-width="1" stroke-dasharray="4,4"/>
+  </g>
+  <g fill="#f6e7c1" font-family="Microsoft YaHei, SimSun, sans-serif" font-size="18">
+    <text x="48" y="48" font-size="22" font-weight="bold">卷三十一图样四十八对照叠合：六架椽屋分心用三柱（3+3 · 四铺作单抄）</text>
+    <text x="565" y="92" font-size="15" fill="#ffd166">脊槫（总举高 H = 0.27L）</text>
+    <text x="420" y="172" font-size="14">中平槫（折 H/10）</text>
+    <text x="300" y="238" font-size="14">下平槫（折 H/20）</text>
+    <text x="125" y="286" font-size="14" fill="#58d5c9">前橑檐方（出一跳）</text>
+    <text x="375" y="348" font-size="15">前三椽栿（3架）</text>
+    <text x="720" y="348" font-size="15">后三椽栿（3架）</text>
+    <text x="556" y="644" font-size="14">分心中柱</text>
+    <text x="470" y="684" font-size="15" fill="#58d5c9">前后橑檐方心相去跨度 L（六架椽平长 + 前后各一跳）</text>
+  </g>
+</svg>

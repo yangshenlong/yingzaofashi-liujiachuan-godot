@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "《营造法式》六架椽屋数字化教学实践平台 (Godot 4.8)"
+message: "If you use this software, 3D models, or teaching datasets in research or coursework, please cite it using the metadata below."
+type: software
+authors:
+  - alias: yangshenlong
+repository-code: "https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot"
+license:
+  - MIT
+  - CC-BY-NC-4.0
+version: 1.0.0
+date-released: 2026-12-23
+keywords:
+  - Yingzao Fashi
+  - Chinese Timber Architecture
+  - Godot
+  - Digital Heritage
+  - Paradata
+  - GraphRAG
+  - Interactive Learning
+abstract: >-
+  An open-source Godot 4.8 interactive 3D teaching platform for the six-rafter
+  hall (六架椽屋) in Song-dynasty Yingzao Fashi (卷三十一), featuring four
+  comparative timber-frame variants (2,193 semantic mesh instances), ten-step
+  assembly DAG verification, an eight-level hands-on component workbench
+  covering timber, tile, stone, and joinery crafts, dual-axis Paradata
+  provenance, 20 reasoning exercises, and an in-process GraphRAG Q&A agent
+  with full offline fallback.

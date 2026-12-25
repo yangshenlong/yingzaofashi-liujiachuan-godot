@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <!-- 四铺作单抄 vs 五铺作单抄单下昂耦合联动正交比对线图 -->
+  <rect width="1200" height="720" fill="none"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 四铺作基准轮廓（虚线） -->
+    <polyline points="183,294 360,252 480,186 600,108 720,186 840,252 1017,294" stroke="#78a6e8" stroke-width="2" stroke-dasharray="8,6"/>
+    <!-- 五铺作下昂抬升轮廓（实线） -->
+    <polyline points="145,286 205,264 360,236 480,170 600,90 720,170 840,236 995,264 1055,286" stroke="#ff9f43" stroke-width="2.8"/>
+    <!-- 下昂斜杆与挑斡/栿压示意 -->
+    <line x1="150" y1="305" x2="358" y2="238" stroke="#ff5c5c" stroke-width="3.2"/>
+    <line x1="1050" y1="305" x2="842" y2="238" stroke="#ff5c5c" stroke-width="3.2"/>
+    <!-- 牛脊槫（第一跳心上） -->
+    <circle cx="205" cy="264" r="9" stroke="#2ec4b6" stroke-width="2.6"/>
+    <circle cx="995" cy="264" r="9" stroke="#2ec4b6" stroke-width="2.6"/>
+  </g>
+  <g fill="#f6e7c1" font-family="Microsoft YaHei, SimSun, sans-serif" font-size="16">
+    <text x="48" y="48" font-size="22" font-weight="bold">四铺作单抄（虚线 Level A）⇄ 五铺作单抄单下昂（实线 Level B/C）耦合联动线图</text>
+    <text x="530" y="76" fill="#ff9f43">举折联动抬升 ΔH（跨度增 2×单跳距）</text>
+    <text x="95" y="252" fill="#2ec4b6">牛脊槫（第一跳心上 · Level B/C）</text>
+    <text x="72" y="330" fill="#ff5c5c">下昂出两跳 → 橑檐方外移</text>
+    <text x="278" y="218" fill="#ff5c5c">柱头：昂尾栿压 / 补间：挑斡抵下平槫</text>
+  </g>
+</svg>

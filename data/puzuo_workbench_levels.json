@@ -1,0 +1,960 @@
+{
+  "schema_version": "1.0.0",
+  "title": "宋式木作构件拼装练习（八关）",
+  "levels": [
+    {
+      "id": "P4_CT",
+      "order": 1,
+      "badge": "第 1 关 · 入门",
+      "title": "四铺作单抄·柱头铺作拼装",
+      "mode": "build",
+      "glb_path": "res://assets/models/M-02_V2_RufuSichuan.glb",
+      "match_mode": "prefix",
+      "cluster_prefix": "YFS6_V2_SUB2_PZ_CT_F2F_",
+      "camera_distance": 2.35,
+      "camera_pivot_y": 0.34,
+      "pedestal_radius": 0.42,
+      "hover_height": 0.36,
+      "brief": "依据《营造法式》卷四，从底层的栌枓（清称坐斗）开始，逐层选件、转正并对正落位，拼装一朵四铺作单抄（单栱计心）柱头铺作。注意：四铺作单栱造不用泥道栱、慢栱与瓜子栱。",
+      "preplaced": [],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "安放底层栌枓",
+          "prompt": "柱头铺作最底层承重的方斗是什么构件？它方 32 分°、高 20 分°、开口深 8 分°。",
+          "mesh_keys": ["LuDou_01"],
+          "correct_comp_code": "LuDou",
+          "symmetry_deg": 90,
+          "initial_offset_deg": 35,
+          "axis_hint": "十字开口须对齐进深与面阔正交方向（每转 90° 等效）。",
+          "snap_fact": "卷四《枓》：栌枓总高 20 分°、开口深 8 分°，底至口底净高恰为 12 分°。",
+          "options": [
+            {"label": "栌枓（清称坐斗）· 32×32×20 分°", "correct": true},
+            {"label": "交互枓（清称十八斗）· 18×16×10 分°", "correct": false, "feedback": "交互枓高 10 分°，安在出跳跳头之上，不能直接坐于 36 分° 柱顶承托整朵铺作。"},
+            {"label": "齐心枓（清称槽升子）· 16×16×10 分°", "correct": false, "feedback": "齐心枓安在栱心正中，并非柱头底层的承重方斗。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "安放第一跳华栱",
+          "prompt": "在栌枓十字开口中，沿进深方向向前、后出跳的第一件足材栱是什么？",
+          "mesh_keys": ["HuaGong_01"],
+          "correct_comp_code": "HuaGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "华栱须沿进深方向出跳，横向摆放无法落位。",
+          "snap_fact": "卷四《栱》：柱头华栱用足材（21×10 分°），每跳心距 30 分°（第六等材折合 374.4 mm）。",
+          "options": [
+            {"label": "令栱 · 72 分°", "correct": false, "feedback": "令栱沿面阔方向横置，用来托承素方与橑檐方，不是沿进深出跳的华栱。"},
+            {"label": "华栱 · 72 分°", "correct": true},
+            {"label": "下昂（飞昂）", "correct": false, "feedback": "本关是四铺作单抄，只出一跳华栱，不用下昂。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "安放柱心横向栱",
+          "prompt": "四铺作单抄（全用单栱造）的柱心位置，应当与华栱十字正交放置哪一种横栱？",
+          "mesh_keys": ["LingGong_CC"],
+          "correct_comp_code": "LingGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向与华栱正交，嵌入栌枓口内。",
+          "snap_fact": "卷四《栱》明文：“若枓口跳及铺作全用单栱造者，只用令栱。”四铺作不用泥道栱与慢栱。",
+          "options": [
+            {"label": "泥道栱 · 62 分°", "correct": false, "feedback": "泥道栱只用于五铺作及以上重栱造。卷四明确规定铺作全用单栱造者，柱心只用 72 分° 令栱。"},
+            {"label": "令栱 · 72 分°", "correct": true},
+            {"label": "瓜子栱 · 62 分°", "correct": false, "feedback": "卷四规定“四铺作以下不用瓜子栱”，瓜子栱只用于五铺作以上跳头。"},
+            {"label": "慢栱 · 92 分°", "correct": false, "feedback": "慢栱叠在泥道栱或瓜子栱之上，属于重栱造构件，四铺作单栱造不用慢栱。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "安放第一层小枓",
+          "prompt": "在华栱跳头及柱心令栱两肩与正中，应当安放哪一组构件以承接上层栱与耍头？",
+          "mesh_keys": ["JiaoHuDou_IN1", "JiaoHuDou_OUT1", "SanDou_CC1", "SanDou_CC2", "QiXinDou_01"],
+          "correct_comp_code": "JiaoHuDou",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "交互枓落于前后跳头，散枓落于令栱左右两端。",
+          "snap_fact": "小枓总高 10 分°、开口深 4 分°，净露 6 分°（一栔），与 15 分° 单材栱相加，正好合为一足材（21 分°）。",
+          "options": [
+            {"label": "交互枓、齐心枓与散枓", "correct": true},
+            {"label": "32 分° 栌枓", "correct": false, "feedback": "栌枓只坐于柱顶或脊槫蜀柱顶；跳头与栱肩应使用高 10 分° 的小枓。"},
+            {"label": "橑檐方", "correct": false, "feedback": "这里尚未铺设小枓与上层令栱，直接架橑檐方会破坏 15+6=21 分° 的叠厚关系。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "安放里外跳令栱",
+          "prompt": "逐跳上安横栱谓之“计心”。在前后第一跳交互枓之上，应当横向安放什么构件？",
+          "mesh_keys": ["LingGong_IN1", "LingGong_OUT1"],
+          "correct_comp_code": "LingGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向横置，外挑承托橑檐方。",
+          "snap_fact": "四铺作逐跳计心，每跳令栱上只用素方一重，即“每跳上安两材一栔”。",
+          "options": [
+            {"label": "慢栱 · 92 分°", "correct": false, "feedback": "四铺作单栱造不用慢栱，跳头最外端应置 72 分° 令栱。"},
+            {"label": "瓜子栱 · 62 分°", "correct": false, "feedback": "卷四明确规定“四铺作以下不用瓜子栱”。"},
+            {"label": "令栱 · 72 分°", "correct": true}
+          ]
+        },
+        {
+          "step_no": 6,
+          "title": "安放耍头（注意朝向）",
+          "prompt": "在最外跳令栱交接处正交安设挑出构件，注意斜杀尖端须朝向外檐方向。",
+          "mesh_keys": ["ShuaTou_01"],
+          "correct_comp_code": "ShuaTou",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "此构件前后不对称，斜杀尖端必须朝向外檐方向，装反无法落位。",
+          "snap_fact": "卷四《爵头》：足材 21 分°，自枓心外伸 25 分°；厅堂柱头常由主梁梁首直接伸出做成。",
+          "options": [
+            {"label": "耍头（爵头）· 外伸 25 分°", "correct": true},
+            {"label": "华头子", "correct": false, "feedback": "华头子只用于五铺作及以上下昂底面承托，四铺作无下昂。"},
+            {"label": "昂栓", "correct": false, "feedback": "昂栓用来锁固下昂与第二跳栱身，四铺作不设昂栓。"}
+          ]
+        },
+        {
+          "step_no": 7,
+          "title": "安放衬方头与外跳散枓",
+          "prompt": "最后在耍头之上安衬方头、在令栱两肩安散枓，以承托橑檐方。",
+          "mesh_keys": ["ChenFangTou_01", "SanDou_LG1", "SanDou_LG2"],
+          "correct_comp_code": "ChenFangTou",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "衬方头顺进深方向前抵橑檐方。",
+          "snap_fact": "四铺作单抄柱头铺作拼装完成，总高 84 分°（1048.32 mm），单跳出 30 分°（374.40 mm）。",
+          "options": [
+            {"label": "衬方头与外跳散枓", "correct": true},
+            {"label": "顺栿串", "correct": false, "feedback": "顺栿串位于乳栿或牵梁下方，用来拉结檐柱与内柱，不设在铺作顶部。"},
+            {"label": "牛脊矮柱", "correct": false, "feedback": "牛脊槫与牛脊矮柱只设于五铺作下昂第一跳心上，四铺作不设。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P5_CT",
+      "order": 2,
+      "badge": "第 2 关 · 进阶",
+      "title": "五铺作单抄单下昂·柱头铺作拼装",
+      "mode": "build",
+      "glb_path": "res://assets/models/M-04_V2_P5_Xiaang.glb",
+      "match_mode": "prefix",
+      "cluster_prefix": "YFS6_V2_P5_SUB2_PZ_CT_F2F_",
+      "camera_distance": 2.95,
+      "camera_pivot_y": 0.48,
+      "pedestal_radius": 0.44,
+      "hover_height": 0.40,
+      "brief": "本关拼装五铺作单抄单下昂（重栱计心，出两跳 60 分°，总高 105 分°）。相比四铺作，需增设 62 分° 泥道栱、62 分° 瓜子栱、92 分° 慢栱、华头子、斜置下昂（昂尖朝外）、昂栓及柱头栿压承接垫块。",
+      "preplaced": [],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "安放底层栌枓",
+          "prompt": "五铺作底层仍以哪一件 32×32×20 分° 的方斗作为承重起点？",
+          "mesh_keys": ["LuDou_01"],
+          "correct_comp_code": "LuDou",
+          "symmetry_deg": 90,
+          "initial_offset_deg": 45,
+          "axis_hint": "十字开口对齐进深与面阔方向（每转 90° 等效）。",
+          "snap_fact": "五铺作单抄单下昂与四铺作共用同地盘柱顶，总高由 84 分° 增至 105 分°，高出一足材（21 分°）。",
+          "options": [
+            {"label": "栌枓（清称坐斗）· 32×32×20 分°", "correct": true},
+            {"label": "散枓（清称三才升）· 16×14×10 分°", "correct": false, "feedback": "散枓是安于栱两端的小斗，不能承坐整朵五铺作。"},
+            {"label": "交互枓 · 18×16×10 分°", "correct": false, "feedback": "交互枓用于跳头或昂头之上，并非底层栌枓。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "安放第一跳华栱",
+          "prompt": "第一跳沿进深方向抄出的足材构件是什么？",
+          "mesh_keys": ["HuaGong_01"],
+          "correct_comp_code": "HuaGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿进深方向伸出第一跳 30 分°。",
+          "snap_fact": "所谓“单抄单下昂”，即第一跳出华栱（抄），第二跳出斜置下昂。",
+          "options": [
+            {"label": "第一跳华栱 · 21×10 分°", "correct": true},
+            {"label": "泥道栱 · 62 分°", "correct": false, "feedback": "泥道栱为柱心横向栱，不承担向前后出跳。"},
+            {"label": "令栱 · 72 分°", "correct": false, "feedback": "令栱应置于最外第二跳与里跳跳头。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "安放柱心 62 分° 泥道栱",
+          "prompt": "五铺作采用重栱造，柱心底层横向应当置入哪一种短栱？",
+          "mesh_keys": ["NiDaoGong_01"],
+          "correct_comp_code": "NiDaoGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向与华栱十字正交。",
+          "snap_fact": "卷四《栱》：五铺作重栱造柱心置 62 分° 泥道栱，上叠 92 分° 慢栱。",
+          "options": [
+            {"label": "泥道栱 · 62 分°", "correct": true},
+            {"label": "令栱 · 72 分°", "correct": false, "feedback": "72 分° 令栱用于四铺作单栱造柱心或最外跳；五铺作柱心重栱底层应置 62 分° 泥道栱。"},
+            {"label": "慢栱 · 92 分°", "correct": false, "feedback": "慢栱须叠在泥道栱小枓之上，不能直接坐入栌枓口。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "安放第一层小枓",
+          "prompt": "在华栱前后跳头与泥道栱两肩、正中安置哪一组第一层小枓？",
+          "mesh_keys": ["JiaoHuDou_IN1", "JiaoHuDou_OUT1", "SanDou_ND1", "SanDou_ND2", "QiXinDou_01"],
+          "correct_comp_code": "JiaoHuDou",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "交互枓落于前后跳头，散枓落于泥道栱两端。",
+          "snap_fact": "泥道栱 15 分° 加散枓净高 6 分°，合为 21 分°（一足材），刚好承托上方慢栱。",
+          "options": [
+            {"label": "交互枓、齐心枓与散枓", "correct": true},
+            {"label": "衬方头", "correct": false, "feedback": "衬方头置于铺作最顶部耍头之上。"},
+            {"label": "昂栓", "correct": false, "feedback": "昂栓置于第二跳锁定下昂，此时尚未安装下昂。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "安放第一跳瓜子栱与里跳令栱",
+          "prompt": "五铺作重栱造第一跳外跳头上，应当安设哪一种短横栱（配合里跳令栱）？",
+          "mesh_keys": ["GuaZiGong_OUT1", "LingGong_IN1"],
+          "correct_comp_code": "GuaZiGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向横置：外跳瓜子栱朝外檐，里跳令栱朝屋内。",
+          "snap_fact": "卷四《栱》：“瓜子栱，施之于跳头，五铺作以上重栱造用之，其长六十二分。”",
+          "options": [
+            {"label": "外跳 62 分° 瓜子栱与里跳 72 分° 令栱", "correct": true},
+            {"label": "里外两跳均用 92 分° 慢栱", "correct": false, "feedback": "慢栱只叠置于泥道栱或瓜子栱之上，不可直接落于华栱跳头。"},
+            {"label": "衬方头", "correct": false, "feedback": "尚未出第二跳下昂，不能提前安放顶层衬方头。"}
+          ]
+        },
+        {
+          "step_no": 6,
+          "title": "叠置柱心 92 分° 慢栱与散枓",
+          "prompt": "在柱心泥道栱与小枓之上，叠加哪一件长栱以构成重栱造？",
+          "mesh_keys": ["ManGong_01", "SanDou_MG1", "SanDou_MG2"],
+          "correct_comp_code": "ManGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向叠置在泥道栱正上方。",
+          "snap_fact": "卷四《栱》：慢栱（清称万栱）长 92 分°（第六等材 1148.16 mm），每头四瓣卷杀。",
+          "options": [
+            {"label": "慢栱（清称万栱）· 92 分° 与散枓", "correct": true},
+            {"label": "华栱 · 72 分°", "correct": false, "feedback": "华栱沿进深出跳，并非叠在泥道栱上的横向慢栱。"},
+            {"label": "瓜子栱 · 62 分°", "correct": false, "feedback": "瓜子栱位于底层出跳跳头，慢栱才叠在泥道栱上方。"}
+          ]
+        },
+        {
+          "step_no": 7,
+          "title": "垫置华头子（注意朝外）",
+          "prompt": "在第一跳下昂底面垫承下昂、自枓口外伸 9 分° 的过渡构件是什么？",
+          "mesh_keys": ["HuaTouZi_01"],
+          "correct_comp_code": "HuaTouZi",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "须朝向外檐方向，外伸 9 分° 刻两卷瓣。",
+          "snap_fact": "卷四《飞昂》：“以华头子承之，自枓口外长九分。”",
+          "options": [
+            {"label": "华头子", "correct": true},
+            {"label": "昂栓", "correct": false, "feedback": "昂栓在第二跳竖向插固，须在下昂就位后安装。"},
+            {"label": "挑斡", "correct": false, "feedback": "本关是柱头铺作，昂尾由主梁压固（栿压），不用补间挑斡。"}
+          ]
+        },
+        {
+          "step_no": 8,
+          "title": "安放下昂与第二跳昂栓（昂尖朝外）",
+          "prompt": "接下来安装下昂与昂栓。请将下昂斜垂昂尖准确指向外檐方向，并锁入昂栓。",
+          "mesh_keys": ["XiaAng_01", "AngShuan_01"],
+          "correct_comp_code": "XiaAng",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "昂尖必须斜垂向外檐方向，装反 180° 无法落位。",
+          "snap_fact": "卷四《飞昂》：下昂垂尖长 23 分°，五铺作昂栓于第二跳上用之；柱头昂尾待乳栿或四椽栿“栿压”（柱头做法可参照开化寺大雄宝殿）。",
+          "options": [
+            {"label": "下昂（飞昂）与第二跳昂栓", "correct": true},
+            {"label": "挑斡", "correct": false, "feedback": "挑斡仅用于彻上明造补间铺作；柱头铺作有主梁可压，不设挑斡。"},
+            {"label": "托脚", "correct": false, "feedback": "托脚位于梁架中、下平槫缝斜抱平槫，不属于外檐铺作下昂。"}
+          ]
+        },
+        {
+          "step_no": 9,
+          "title": "安放第二跳交互枓、令栱与耍头",
+          "prompt": "在下昂外跳昂头之上完成第二跳（出跳 60 分°）横栱与耍头。",
+          "mesh_keys": ["JiaoHuDou_OUT2", "LingGong_OUT2", "ShuaTou_01"],
+          "correct_comp_code": "ShuaTou",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "耍头尖端与第二跳均须朝向外檐方向。",
+          "snap_fact": "出两跳共 60 分°（748.80 mm），前后橑檐方总跨由 810 增至 870 分°，连带举折抬升。",
+          "options": [
+            {"label": "二跳交互枓、令栱与耍头", "correct": true},
+            {"label": "二跳瓜子栱", "correct": false, "feedback": "卷四规定最外跳橑檐方之下应使用 72 分° 令栱，不用瓜子栱。"},
+            {"label": "脊槫", "correct": false, "feedback": "外檐铺作顶部承托的是橑檐方，不是屋脊脊槫。"}
+          ]
+        },
+        {
+          "step_no": 10,
+          "title": "安放衬方头、散枓与栿压承接垫块",
+          "prompt": "收顶安装衬方头与散枓，并补全柱头理想 21.84° 下昂背至主梁底（75.00 分°）之间的衔接垫块。",
+          "mesh_keys": ["SanDou_LG2_1", "SanDou_LG2_2", "ChenFangTou_01", "XiaAng_FuYaDianKuai_01"],
+          "correct_comp_code": "ChenFangTou",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "衬方头顺进深方向收顶，平齐 105 分°。",
+          "snap_fact": "柱头栿压衔接完成。此垫块填实理想线柱心差 2.96 分°（36.89 mm），属依据遗构推断的衔接做法（C 级依据）。",
+          "options": [
+            {"label": "衬方头、散枓与栿压承接垫块", "correct": true},
+            {"label": "牛脊槫", "correct": false, "feedback": "牛脊槫属于屋盖部分，需在铺作合龙后经矮柱架于第一跳心上方。"},
+            {"label": "普拍方", "correct": false, "feedback": "普拍方平置于阑额之上、栌枓之下。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P5_BJ_TIAOWO",
+      "order": 3,
+      "badge": "第 3 关 · 专题",
+      "title": "五铺作补间铺作·彻上明造挑斡",
+      "mode": "build",
+      "glb_path": "res://assets/models/M-04_V2_P5_Xiaang.glb",
+      "match_mode": "prefix",
+      "cluster_prefix": "YFS6_V2_P5_SUB2_PZ_BJ_B2F_01_",
+      "camera_distance": 3.85,
+      "camera_pivot_y": 0.78,
+      "pedestal_radius": 0.44,
+      "hover_height": 0.42,
+      "brief": "两柱之间的补间铺作上方没有主梁压住昂尾，需另设构件抵承下平槫以平衡外檐荷载。本关练习装入彻上明造的斜上挑斡与 4.00 分° 承枓垫木。遗构边界提示：北宋高平开化寺大雄宝殿（1073）与泽州河底成汤庙正殿（1108）两柱间均无木构出跳补间铺作，不能用来实证补间挑斡；补间挑斡应参照金初陵川龙岩寺中殿（1129）与西溪二仙庙后殿（1142）。",
+      "preplaced": [
+        "LuDou_01", "HuaGong_01", "NiDaoGong_01",
+        "JiaoHuDou_IN1", "JiaoHuDou_OUT1", "SanDou_ND1", "SanDou_ND2", "QiXinDou_01",
+        "GuaZiGong_OUT1", "LingGong_IN1", "ManGong_01", "SanDou_MG1", "SanDou_MG2"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "垫置华头子承托下昂底",
+          "prompt": "补间底层已预置完成（栌枓、华栱、泥道栱、瓜子栱、慢栱）。先安放哪件过渡构件承托下昂？",
+          "mesh_keys": ["HuaTouZi_01"],
+          "correct_comp_code": "HuaTouZi",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "华头子外伸 9 分°，朝向外檐方向。",
+          "snap_fact": "补间第一跳同样以华头子承接下昂底面斜垂处。",
+          "options": [
+            {"label": "华头子", "correct": true},
+            {"label": "栿压垫块", "correct": false, "feedback": "补间铺作位于两柱之间，上方没有乳栿或四椽栿可施“栿压”。"},
+            {"label": "丁华抹颏栱", "correct": false, "feedback": "丁华抹颏栱设于平梁上方屋脊三角处。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "安放补间下昂与昂栓",
+          "prompt": "将补间下昂的昂尖朝向外檐方向斜插就位，并用昂栓锁于第二跳。",
+          "mesh_keys": ["XiaAng_01", "AngShuan_01"],
+          "correct_comp_code": "XiaAng",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "昂尖必须朝向外檐方向，装反 180° 无法落位。",
+          "snap_fact": "此时补间下昂后尾已探入室内，需要增加构件平衡外檐下压的弯矩。",
+          "options": [
+            {"label": "下昂（飞昂）与第二跳昂栓", "correct": true},
+            {"label": "锯短昂尾使其悬空", "correct": false, "feedback": "锯短昂尾会丧失杠杆平衡能力，外檐荷载将导致铺作下坠失稳。"},
+            {"label": "在补间加置一根横梁硬压", "correct": false, "feedback": "两柱之间为补间空档，并无内柱承托横梁，不得强加主梁。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "安放彻上明造挑斡",
+          "prompt": "补间上方无横梁可压，彻上明造厅堂应依卷四《飞昂》装入哪一件构件抵承下平槫？",
+          "mesh_keys": ["TiaoWo_01"],
+          "correct_comp_code": "TiaoWo",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "挑斡必须斜向上伸向屋内方向，直指下平槫线。",
+          "snap_fact": "证据边界：高平开化寺（1073）与泽州河底成汤庙（1108）两柱间均无木构出跳补间，不能用于实证挑斡；补间挑斡须指金初陵川龙岩寺中殿（1129）与西溪二仙庙后殿（1142），属 C 级依据。",
+          "options": [
+            {"label": "挑斡（顺椽坡斜上抵承下平槫）", "correct": true},
+            {"label": "柱头栿压做法", "correct": false, "feedback": "开化寺大雄宝殿两柱间无木构出跳补间铺作，仅柱头有主梁施“栿压”；补间处无梁可压，不能照搬。"},
+            {"label": "自槫竖立蜀柱叉昂尾", "correct": false, "feedback": "卷四区分了两种情况：有平棊时自槫安蜀柱叉昂尾；彻上明造应使用“挑斡”。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "安放挑斡承枓垫木与交互枓",
+          "prompt": "挑斡尾端（122.14 分°）距下平槫交互枓底（126.14 分°）尚差 4.00 分°（49.92 mm），此处应安放什么构件？",
+          "mesh_keys": ["TiaoWo_TiaoWoDianMu_01", "JiaoHuDou_TW1"],
+          "correct_comp_code": "TiaoWo",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "对齐进深方向，贴合下平槫线。",
+          "snap_fact": "4.00 分° = (105 − 48) − 53，是与坡度无关的几何叠厚差，并非静力平衡证明；细部属 C 级依据。",
+          "options": [
+            {"label": "4.00 分° 挑斡承枓垫木与交互枓", "correct": true},
+            {"label": "不填构件，留出 5 cm 空隙", "correct": false, "feedback": "挑斡必须实接下平槫底面构件才能传力，不可悬空。"},
+            {"label": "16 分° 大驼峰", "correct": false, "feedback": "此处高差只有 4.00 分°（49.92 mm），放不下大驼峰。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "安放第二跳令栱、耍头与衬方头",
+          "prompt": "补间挑斡就位后，完成外檐第二跳顶部构件。",
+          "mesh_keys": ["JiaoHuDou_OUT2", "LingGong_OUT2", "ShuaTou_01", "SanDou_LG2_1", "SanDou_LG2_2", "ChenFangTou_01"],
+          "correct_comp_code": "ChenFangTou",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "耍头与第二跳朝向外檐方向。",
+          "snap_fact": "本关完成。补间五铺作借助挑斡抵承下平槫以平衡外檐荷载，实证应指向金初陵川龙岩寺中殿与西溪二仙庙后殿。",
+          "options": [
+            {"label": "二跳交互枓、令栱、耍头、散枓与衬方头", "correct": true},
+            {"label": "牛脊矮柱", "correct": false, "feedback": "牛脊槫与矮柱归屋盖部分，应在屋盖架槫阶段架于第一跳心之上。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RIDGE_TRUSS",
+      "order": 4,
+      "badge": "第 4 关 · 核心",
+      "title": "屋脊三角桁架（平梁、蜀柱、叉手、丁华抹颏栱）",
+      "mode": "build",
+      "glb_path": "res://assets/models/M-02_V2_RufuSichuan.glb",
+      "match_mode": "exact",
+      "cluster_prefix": "",
+      "camera_distance": 5.2,
+      "camera_pivot_y": 0.85,
+      "pedestal_radius": 1.15,
+      "hover_height": 0.48,
+      "brief": "这是宋式彻上明造屋脊的稳定核心。本关从跨两椽的平梁（清称三架梁）开始，依次安放蜀柱（清称瓜柱）、八字形斜抱脊槫的叉手、栌枓、丁华抹颏栱与中平槫交互枓，观察三角形构造的受力方式。",
+      "preplaced": [],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "架设平梁",
+          "prompt": "屋脊三角桁架的水平底梁是什么？彻上明造月梁广 35 分°。",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_PingLiang_01"],
+          "correct_comp_code": "PingLiang",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "平梁必须沿进深方向横跨两道中平槫之间。",
+          "snap_fact": "卷五《梁》：六椽上用平梁广 35 分°（第六等材折合 436.8 mm），上背下䫜四瓣卷杀。",
+          "options": [
+            {"label": "平梁（清称三架梁）· 广 35 分°", "correct": true},
+            {"label": "四椽栿（清称五架梁）· 广 50 分°", "correct": false, "feedback": "四椽栿位于底层承托后槽四椽，不是屋脊下的平梁。"},
+            {"label": "劄牵 · 跨一椽", "correct": false, "feedback": "劄牵只跨一架椽，见于四柱排架的后檐。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "安放蜀柱",
+          "prompt": "在平梁正中垂直立起、托举脊槫的短柱，在《营造法式》中正名是什么？",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_ShuZhu_01"],
+          "correct_comp_code": "ShuZhu",
+          "symmetry_deg": 90,
+          "initial_offset_deg": 45,
+          "axis_hint": "直立对齐平梁正中轴线（每转 90° 等效）。",
+          "snap_fact": "卷五《侏儒柱》：蜀柱（侏儒柱）在四铺作方案中净高 89.37 分°（1115.34 mm）；清式称瓜柱或童柱。",
+          "options": [
+            {"label": "蜀柱（侏儒柱）", "correct": true},
+            {"label": "驼峰", "correct": false, "feedback": "驼峰用于底层梁背承托下平槫或平梁下的矮支承；平梁上立起托脊槫者正名蜀柱。"},
+            {"label": "牛脊矮柱", "correct": false, "feedback": "牛脊矮柱用于五铺作外檐第一跳心承牛脊槫。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "斜安叉手（对齐进深方向）",
+          "prompt": "自平梁两侧顺平栿随举势斜上夹抱脊槫的成对斜撑是什么？请转至进深方向。",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_ChaShou_F", "YFS6_V2_SUB3_F2_ChaShou_R"],
+          "correct_comp_code": "ChaShou",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "叉手必须顺进深方向夹抱蜀柱，转到面阔方向无法落位。",
+          "snap_fact": "卷五《侏儒柱》：叉手与蜀柱、平梁组成屋脊三角桁架，可以抵抗横向侧移与倾覆。",
+          "options": [
+            {"label": "叉手", "correct": true},
+            {"label": "托脚", "correct": false, "feedback": "托脚设于下层梁首斜抱中平槫或下平槫；平梁上夹抱脊槫者正名“叉手”。"},
+            {"label": "挑斡", "correct": false, "feedback": "挑斡属于外檐补间五铺作构件。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "安放蜀柱顶栌枓",
+          "prompt": "在蜀柱顶端正中安设承托丁华抹颏栱与脊槫替木的大斗。",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_LuDou_Ridge"],
+          "correct_comp_code": "LuDou",
+          "symmetry_deg": 90,
+          "initial_offset_deg": 45,
+          "axis_hint": "十字开口对齐进深与面阔方向（每转 90° 等效）。",
+          "snap_fact": "脊槫蜀柱顶再次用到栌枓，与外檐铺作底层相同。",
+          "options": [
+            {"label": "栌枓", "correct": true},
+            {"label": "散枓", "correct": false, "feedback": "散枓尺度较小，只置于栱两端；蜀柱顶应置栌枓。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "安放丁华抹颏栱",
+          "prompt": "卷五称“叉手上角内安栱两面出耍头者”为何种构件？",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_DingHuaMoKeGong_01"],
+          "correct_comp_code": "DingHuaMoKeGong",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿进深方向顺叉手上角两面出耍头。",
+          "snap_fact": "丁华抹颏栱既分担脊槫荷载，也是宋式彻上明造屋脊节点的常见做法（B 级依据）。",
+          "options": [
+            {"label": "丁华抹颏栱", "correct": true},
+            {"label": "泥道栱", "correct": false, "feedback": "泥道栱只用于外檐五铺作及以上柱心铺作。"},
+            {"label": "瓜子栱", "correct": false, "feedback": "瓜子栱只用于外檐五铺作第一跳跳头。"}
+          ]
+        },
+        {
+          "step_no": 6,
+          "title": "安放中平槫交互枓",
+          "prompt": "最后在平梁前后两端补齐承托中平槫襻间与替木的交互枓。",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_JiaoHuDou_ZPF", "YFS6_V2_SUB3_F2_JiaoHuDou_ZPR"],
+          "correct_comp_code": "JiaoHuDou",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "交互枓落于平梁前后两端中平槫缝上。",
+          "snap_fact": "屋脊三角桁架拼装完成。在整屋中再贯通顺脊串、替木与脊槫（清称脊檩）即可收顶。",
+          "options": [
+            {"label": "中平槫交互枓", "correct": true},
+            {"label": "华头子", "correct": false, "feedback": "华头子只用于外檐五铺作下昂底面。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAME_DESIGN_V2",
+      "order": 5,
+      "badge": "第 5 关 · 综合",
+      "title": "单缝排架侧样选配（乳栿对四椽栿用三柱）",
+      "mode": "build",
+      "glb_path": "res://assets/models/M-02_V2_RufuSichuan.glb",
+      "match_mode": "exact",
+      "cluster_prefix": "",
+      "camera_distance": 13.5,
+      "camera_pivot_y": 3.4,
+      "pedestal_radius": 5.5,
+      "hover_height": 0.65,
+      "brief": "前后檐柱已经就位。本关的空间要求是：不增加内柱总数（仍用 3 柱），但要让殿心无柱，后槽深达四架椽。请依次选定内柱侧样落位、按跨配梁、安放驼峰托脚并合拢屋脊。",
+      "preplaced": [
+        "YFS6_V2_SUB1_F2_ZhuChu_F",
+        "YFS6_V2_SUB1_F2_ZhuChu_R",
+        "YFS6_V2_SUB1_F2_YanZhu_F",
+        "YFS6_V2_SUB1_F2_YanZhu_R"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "选定内柱落位侧样",
+          "prompt": "要保持 3 柱总数又让殿心无柱、后槽达四架椽，内柱（含顺栿串与顶栌枓）应落在哪一侧样位置？",
+          "mesh_keys": [
+            "YFS6_V2_SUB1_F2_ZhuChu_NF",
+            "YFS6_V2_SUB1_F2_NeiZhu_NF",
+            "YFS6_V2_SUB1_F2_ShunFuChuan_NF",
+            "YFS6_V2_SUB3_F2_LuDou_NeiZhu_NF"
+          ],
+          "correct_comp_code": "NeiZhu",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "内柱须前移至前内槽，顺栿串拉结前檐柱。",
+          "snap_fact": "卷三十一图十九校订为“乳栿对四椽栿用三柱（2+4）”：这是非对称移柱扩跨而非减柱，全屋仍共 12 柱。",
+          "options": [
+            {"label": "前内槽（2+4，用三柱）", "correct": true},
+            {"label": "居中分心柱（3+3，用三柱）", "correct": false, "feedback": "分心柱刚好落在殿心正中，不符合“殿心无柱、后槽四椽”的要求。"},
+            {"label": "增设后内柱（2+3+1，用四柱）", "correct": false, "feedback": "四柱方案增加了内柱数量（全屋共 16 柱），不符合“仍用 3 柱”的条件。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "选配前槽两椽梁",
+          "prompt": "前檐柱至前内柱跨两架椽（净跨 214 分°），应选配哪一种月梁？",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_RuFu_F"],
+          "correct_comp_code": "RuFu",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "乳栿须位于前槽，梁首朝向前檐方向。",
+          "snap_fact": "卷五《梁》：乳栿（清称双步梁）彻上明造月梁广 42 分°（524.16 mm）。",
+          "options": [
+            {"label": "乳栿 · 跨两椽，广 42 分°", "correct": true},
+            {"label": "劄牵 · 跨一椽，广 35 分°", "correct": false, "feedback": "劄牵只跨一架椽（125 分°），搭不上两椽前槽。"},
+            {"label": "四椽栿 · 跨四椽，广 50 分°", "correct": false, "feedback": "前槽只有两架椽，四椽栿应用于后槽。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "选配后槽四椽梁",
+          "prompt": "前内柱至后檐柱跨四架椽（净跨 464 分°），应选配哪一种大梁？",
+          "mesh_keys": ["YFS6_V2_SUB3_F2_SiChuanFu_R"],
+          "correct_comp_code": "SiChuanFu",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "四椽栿须位于后槽，梁首朝向后檐方向。",
+          "snap_fact": "卷五《梁》：四椽栿（清称五架梁）月梁广 50 分°（624.00 mm），较分心方案三椽栿净跨扩大 36.87%。",
+          "options": [
+            {"label": "四椽栿 · 跨四椽，广 50 分°", "correct": true},
+            {"label": "三椽栿 · 跨三椽，广 42 分°", "correct": false, "feedback": "三椽栿只跨 375 分°，搭不到 500 分° 外的后檐柱。"},
+            {"label": "乳栿 · 跨两椽，广 42 分°", "correct": false, "feedback": "乳栿只跨 250 分°，不能用于后槽四架椽。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "安放梁背驼峰与下平槫交互枓",
+          "prompt": "在乳栿、四椽栿背上填补举折高差的矮支承构件是什么？",
+          "mesh_keys": [
+            "YFS6_V2_SUB3_F2_TuoFeng_XPF",
+            "YFS6_V2_SUB3_F2_TuoFeng_XPR",
+            "YFS6_V2_SUB3_F2_TuoFeng_PLR",
+            "YFS6_V2_SUB3_F2_JiaoHuDou_TuoFeng_XPF",
+            "YFS6_V2_SUB3_F2_JiaoHuDou_TuoFeng_XPR"
+          ],
+          "correct_comp_code": "TuoFeng",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿进深方向分别落于前乳栿背与后四椽栿背。",
+          "snap_fact": "卷五《梁》：驼峰“长加高一倍，厚一材（15 分°）”。前乳栿背高 16.66 分°，后四椽栿背高 8.66 分°。",
+          "options": [
+            {"label": "驼峰与下平槫交互枓", "correct": true},
+            {"label": "顺脊串", "correct": false, "feedback": "顺脊串穿于平梁上蜀柱腰部，不承托下平槫。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "斜安中下平槫缝托脚",
+          "prompt": "在底层梁背斜向支撑中、下平槫的构件是什么？注意“向里抱槫”的方向。",
+          "mesh_keys": [
+            "YFS6_V2_SUB3_F2_TuoJiao_XPF",
+            "YFS6_V2_SUB3_F2_TuoJiao_XPR",
+            "YFS6_V2_SUB3_F2_TuoJiao_ZPR"
+          ],
+          "correct_comp_code": "TuoJiao",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "托脚须自梁首向屋心斜抱上层平槫，装反 180° 无法落位。",
+          "snap_fact": "卷五《侏儒柱》：“中下平槫缝于梁首向里斜安托脚……抱槫出卯，以托向上槫缝。”",
+          "options": [
+            {"label": "托脚", "correct": true},
+            {"label": "叉手", "correct": false, "feedback": "叉手设在平梁上方夹抱脊槫；中、下平槫缝斜撑称“托脚”。"}
+          ]
+        },
+        {
+          "step_no": 6,
+          "title": "安放平梁与屋脊三角桁架",
+          "prompt": "最后架设平梁、蜀柱、叉手、栌枓与丁华抹颏栱，完成这一缝 2+4 排架。",
+          "mesh_keys": [
+            "YFS6_V2_SUB3_F2_PingLiang_01",
+            "YFS6_V2_SUB3_F2_ShuZhu_01",
+            "YFS6_V2_SUB3_F2_ChaShou_F",
+            "YFS6_V2_SUB3_F2_ChaShou_R",
+            "YFS6_V2_SUB3_F2_LuDou_Ridge",
+            "YFS6_V2_SUB3_F2_DingHuaMoKeGong_01"
+          ],
+          "correct_comp_code": "PingLiang",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿进深方向对齐前内柱顶与后驼峰。",
+          "snap_fact": "本关完成。你已按卷三十一校订侧样完成“乳栿对四椽栿用三柱（2+4）”单缝排架拼装。",
+          "options": [
+            {"label": "平梁、蜀柱、叉手、栌枓与丁华抹颏栱", "correct": true},
+            {"label": "牛脊槫与牛脊矮柱", "correct": false, "feedback": "本缝为四铺作基准排架，不设五铺作牛脊槫。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INSPECTOR_FIX",
+      "order": 6,
+      "badge": "第 6 关 · 排查",
+      "title": "四铺作柱头铺作常见错漏排查与修正",
+      "mode": "inspector",
+      "glb_path": "res://assets/models/M-02_V2_RufuSichuan.glb",
+      "match_mode": "prefix",
+      "cluster_prefix": "YFS6_V2_SUB2_PZ_CT_F2F_",
+      "camera_distance": 2.45,
+      "camera_pivot_y": 0.34,
+      "pedestal_radius": 0.42,
+      "hover_height": 0.36,
+      "brief": "这朵四铺作单抄柱头铺作中有 3 处错漏。请用右键环绕观察，左键直接点选有误的构件：选错的构件需先拆除再换回正确构件，装反或转错的构件直接旋转对正。引导模式下，有误部位带淡红提示。",
+      "preplaced": [],
+      "defects": [
+        {
+          "defect_id": "DEF_1_GUAZIGONG",
+          "target_mesh_key": "LingGong_CC",
+          "defect_type": "wrong_part",
+          "wrong_glb_path": "res://assets/models/M-04_V2_P5_Xiaang.glb",
+          "wrong_mesh_name": "YFS6_V2_P5_SUB2_PZ_CT_F2F_GuaZiGong_OUT1",
+          "wrong_label": "柱心错用了 62 分° 瓜子栱",
+          "diagnosis": "这里不符合规制：四铺作单抄柱心被装入了 62 分° 瓜子栱（卷四明载“四铺作以下不用瓜子栱”）。该件已拆除，请选择正确构件并沿面阔方向装回。",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向正交嵌入栌枓口。",
+          "snap_fact": "已修正。四铺作单栱造柱心应使用 72 分° 令栱。",
+          "options": [
+            {"label": "72 分° 令栱", "correct": true},
+            {"label": "62 分° 泥道栱", "correct": false, "feedback": "四铺作单栱造不用泥道栱，应换装 72 分° 令栱。"},
+            {"label": "92 分° 慢栱", "correct": false, "feedback": "慢栱仅用于五铺作以上重栱造。"}
+          ]
+        },
+        {
+          "defect_id": "DEF_2_SHUATOU_REV",
+          "target_mesh_key": "ShuaTou_01",
+          "defect_type": "wrong_rotation",
+          "wrong_rot_y_deg": 180,
+          "wrong_label": "耍头（爵头）装反 180°",
+          "diagnosis": "这里装反了：耍头的斜杀尖端朝向了屋内。请将其旋转 180°，使尖端朝向外檐方向后确认落位。",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "将耍头斜杀尖端转回外檐方向。",
+          "snap_fact": "已修正。耍头外伸 25 分°，朝向外檐托承橑檐方。"
+        },
+        {
+          "defect_id": "DEF_3_LINGGONG_ROT",
+          "target_mesh_key": "LingGong_OUT1",
+          "defect_type": "wrong_rotation",
+          "wrong_rot_y_deg": 90,
+          "wrong_label": "外跳令栱方向转错 90°",
+          "diagnosis": "这里方向不对：最外跳令栱被装成了进深方向，无法托承橑檐方。请将其转回面阔方向后确认落位。",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "将外跳令栱转回面阔方向。",
+          "snap_fact": "已修正。外跳令栱与耍头正交，承托通长橑檐方。"
+        }
+      ]
+    },
+    {
+      "id": "XIAOMU_GEZIMEN",
+      "order": 7,
+      "badge": "第 7 关 · 小木作",
+      "title": "卷六小木作·四抹格子门拼装",
+      "mode": "build",
+      "match_mode": "procedural",
+      "camera_distance": 3.15,
+      "camera_pivot_y": 1.05,
+      "pedestal_radius": 0.68,
+      "hover_height": 0.28,
+      "brief": "依据《营造法式》卷六《格子门》制度，本关从边挺框架开始，依次安装四道横抹、下部障水版（裙板）、中腰腰华版与上部格眼心（含直棂糊纸格心），区分宋式格子门与清式隔扇的称谓差异。本关据卷六条文作近似示意。",
+      "procedural_parts": [
+        {"key": "Stile_L", "shape": "box", "size": [0.06, 2.10, 0.07], "pos": [-0.36, 1.05, 0.0], "color": [0.54, 0.21, 0.14], "zh_name": "左边挺"},
+        {"key": "Stile_R", "shape": "box", "size": [0.06, 2.10, 0.07], "pos": [0.36, 1.05, 0.0], "color": [0.54, 0.21, 0.14], "zh_name": "右边挺"},
+        {"key": "Rail_Top", "shape": "box", "size": [0.66, 0.065, 0.072], "pos": [0.0, 2.06, 0.0], "color": [0.58, 0.24, 0.16], "zh_name": "顶抹头"},
+        {"key": "Rail_UpperMid", "shape": "box", "size": [0.66, 0.060, 0.072], "pos": [0.0, 0.90, 0.0], "color": [0.58, 0.24, 0.16], "zh_name": "腰上抹"},
+        {"key": "Rail_LowerMid", "shape": "box", "size": [0.66, 0.060, 0.072], "pos": [0.0, 0.62, 0.0], "color": [0.58, 0.24, 0.16], "zh_name": "腰下抹"},
+        {"key": "Rail_Bot", "shape": "box", "size": [0.66, 0.065, 0.072], "pos": [0.0, 0.04, 0.0], "color": [0.58, 0.24, 0.16], "zh_name": "底抹头"},
+        {"key": "ZhangShuiBan", "shape": "box", "size": [0.64, 0.52, 0.036], "pos": [0.0, 0.33, 0.0], "color": [0.66, 0.30, 0.19], "zh_name": "障水版"},
+        {"key": "YaoHuaBan", "shape": "box", "size": [0.64, 0.22, 0.040], "pos": [0.0, 0.76, 0.0], "color": [0.72, 0.36, 0.22], "zh_name": "腰华版"},
+        {"key": "GeYan_Back", "shape": "box", "size": [0.64, 1.09, 0.016], "pos": [0.0, 1.48, -0.005], "color": [0.92, 0.89, 0.80], "zh_name": "格眼糊纸层"},
+        {"key": "GeYan_V1", "shape": "box", "size": [0.024, 1.09, 0.030], "pos": [-0.16, 1.48, 0.0], "color": [0.52, 0.20, 0.13], "zh_name": "格眼竖棂1"},
+        {"key": "GeYan_V2", "shape": "box", "size": [0.024, 1.09, 0.030], "pos": [0.0, 1.48, 0.0], "color": [0.52, 0.20, 0.13], "zh_name": "格眼竖棂2"},
+        {"key": "GeYan_V3", "shape": "box", "size": [0.024, 1.09, 0.030], "pos": [0.16, 1.48, 0.0], "color": [0.52, 0.20, 0.13], "zh_name": "格眼竖棂3"},
+        {"key": "GeYan_H1", "shape": "box", "size": [0.64, 0.024, 0.030], "pos": [0.0, 1.18, 0.0], "color": [0.52, 0.20, 0.13], "zh_name": "格眼横棂1"},
+        {"key": "GeYan_H2", "shape": "box", "size": [0.64, 0.024, 0.030], "pos": [0.0, 1.48, 0.0], "color": [0.52, 0.20, 0.13], "zh_name": "格眼横棂2"},
+        {"key": "GeYan_H3", "shape": "box", "size": [0.64, 0.024, 0.030], "pos": [0.0, 1.78, 0.0], "color": [0.52, 0.20, 0.13], "zh_name": "格眼横棂3"}
+      ],
+      "preplaced": [],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "立左右边挺",
+          "prompt": "拼装一扇宋式四抹格子门，首先应竖立哪一对通高主边框构件？",
+          "mesh_keys": ["Stile_L", "Stile_R"],
+          "correct_comp_code": "GeZiMen",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "边挺须沿面阔方向分立左右两侧。",
+          "snap_fact": "卷六《格子门》：左右边挺贯通门高，内侧开榫眼承接四道横抹头。",
+          "options": [
+            {"label": "左右边挺", "correct": true},
+            {"label": "障水版", "correct": false, "feedback": "障水版需嵌在边挺与下两道抹头围合的槽口内，不能先放。"},
+            {"label": "格眼心", "correct": false, "feedback": "格眼心应在门框拼好后嵌装于上部框口内。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "贯入四道横抹",
+          "prompt": "在左右边挺之间水平贯入几道抹头构成“四抹格子门”（清称四抹隔扇）？",
+          "mesh_keys": ["Rail_Top", "Rail_UpperMid", "Rail_LowerMid", "Rail_Bot"],
+          "correct_comp_code": "GeZiMen",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "四道抹头沿面阔方向平直贯入边挺。",
+          "snap_fact": "“抹”指横向框条：顶抹、腰上抹、腰下抹、底抹四道分出格眼、腰华版与障水版。",
+          "options": [
+            {"label": "四道横抹（顶抹、腰上抹、腰下抹、底抹）", "correct": true},
+            {"label": "两道横抹", "correct": false, "feedback": "两道抹头只构成上下两格，分不出中腰的“腰华版”。"},
+            {"label": "顺栿串", "correct": false, "feedback": "顺栿串属大木作梁架构件，并非小木作门扇用料。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "嵌装下部障水版",
+          "prompt": "位于门扇最下部两道抹头之间、用于防雨水溅蚀的实心木板，宋代正名是什么？",
+          "mesh_keys": ["ZhangShuiBan"],
+          "correct_comp_code": "GeZiMen",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向卡入底抹与腰下抹槽口。",
+          "snap_fact": "卷六正名“障水版”（清式称裙板），多素净或浅雕宝瓶花纹。",
+          "options": [
+            {"label": "障水版", "correct": true},
+            {"label": "腰华版", "correct": false, "feedback": "腰华版位于中腰的腰上抹与腰下抹之间，不在最下格。"},
+            {"label": "望版", "correct": false, "feedback": "望版属于屋面椽上的衬板，不用于门扇。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "嵌装中腰腰华版",
+          "prompt": "嵌入腰上抹与腰下抹之间狭长横向花板的构件，宋代正名是什么？",
+          "mesh_keys": ["YaoHuaBan"],
+          "correct_comp_code": "GeZiMen",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向水平嵌合于中腰两抹之间。",
+          "snap_fact": "宋式称“腰华版”（清称绦环板），形制较窄，常施雕花或剔地起突。",
+          "options": [
+            {"label": "腰华版", "correct": true},
+            {"label": "普拍方", "correct": false, "feedback": "普拍方属大木作外檐额枋构件。"},
+            {"label": "障水版", "correct": false, "feedback": "障水版已装于最下格，此处为中腰狭格。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "嵌装上部格眼心与糊纸层",
+          "prompt": "最后在顶抹与腰上抹之间安装透光格眼棂心（糊纸层朝向室内侧）。",
+          "mesh_keys": ["GeYan_Back", "GeYan_V1", "GeYan_V2", "GeYan_V3", "GeYan_H1", "GeYan_H2", "GeYan_H3"],
+          "correct_comp_code": "GeZiMen",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "格眼心须沿面阔方向正平嵌入上部框口。",
+          "snap_fact": "卷六四抹格子门拼装完成。当心间并排装设六扇，即构成宋式厅堂的正面门扇。",
+          "options": [
+            {"label": "格眼心（直棂格心与室内糊纸层）", "correct": true},
+            {"label": "井口平棊", "correct": false, "feedback": "平棊为室内顶部吊顶方格，并非门扇上部格眼。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STONE_TILE_NODE",
+      "order": 8,
+      "badge": "第 8 关 · 石瓦作",
+      "title": "卷三石作台基柱础与卷十三瓦作檐口",
+      "mode": "build",
+      "match_mode": "procedural",
+      "camera_distance": 3.45,
+      "camera_pivot_y": 0.62,
+      "pedestal_radius": 0.85,
+      "hover_height": 0.30,
+      "brief": "本关据卷三、卷十三条文作近似示意，练习石作台基与瓦作檐口两处节点：底层由土衬石叠至陡板石、阶条石、压栏石与第六等材 72×72 分° 覆盆柱础；上部叠加望版、泥背灰层与㼧瓦、勾头滴水（瓦当与滴水须朝向外檐）。",
+      "procedural_parts": [
+        {"key": "TuChenShi", "shape": "box", "size": [1.55, 0.14, 1.35], "pos": [0.0, 0.07, 0.0], "color": [0.44, 0.43, 0.41], "zh_name": "土衬石"},
+        {"key": "DouBanShi", "shape": "box", "size": [1.38, 0.34, 1.18], "pos": [0.0, 0.31, 0.0], "color": [0.54, 0.53, 0.51], "zh_name": "陡板石"},
+        {"key": "JieTiaoShi", "shape": "box", "size": [1.44, 0.12, 0.24], "pos": [0.0, 0.54, 0.49], "color": [0.62, 0.61, 0.58], "zh_name": "阶条石"},
+        {"key": "YaLanShi", "shape": "box", "size": [1.44, 0.12, 0.98], "pos": [0.0, 0.54, -0.10], "color": [0.58, 0.57, 0.55], "zh_name": "压栏石"},
+        {"key": "FuPenBase", "shape": "box", "size": [0.898, 0.09, 0.898], "pos": [0.0, 0.645, 0.0], "color": [0.64, 0.64, 0.62], "zh_name": "柱础方座(72×72分°)"},
+        {"key": "FuPenLotus", "shape": "cylinder", "size": [0.50, 0.06, 0.66], "pos": [0.0, 0.72, 0.0], "color": [0.68, 0.68, 0.65], "zh_name": "覆盆柱础"},
+        {"key": "WangBan", "shape": "box", "size": [1.02, 0.04, 0.92], "pos": [0.0, 0.98, 0.04], "rot_deg": [22, 0, 0], "color": [0.58, 0.40, 0.24], "zh_name": "望版"},
+        {"key": "ClayLayer", "shape": "box", "size": [0.98, 0.07, 0.88], "pos": [0.0, 1.035, 0.06], "rot_deg": [22, 0, 0], "color": [0.64, 0.58, 0.48], "zh_name": "泥背灰层"},
+        {"key": "PanTile_L", "shape": "box", "size": [0.34, 0.032, 0.86], "pos": [-0.24, 1.09, 0.08], "rot_deg": [22, 0, 0], "color": [0.34, 0.37, 0.41], "zh_name": "仰瓦(左垄)"},
+        {"key": "PanTile_R", "shape": "box", "size": [0.34, 0.032, 0.86], "pos": [0.24, 1.09, 0.08], "rot_deg": [22, 0, 0], "color": [0.34, 0.37, 0.41], "zh_name": "仰瓦(右垄)"},
+        {"key": "TongWa", "shape": "cylinder", "size": [0.14, 0.86, 0.14], "pos": [0.0, 1.135, 0.10], "rot_deg": [112, 0, 0], "color": [0.26, 0.29, 0.33], "zh_name": "㼧瓦(筒瓦)"},
+        {"key": "GouTou", "shape": "cylinder", "size": [0.16, 0.055, 0.16], "pos": [0.0, 0.975, 0.50], "rot_deg": [112, 0, 0], "color": [0.76, 0.62, 0.34], "zh_name": "瓦当(勾头)"},
+        {"key": "DiShui", "shape": "wedge", "size": [0.16, 0.065, 0.05], "pos": [0.0, 0.915, 0.49], "rot_deg": [180, 0, 0], "color": [0.72, 0.58, 0.32], "zh_name": "滴水(重唇)"}
+      ],
+      "preplaced": [],
+      "steps": [
+        {
+          "step_no": 1,
+          "title": "铺设土衬石",
+          "prompt": "卷三石作台基最底层、外挑用于防潮的石构件是什么？",
+          "mesh_keys": ["TuChenShi"],
+          "correct_comp_code": "StonePlinth",
+          "symmetry_deg": 90,
+          "initial_offset_deg": 45,
+          "axis_hint": "方整基座对齐正交方向（每转 90° 等效）。",
+          "snap_fact": "卷三《台基》：土衬石外露挑出坛身，用于承托台基边缘并防止雨水掏蚀。",
+          "options": [
+            {"label": "土衬石", "correct": true},
+            {"label": "阶条石", "correct": false, "feedback": "阶条石位于台基顶面边缘，须砌在陡板石之上。"},
+            {"label": "覆盆柱础", "correct": false, "feedback": "柱础位于台基顶面承托木柱，不能埋于土衬石之下。"}
+          ]
+        },
+        {
+          "step_no": 2,
+          "title": "砌筑陡板石与前沿阶条石",
+          "prompt": "在土衬石之上立砌坛身石壁，并在外檐前沿收压哪两道石构件？",
+          "mesh_keys": ["DouBanShi", "JieTiaoShi"],
+          "correct_comp_code": "StonePlinth",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "阶条石必须朝向外檐前沿，压收陡板石顶沿。",
+          "snap_fact": "陡板石立砌成台基壁面，顶面前沿由阶条石出檐收头（朝向外檐）。",
+          "options": [
+            {"label": "陡板石与阶条石", "correct": true},
+            {"label": "仰瓦", "correct": false, "feedback": "瓦件用于屋盖坡面，与石作台基不在同一高程。"}
+          ]
+        },
+        {
+          "step_no": 3,
+          "title": "平铺压栏石",
+          "prompt": "与阶条石平齐收口、承接室内铺砖与柱础的水平石板是什么？",
+          "mesh_keys": ["YaLanShi"],
+          "correct_comp_code": "StonePlinth",
+          "symmetry_deg": 180,
+          "initial_offset_deg": 90,
+          "axis_hint": "沿面阔方向与阶条石严密拼缝。",
+          "snap_fact": "压栏石与阶条石顶面平齐，与大木作台基顶面齐平。",
+          "options": [
+            {"label": "压栏石", "correct": true},
+            {"label": "望版", "correct": false, "feedback": "望版用于屋面基层，并非石作台基压面石。"}
+          ]
+        },
+        {
+          "step_no": 4,
+          "title": "安放覆盆柱础",
+          "prompt": "依据卷三《柱础》，柱径 36 分°，柱础方广为柱径 2 倍，即第六等材多少尺寸？",
+          "mesh_keys": ["FuPenBase", "FuPenLotus"],
+          "correct_comp_code": "ZhuChu",
+          "symmetry_deg": 90,
+          "initial_offset_deg": 45,
+          "axis_hint": "方座对齐正交方向（每转 90° 等效），覆盆托承木柱底。",
+          "snap_fact": "卷三制度：72×72 分°（第六等材 898.56 mm 方），外露高 12 分°（149.76 mm）。",
+          "options": [
+            {"label": "72×72 分°（898.56 mm 方）", "correct": true},
+            {"label": "32×32 分°（399.36 mm 方）", "correct": false, "feedback": "32×32 分° 是栌枓的尺寸；柱础方广须为柱径的两倍，即 72 分°。"}
+          ]
+        },
+        {
+          "step_no": 5,
+          "title": "铺设望版与泥背灰层",
+          "prompt": "下面练习卷十三瓦作檐口叠合。瓦件下方须先依次铺设哪两层基层？",
+          "mesh_keys": ["WangBan", "ClayLayer"],
+          "correct_comp_code": "WangBan",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "坡面必须向外檐方向倾斜排水。",
+          "snap_fact": "望版封固檐椽，上施护板灰、泥背与石灰层（苫背），用以防水并找平瓦垄。",
+          "options": [
+            {"label": "望版与泥背灰层", "correct": true},
+            {"label": "干摆筒瓦", "correct": false, "feedback": "不铺泥背灰层直接干摆瓦件，容易渗雨并导致瓦垄滑移脱落。"}
+          ]
+        },
+        {
+          "step_no": 6,
+          "title": "铺扣㼧瓦与勾头滴水（注意朝外）",
+          "prompt": "最后扣装两垄仰瓦、居中㼧瓦（筒瓦）及檐口瓦当（勾头）与滴水，须朝向外檐方向。",
+          "mesh_keys": ["PanTile_L", "PanTile_R", "TongWa", "GouTou", "DiShui"],
+          "correct_comp_code": "WangBan",
+          "symmetry_deg": 360,
+          "initial_offset_deg": 180,
+          "axis_hint": "此组构件前后不对称，勾头瓦当与滴水必须朝向外檐方向，装反 180° 无法落位。",
+          "snap_fact": "本关完成。五铺作采用㼧瓦（k=0.2700）时净余量 +14.19 mm，几何相容；若改用瓪瓦（k=0.2625）则产生 −11.51 mm 冲突（临界点 k ≈ 0.26586）。",
+          "options": [
+            {"label": "仰瓦、㼧瓦（筒瓦）与勾头滴水", "correct": true},
+            {"label": "只铺仰瓦与㼧瓦，瓦当朝向屋内", "correct": false, "feedback": "勾头瓦当与重唇滴水必须置于檐口外缘，用来保护椽头并引水下排，不能朝向屋内。"}
+          ]
+        }
+      ]
+    }
+  ]
+}

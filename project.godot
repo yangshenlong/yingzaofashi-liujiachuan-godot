@@ -1,0 +1,27 @@
+; Engine configuration file.
+; Project: 《营造法式》六架椽屋数字化教学实践平台 (Godot 4.8.stable)
+; Architecture: 全开源 Blender 5.1 -> glTF 2.0 -> Godot 4.8 五大教学模块 + 内置 GraphRAG 智能体
+
+config_version=5
+
+[application]
+
+config/name="营造法式·六架椽屋数字化教学实践平台"
+config/description="基于《营造法式》卷三十一六架椽屋三种侧样与四/五铺作耦合的实时三维教学平台与内置GraphRAG智能体"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.11, 0.125, 0.15, 1)

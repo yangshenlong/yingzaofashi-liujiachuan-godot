@@ -1,0 +1,180 @@
+{
+  "schema": "YFS6_DualMaterialManifest_v1",
+  "channels": {
+    "realistic": {
+      "MAT_Wood_Column": {
+        "zh_name": "柱身暖棕杉木",
+        "hex": "#8E5C38",
+        "linear_rgb": [
+          0.28,
+          0.145,
+          0.068
+        ],
+        "roughness": 0.56
+      },
+      "MAT_Wood_Puzuo": {
+        "zh_name": "铺作暖红松木",
+        "hex": "#A36940",
+        "linear_rgb": [
+          0.36,
+          0.175,
+          0.078
+        ],
+        "roughness": 0.48
+      },
+      "MAT_Wood_Beam": {
+        "zh_name": "梁栿古桐原木",
+        "hex": "#976F49",
+        "linear_rgb": [
+          0.32,
+          0.185,
+          0.092
+        ],
+        "roughness": 0.52
+      },
+      "MAT_Wood_Brace": {
+        "zh_name": "驼峰叉手浅杉木",
+        "hex": "#AC8155",
+        "linear_rgb": [
+          0.4,
+          0.245,
+          0.125
+        ],
+        "roughness": 0.54
+      },
+      "MAT_Wood_Roof": {
+        "zh_name": "槫椽深栗松木",
+        "hex": "#835A3B",
+        "linear_rgb": [
+          0.24,
+          0.135,
+          0.068
+        ],
+        "roughness": 0.6
+      },
+      "MAT_Wood_Accent_Ang": {
+        "zh_name": "五铺作下昂金檀木",
+        "hex": "#B7753C",
+        "linear_rgb": [
+          0.46,
+          0.215,
+          0.072
+        ],
+        "roughness": 0.44
+      },
+      "MAT_Stone_Plinth": {
+        "zh_name": "青石柱础",
+        "hex": "#9B9E9F",
+        "linear_rgb": [
+          0.34,
+          0.35,
+          0.36
+        ],
+        "roughness": 0.78
+      },
+      "MAT_Roof_Sheathing": {
+        "zh_name": "屋面望板",
+        "hex": "#A48565",
+        "linear_rgb": [
+          0.38,
+          0.25,
+          0.14
+        ],
+        "roughness": 0.68
+      },
+      "MAT_Roof_Boundary": {
+        "zh_name": "屋面瓦作边界",
+        "hex": "#ACACAF",
+        "linear_rgb": [
+          0.42,
+          0.42,
+          0.44
+        ],
+        "roughness": 0.65,
+        "alpha": 0.28
+      }
+    },
+    "paradata": {
+      "Level_A": {
+        "level": "A",
+        "material_name": "MAT_Paradata_LevelA",
+        "zh_name": "原典直接依据",
+        "hex": "#1B3678",
+        "srgb": [
+          0.106,
+          0.212,
+          0.471,
+          1.0
+        ],
+        "linear_rgba": [
+          0.015,
+          0.045,
+          0.205,
+          1.0
+        ],
+        "alpha": 1.0,
+        "roughness": 0.42
+      },
+      "Level_B": {
+        "level": "B",
+        "material_name": "MAT_Paradata_LevelB",
+        "zh_name": "校注复原与跨卷互证",
+        "hex": "#128C7E",
+        "srgb": [
+          0.071,
+          0.549,
+          0.494,
+          1.0
+        ],
+        "linear_rgba": [
+          0.008,
+          0.265,
+          0.215,
+          1.0
+        ],
+        "alpha": 1.0,
+        "roughness": 0.42
+      },
+      "Level_C": {
+        "level": "C",
+        "material_name": "MAT_Paradata_LevelC",
+        "zh_name": "遗构参照合理推断",
+        "hex": "#E07A18",
+        "srgb": [
+          0.878,
+          0.478,
+          0.094,
+          1.0
+        ],
+        "linear_rgba": [
+          0.745,
+          0.195,
+          0.012,
+          1.0
+        ],
+        "alpha": 1.0,
+        "roughness": 0.4
+      },
+      "Level_D": {
+        "level": "D",
+        "material_name": "MAT_Paradata_LevelD",
+        "zh_name": "辅助包络示意层（浅暖灰半透明）",
+        "hex": "#C8C2B8",
+        "srgb": [
+          0.784,
+          0.761,
+          0.722,
+          0.38
+        ],
+        "linear_rgba": [
+          0.578,
+          0.539,
+          0.479,
+          0.38
+        ],
+        "alpha": 0.38,
+        "roughness": 0.55
+      }
+    }
+  }
+}
