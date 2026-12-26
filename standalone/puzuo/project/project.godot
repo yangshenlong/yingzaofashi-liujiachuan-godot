@@ -1,0 +1,35 @@
+; Standalone drawing lesson. This project does not load its parent project.
+config_version=5
+
+[application]
+config/name="宋式补间铺作"
+config/description="营造法式 · 三维绘图练习"
+config/version="0.0.2"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Yingzao/PuzuoDrawing"
+config/icon="res://assets/seal.svg"
+boot_splash/image="res://assets/boot.png"
+boot_splash/bg_color=Color(0.965,0.941,0.87,1)
+boot_splash/fullsize=false
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/size/resizable=true
+window/dpi/allow_hidpi=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.965,0.941,0.87,1)
+anti_aliasing/quality/msaa_3d=2
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[physics]
+common/enable_pause_aware_picking=true
