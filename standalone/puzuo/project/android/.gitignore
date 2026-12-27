@@ -1,0 +1,17 @@
+# Godot names its Android Gradle project "build". It is build configuration and
+# belongs in the repository, unlike the top-level build/ output directories the
+# root .gitignore excludes.
+!build/
+# Exported project data, Gradle caches and per-module outputs do not.
+build/*/src/main/assets/
+build/**/build/
+build/.gradle/
+build/.idea/
+build/local.properties
+build/libs/*/*.aar
+build/*.log
+*.iml
+# What the exporter writes into the app module on every export: icons, splash
+# screen, app name strings and the manifest, for each build type.
+build/src/debug/
+build/src/release/

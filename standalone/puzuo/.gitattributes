@@ -1,0 +1,3 @@
+# The root .gitattributes already normalises text to LF. This only pins the one
+# binary the Android Gradle project carries, so it is never touched as text.
+*.jar binary
