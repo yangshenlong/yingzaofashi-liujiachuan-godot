@@ -14,7 +14,7 @@ if ($version -notmatch '^4\.8\.stable') { throw "Godot 4.8 stable required. Got 
 $work = Join-Path $root 'build'
 $destination = Join-Path $root 'windows'
 New-Item -ItemType Directory -Force -Path $work, $destination | Out-Null
-$target = Join-Path $destination 'Yingzao-Puzuo-v0.0.3-preview-Windows-x64.exe'
+$target = Join-Path $destination 'Yingzao-Puzuo-v0.0.3-Windows-x64.exe'
 $presets = Join-Path $project 'export_presets.cfg'
 $original = [IO.File]::ReadAllText($presets)
 function Invoke-GodotChecked([string] $LogName,[string[]] $GodotFlags) {

@@ -1,6 +1,6 @@
 # 宋式补间铺作 · 三维绘图单关
 
-当前工程为 **v0.0.3-preview 构造修订版**。构建后运行 `windows/Yingzao-Puzuo-v0.0.3-preview-Windows-x64.exe`。已发布的 [v0.0.2](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.2) 保留为旧版对照。
+[下载 v0.0.3 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.3/Yingzao-Puzuo-v0.0.3-Windows-x64.exe)　·　[发行说明](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)　·　[历史版本 v0.0.2](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.2)
 
 双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。安卓和 iOS 暂未发布。
 
