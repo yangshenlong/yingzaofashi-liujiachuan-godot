@@ -19,11 +19,12 @@ func _print_piece(d:Dictionary,at:Vector2,s:float=1.0) -> void:
 	var dark=Color("965334")
 	var ink=Color("79442a")
 	var p=[]
+	var contours=[]
 	var lift=Vector2(-6,-5)*s
 	match d.kind:
 		"gong":
 			var w=clampf(d.span*.34,21,33)
-			p=[[-w,-6],[-w+10,-6],[-w+12,-4],[-7,-4],[-5,-6],[5,-6],[7,-4],[w-12,-4],[w-10,-6],[w,-6],[w,0],[w-3,4],[w-8,7],[-w+8,7],[-w+3,4],[-w,0]]
+			p=[[-w,-6],[-w+10,-6],[-w+12,-4],[-7,-4],[-5,-6],[-3,-6],[-3,2],[3,2],[3,-6],[5,-6],[7,-4],[w-12,-4],[w-10,-6],[w,-6],[w,0],[w-3,4],[w-8,7],[-w+8,7],[-w+3,4],[-w,0]]
 		"dou":
 			p=[[-15,-9],[-6,-9],[-6,-3],[6,-3],[6,-9],[15,-9],[15,1],[11,8],[-11,8],[-15,1]]
 			if d.title=="散枓":
@@ -38,12 +39,22 @@ func _print_piece(d:Dictionary,at:Vector2,s:float=1.0) -> void:
 				p=[[-25,-9],[25,-9],[25,9],[-25,9]]
 		_:
 			var bounds=Rect2(d.outline[0],Vector2.ZERO)
-			for pt in d.outline:
-				bounds=bounds.expand(pt)
+			for path in d.profiles:
+				for pt in path:
+					bounds=bounds.expand(pt)
 			var k=minf(60.0/maxf(1,bounds.size.x),24.0/maxf(1,bounds.size.y))
-			for pt in d.outline:
-				var q=(pt-bounds.get_center())*Vector2(k,-k)
-				p.append([q.x,q.y])
+			for path in d.profiles:
+				var panel=[]
+				for pt in path:
+					var q=(pt-bounds.get_center())*Vector2(k,-k)
+					panel.append([q.x,q.y])
+				contours.append(panel)
+	if contours.is_empty():
+		contours.append(p)
+	for panel in contours:
+		_print_profile(d,panel,at,s,lift,top,mid,dark,ink)
+
+func _print_profile(d:Dictionary,p:Array,at:Vector2,s:float,lift:Vector2,top:Color,mid:Color,dark:Color,ink:Color) -> void:
 	var a=[]
 	var b=[]
 	for v in p:
@@ -66,27 +77,26 @@ func _print_piece(d:Dictionary,at:Vector2,s:float=1.0) -> void:
 func _anchor(id:int) -> Vector2:
 	return lesson.studio.project(lesson.plan.pieces[id].pivot)
 
-func _wire(id:int,accent:Color,alpha:float,delta:Vector2=Vector2.ZERO) -> void:
+func _wire(id:int,accent:Color,alpha:float) -> void:
+	# Screen-space edges of the actual fitted part. Reuse the same mesh for
+	# split ends, mortises and boards at any camera orientation.
 	var d=lesson.plan.pieces[id]
-	var a=PackedVector2Array()
-	var b=PackedVector2Array()
-	var f=lesson.studio.rect
-	for pos in d.outline:
-		var left=lesson.studio.project(Vector3(pos.x,pos.y,d.pivot.z+d.span*.5))+delta
-		var right=lesson.studio.project(Vector3(pos.x,pos.y,d.pivot.z-d.span*.5))+delta
-		if not f.has_point(left) or not f.has_point(right):
-			return
-		a.append(left)
-		b.append(right)
-	if absf(lesson.studio.camera.transform.basis.z.z)>.004:
-		draw_colored_polygon(a,Color(accent,alpha*.19))
-	if a[0].distance_to(b[0])>2:
-		for i in a.size():
-			line(a[i],b[i],Color(accent,alpha*.56),1)
-		b.append(b[0])
-		draw_polyline(b,Color(accent,alpha*.62),1.5,true)
-	a.append(a[0])
-	draw_polyline(a,Color(accent,alpha),2,true)
+	var camera=lesson.studio
+	var view=camera.camera.transform.basis.z
+	var edges:PackedVector3Array=d.edges
+	var segments=PackedVector2Array()
+	for k in range(0,edges.size(),4):
+		var near_a=edges[k+2].dot(view)>.0001
+		var near_b=edges[k+3].dot(view)>.0001
+		if near_a==near_b:
+			continue
+		var a=camera.project(edges[k])
+		var b=camera.project(edges[k+1])
+		if camera.rect.has_point(a) and camera.rect.has_point(b) and a.distance_squared_to(b)>.09:
+			segments.append(a)
+			segments.append(b)
+	if not segments.is_empty():
+		draw_multiline(segments,Color(accent,alpha),1.65,true)
 
 func axes_legend() -> void:
 	var c=lesson.studio
@@ -95,7 +105,7 @@ func axes_legend() -> void:
 	var side=absf(c.azimuth)<.015 and absf(c.elevation)<.015
 	if side:
 		for i in range(5):
-			var p=c.project(Vector3((i-2)*30,94,0))
+			var p=c.project(Vector3((i-2)*30,99,0))
 			var label=lesson.plan.COLUMN[i]
 			if c.rect.grow(0).has_point(p-Vector2(0,21)):
 				var ink=CIN if i==2 else FAINT
@@ -112,14 +122,16 @@ func axes_legend() -> void:
 			if not c.rect.grow(-9).has_point(pos):
 				continue
 			if lesson.step==1 and side:
-				var tl=c.project(Vector3(d.outline[-1].x,d.high,0))
-				var br=c.project(Vector3(d.outline[1].x,d.low,0))
+				var tl=c.project(Vector3(d.pivot.x-d.width*.5,d.high,0))
+				var br=c.project(Vector3(d.pivot.x+d.width*.5,d.low,0))
 				if c.rect.encloses(Rect2(tl,br-tl)):
-					draw_rect(Rect2(tl,br-tl),Color("b79359",.09))
-					var pts=[tl,Vector2(br.x,tl.y),br,Vector2(tl.x,br.y)]
-					for j in 4:
-						draw_dashed_line(pts[j],pts[(j+1)%4],Color("a38b655e"),1,5)
-			if lesson.step==2 and d.pivot.z!=0 and side:
+					var pts=PackedVector2Array()
+					for v in d.outline:
+						pts.append(c.project(Vector3(v.x,v.y,0)))
+					draw_colored_polygon(pts,Color("b79359",.09))
+					for j in pts.size():
+						draw_dashed_line(pts[j],pts[(j+1)%pts.size()],Color("a38b655e"),1,5)
+			if lesson.step==2 and d.title=="散枓" and side:
 				continue
 			draw_circle(pos,4,Color("fffaed",.89))
 			draw_circle(pos,3,Color("857459",.78),false,1.35,true)
@@ -155,6 +167,10 @@ func _relation() -> void:
 		partner="ang"
 	elif selected.kind=="nose":
 		partner="ang"
+	elif selected.kind=="chen":
+		partner="shua"
+	elif selected.kind=="shua":
+		partner="chen"
 	else:
 		return
 	for i in lesson.plan.stages[3]:
@@ -185,7 +201,6 @@ func targets() -> void:
 		var id=lesson.inspect
 		var ip=_anchor(id)
 		if c.rect.grow(-18).has_point(ip):
-			_wire(id,CIN,.93)
 			if lesson.anim<1 and id==lesson.last_fit:
 				var a=lesson.anim
 				draw_circle(ip,17+a*32,Color(CIN,1-a),false,2.4,true)

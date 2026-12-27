@@ -1,6 +1,6 @@
 # 宋式补间铺作 · 三维绘图单关
 
-[下载 v0.0.2 的 Windows x64 独立版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.2/Yingzao-Puzuo-v0.0.2-Windows-x64.exe)
+当前工程为 **v0.0.3-preview 构造修订版**。构建后运行 `windows/Yingzao-Puzuo-v0.0.3-preview-Windows-x64.exe`。已发布的 [v0.0.2](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.2) 保留为旧版对照。
 
 双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。安卓和 iOS 暂未发布。
 
@@ -9,7 +9,7 @@
 1. **定位轴线**。开场显示完整的侧视定位线。由左到右为里二跳、里一跳、正心、外一跳、外二跳。
 2. **栱与枋**。按任意顺序放置十四件平行于正立面的横材。图中自下而上为一、三、五、五个断面。各件沿进深分别定位，断面之间留白。
 3. **枓的绘制**。放置一枚栌枓、八枚交互枓、四枚齐心枓和十六枚散枓。两端散枓在侧视时投影重合，可转到斜视辨认，或在同一位置逐枚安放。
-4. **栱与昂**。逐件安放华栱、里转华栱、华头子、下昂和耍头。第二道向里继续出跳，向外做华头子承昂。外二跳枓落在下昂上，昂尖继续外伸。
+4. **栱与昂**。逐件安放华栱、华头子、下昂、耍头和衬枋头，顺序自选。第二道里转华栱与外侧华头子同材，选中任一端都会选中整件。耍头随昂势分成两段，一次落位。右侧局部图随选件更新，不参与判分。
 5. **盖斗板**。拖放盖斗板。正确吸附后自动加粗被剖切构件的断面轮廓。可放大侧剖图对照，撤销会恢复原线宽。
 
 ## 操作
@@ -21,13 +21,13 @@
 
 ## 图样与教学边界
 
-本图参考[《营造法式》卷四](https://zh.wikisource.org/zh-hans/營造法式/第四卷)、[卷十七](https://zh.wikisource.org/zh-hans/營造法式/第十七卷)和[卷三十图样](https://www.diancangwang.cn/xueshuzaji/e92d98c870bb/3ab476536451.html)，按手绘图中的两处外跳及下昂托枓关系，采用五铺作外单抄单下昂、里转双抄的图解。正心顶层压槽枋依据同型图推定。图中按材高十五分、契高六分、层距二十一分、出跳间距三十分排布。统一提供足材是本关的教学简化。板件、枓位和榫卯交接作示意处理，绘图顺序用于识图练习，不作为施工顺序或加工图。
+按手绘图的两处外跳和下昂托枓关系，采用五铺作外单抄单下昂、里转双抄的图解。正心顶层压槽枋依同型图推定。材高十五分，契高六分，层距二十一分，出跳间距三十分。统一提供足材属于教学简化。详见[构造依据与复核](MODEL.md)。
 
 ## 独立开发与验收
 
 独立导入此目录的 `project/project.godot`，使用 Godot 4.8 stable 运行。上一级的 `.gdignore` 防止原工程导入本关。独立应用使用自己的用户目录，不读取旧课件、学习进度或接口配置。
 
-构件及断面数据在 `project/scripts/pattern.gd`。三维网格由 `timber.gd` 构造，`studio.gd` 处理相机与投影，`sheet.gd` 绘制固定侧剖图。交互状态在 `lesson.gd`，界面和图示在 `desk.gd`、`paper.gd` 与 `illustration.gd`。
+`tools/generate_joinery.py` 生成开口、承座与剖面数据，结果保存在 `project/assets/joinery.json`。`pattern.gd` 管理构件和讲解，`timber.gd` 建立显示与拾取共用的网格，`joint_study.gd` 用同一网格呈现局部特写。`studio.gd` 管理主视角，`sheet.gd` 画侧剖图，`lesson.gd` 管理交互，`desk.gd`、`paper.gd` 和 `illustration.gd` 绘制界面。普通运行和导出无需 Python 或 Blender。
 
 安装[同版本标准导出模板](https://godotengine.org/download/archive/4.8-stable/)后，在此目录用 PowerShell 7 运行下面的命令。也可用 `-Template` 指定官方 `windows_release_x86_64.exe` 的本地路径。
 

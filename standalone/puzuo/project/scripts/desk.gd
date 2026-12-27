@@ -49,7 +49,7 @@ func _front() -> void:
 	text("五 步 成 图",l+273,y2+196,18,OCHRE,SERIF)
 	text("补间铺作   ·   五铺作",w*.506,h*.848,19,INK,SERIF,w*.37,1)
 	text("外单抄单下昂    /    里转双抄",w*.506,h*.89,16,FAINT,SANS,w*.37,1)
-	text("v0.0.2",65,h-84,16,FAINT)
+	text("v"+str(ProjectSettings.get_setting("application/config/version")),65,h-84,16,FAINT)
 
 func _header() -> void:
 	var w=size.x
@@ -236,6 +236,12 @@ func _tray(x:float,y:float,w:float) -> void:
 			icon("check",r.position+Vector2(col_w-16,16),IVORY,.5)
 		elif all.size()>1:
 			text("×"+str(ids.size()),r.end.x-46,r.position.y+3,14,JADE,SANS,38,2)
+	if s==3 and not lesson.study.caption.is_empty():
+		# The unused tray cell displays the joint without creating a sixth action.
+		var slot=Rect2(x+col_w+8,y+2*(h+8),col_w,h)
+		var frame=Rect2(slot.position+Vector2(4,0),Vector2(col_w-8,60))
+		draw_texture_rect(lesson.study.vp.get_texture(),frame,false)
+		center("局部 · "+lesson.study.caption,Rect2(slot.position+Vector2(0,62),Vector2(col_w,28)),15,OCHRE,SERIF)
 	if s==2:
 		para("同一侧视位置可有前后两枚散枓。转至斜视观察，或在同一标记逐枚放置。",x,y+249,w,16,OCHRE,6)
 	elif s==4:

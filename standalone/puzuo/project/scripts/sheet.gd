@@ -29,32 +29,32 @@ func paint(paper,rect:Rect2,pattern,fitted:Dictionary,selected:int,enlarged:bool
 	thick=finished
 	active=selected
 	focus=rect.get_center()
-	unit=minf(rect.size.x/189.0,rect.size.y/122.0)
+	unit=minf(rect.size.x/189.0,rect.size.y/124.0)
 	curve=1.6 if large else .98
 	var ink=Color("303c39")
 	var axis=Color("a6a595") if large else Color("c3bfad")
 	var guide=1.0 if large else .75
 	if with_grid:
 		for x in [-60,-30,0,30,60]:
-			_stroke(Vector2(x,-15 if x==0 else (11 if abs(x)==30 else 32)),Vector2(x,93),axis,guide)
+			_stroke(Vector2(x,-15 if x==0 else (11 if abs(x)==30 else 32)),Vector2(x,99),axis,guide)
 		for y in [0,15,21,36,42,57,63,78]:
 			var l=clampf(19+30*floor((y+6)/21.0),19,77)
 			_stroke(Vector2(-l,y),Vector2(l,y),axis,guide)
 	# Long members lie behind the section. Cross-sections stay legible in front.
-	for kind in ["inner","hua","nose","shua","ang","cap"]:
+	for kind in ["hua","nose","shua","ang","chen","cap"]:
 		for i in pattern.stages[4 if kind=="cap" else 3]:
 			var d=pattern.pieces[i]
 			if not fitted.has(i) or d.kind!=kind:
 				continue
 			var co=page.CIN if i==active else ink
-			_ring(d.outline,co,curve,Color(page.IVORY,.87))
+			for path in d.profiles:
+				_ring(path,co,curve,page.IVORY)
 			if kind=="cap":
-				for slot in [[-55,-35],[35,55]]:
-					_stroke(Vector2(slot[0],75.7),Vector2(slot[1],75.7),co,curve)
-					_stroke(Vector2(slot[0],78),Vector2(slot[1],78),co,curve)
-	if fitted.has(pattern.stages[3][-1]):
-		for a in [-1,1]:
-			_stroke(Vector2(79*a,45),Vector2(83*a,54),ink,curve*.86)
+				for x in [-25,25]:
+					_stroke(Vector2(x,78),Vector2(x,79.5),co,curve)
+			if kind=="shua":
+				for a in [-1,1]:
+					_stroke(Vector2(81*a,44),Vector2(82.6*a,57),co,curve*.86)
 	var seen={}
 	for i in pattern.stages[2]:
 		if not fitted.has(i):

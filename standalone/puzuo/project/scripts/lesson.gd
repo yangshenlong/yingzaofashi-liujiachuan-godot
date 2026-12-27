@@ -2,11 +2,13 @@ extends Control
 ## All interaction paths use place() and the same undo history. No network or saves.
 const Pattern = preload("res://scripts/pattern.gd")
 const Studio = preload("res://scripts/studio.gd")
+const JointStudy = preload("res://scripts/joint_study.gd")
 const Hud = preload("res://scripts/desk.gd")
 const SCROLL = preload("res://assets/scroll.png")
 var plan = Pattern.new()
 var studio = Studio.new()
 var hud
+var study = JointStudy.new()
 var step := -1
 var fitted:Dictionary = {}
 var history:Array[int]=[]
@@ -46,6 +48,7 @@ func _ready() -> void:
 			win.position=usable.position+(usable.size-win.size)/2
 	win.min_size=Vector2i(960,600)
 	studio.setup(self,plan)
+	study.setup(self,studio.members)
 	hud=Hud.new()
 	hud.name="DrawingDesk"
 	hud.lesson=self
@@ -218,6 +221,13 @@ func reset_step() -> void:
 
 func sync() -> void:
 	studio.sync(fitted,inspect)
+	if step==3:
+		var id = inspect
+		if id<0 and held!="":
+			var candidates=slots()
+			if not candidates.is_empty():
+				id=candidates[0]
+		study.show_kind(plan.pieces[id].kind if id>=0 else "")
 	redraw()
 
 func _preview() -> void:
@@ -289,7 +299,7 @@ func _guides() -> void:
 	for col in [-2,-1,0,1,2]:
 		var x=col*30
 		var y0=-13 if col==0 else (10 if abs(col)==1 else 31)
-		_axis_line(Vector3(x,y0,0),Vector3(x,94,0),Color("a94430",.8) if col==0 else major,1.5 if col==0 else 1.13)
+		_axis_line(Vector3(x,y0,0),Vector3(x,99,0),Color("a94430",.8) if col==0 else major,1.5 if col==0 else 1.13)
 	for y in [0,15,21,36,42,57,63,78]:
 		var half=clampf(24+30*floor((y+6)/21.0),24,75)
 		_axis_line(Vector3(-half,y,0),Vector3(half,y,0),major if y%21==0 else minor,1.12)

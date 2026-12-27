@@ -117,6 +117,40 @@ func finish_step() -> void:
 		check(g.history.size()==g.fitted.size(),"distinct fits")
 	check(g.completed(),"stage completion "+str(g.step))
 
+func joinery_check() -> void:
+	# Both ends of the second arm belong to the same selection. The two
+	# shuatou halves are one action; the new lining is independently fitted.
+	check(g.plan.groups[3]==["华栱","华头子","下昂","耍头","衬枋头"],"five longitudinal cards")
+	check(g.plan.pieces[47].profiles.size()==2,"split shuatou")
+	check(g.plan.pieces[48].profiles.size()==2,"two folded pairs of boards")
+	check(g.plan.pieces[45].profiles.size()==1,"unbroken inner arm and nose")
+	var camera_before=g.studio.camera.transform
+	await hit("item/衬枋头")
+	check(g.study.current=="chen" and g.study.caption!="","study follows held item")
+	click(anchor(44))
+	await pause()
+	check(g.inspect==44 and g.fitted.size()==44,"lining accepted before ang")
+	key(KEY_Z,true)
+	await pause()
+	check(g.held=="衬枋头" and not g.fitted.has(44) and g.fitted.size()==43,"undo one lining")
+	key(KEY_ESCAPE)
+	await pause()
+	check(g.study.caption.is_empty() and g.held=="","clear study")
+	await finish_step()
+	for sample in [[43,15,10],[45,-46,28],[45,41,25],[46,60,30],[44,42,71],[47,76,50],[47,-76,50]]:
+		var id=sample[0]
+		var p=g.studio.project(Vector3(sample[1],sample[2],0))
+		click(p)
+		await pause()
+		check(g.inspect==id,"intersect real member "+str(sample))
+		check(g.study.current==g.plan.pieces[id].kind,"study follows fitted member")
+		check(g.study.vp!=g.studio.vp and g.study.camera!=g.studio.camera,"independent study camera")
+		check(g.studio.camera.transform==camera_before and g.history.size()==48,"inspection preserves lesson")
+		check(not g.hud.drawing.thick,"no early ink")
+	check(g.study.parts[46].mesh==g.studio.members[46].mesh,"study uses playable ang geometry")
+	check(g.studio.members[22].mesh.get_aabb().position.y==36.0,"outer second bearing at correct height")
+	print("JOINTS_OK study=5 pick_points=7 placement_actions=",g.fitted.size())
+
 func projection_suite() -> void:
 	# All orthographic axes, pairs projected on top of one another, and oblique views.
 	var offsets=[[0,0],[90,0],[-90,0],[180,0],[38,18],[48,-31],[0,90],[0,-90],[130,38],[1,.6],[89.9,.3],[67.7,-84.3]]
@@ -163,6 +197,11 @@ func run() -> void:
 		check(not Geometry2D.triangulate_polygon(d.outline).is_empty(),"simple polygon "+str(i))
 		check(g.studio.members[i].mesh.get_aabb().has_volume(),"solid mesh "+str(i))
 		check(g.studio.members[i].mesh.get_surface_count()==1,"one piece surface")
+		for path in d.profiles:
+			check(Geometry2D.triangulate_polygon(path).size()==3*(path.size()-2),"closed sheet contour "+str(i))
+		var mesh=g.studio.members[i].mesh
+		check(mesh.get_faces().size()==d.faces.size(),"all joint faces "+str(i))
+		check(not d.edges.is_empty(),"wire edges "+str(i))
 	await hit("start")
 	check(g.step==0 and g.fitted.is_empty() and g.axis,"axes first")
 	await hit("help")
@@ -227,7 +266,7 @@ func run() -> void:
 	await finish_step()
 	await hit("advance")
 	await hit("camera")
-	await finish_step()
+	await joinery_check()
 	check(not g.finalised(),"no thick line before 5")
 	await hit("advance")
 	await drag("盖斗板",anchor(0))
