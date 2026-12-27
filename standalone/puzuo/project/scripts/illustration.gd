@@ -7,10 +7,23 @@ var drawing=Sheet.new()
 func _thumb_polygon(points:Array,colour:Color,outline:Color) -> void:
 	if points.size()<3:
 		return
-	var p=PackedVector2Array(points)
-	draw_colored_polygon(p,colour)
-	p.append(p[0])
-	draw_polyline(p,outline,1.04,true)
+	# The milled profiles carry points a fraction of a pixel apart once a thumbnail
+	# is scaled down to a phone card, and the triangulator rejects those. Merge
+	# anything closer than a third of a pixel, and fall back to the ink outline alone
+	# for a face that is still too cramped to fill.
+	var q=PackedVector2Array()
+	for i in points.size():
+		var p:Vector2=points[i]
+		if q.is_empty() or q[-1].distance_to(p)>.34:
+			q.append(p)
+	while q.size()>2 and q[0].distance_to(q[-1])<=.34:
+		q.remove_at(q.size()-1)
+	if q.size()<3:
+		return
+	if not Geometry2D.triangulate_polygon(q).is_empty():
+		draw_colored_polygon(q,colour)
+	q.append(q[0])
+	draw_polyline(q,outline,1.04,true)
 
 func _print_piece(d:Dictionary,at:Vector2,s:float=1.0) -> void:
 	# Isometric study of the same profile. Volumes are exaggerated for legibility.
@@ -107,12 +120,21 @@ func axes_legend() -> void:
 		for i in range(5):
 			var p=c.project(Vector3((i-2)*30,99,0))
 			var label=lesson.plan.COLUMN[i]
-			if c.rect.grow(0).has_point(p-Vector2(0,21)):
-				var ink=CIN if i==2 else FAINT
-				center(label,Rect2(p-Vector2(40,32),Vector2(80,28)),17,ink,SERIF)
-				diamond(p,3,ink)
-		if lesson.step==0:
-			_dimensions()
+			var ink=CIN if i==2 else FAINT
+			var fs=_fs(17)
+			var lift=Vector2(0,21)
+			var band=Rect2(p-_u(Vector2(40,32)),_u(Vector2(80,28)))
+			if touch:
+				# Three characters have to fit inside one 30 分 column pitch, and the
+				# label hugs the top of the model so it stays clear of the tool strip.
+				fs=minf(fs,int(30.0*c.rect.size.y/c.camera.size*.28))
+				lift=Vector2(0,fs*1.1)
+				band=Rect2(p.x-_u(40),p.y-fs*1.45,_u(80),fs*1.2)
+			if c.rect.grow(0).has_point(p-(lift if touch else _u(lift))):
+				center(label,band,fs,ink,SERIF)
+				diamond(p,_u(3),ink)
+			if lesson.step==0:
+				_dimensions()
 	if lesson.step>0 and not lesson.completed():
 		for i in lesson.plan.stages[lesson.step]:
 			if lesson.fitted.has(i):
@@ -130,11 +152,11 @@ func axes_legend() -> void:
 						pts.append(c.project(Vector3(v.x,v.y,0)))
 					draw_colored_polygon(pts,Color("b79359",.09))
 					for j in pts.size():
-						draw_dashed_line(pts[j],pts[(j+1)%pts.size()],Color("a38b655e"),1,5)
+						draw_dashed_line(pts[j],pts[(j+1)%pts.size()],Color("a38b655e"),_u(1),_u(5))
 			if lesson.step==2 and d.title=="散枓" and side:
 				continue
-			draw_circle(pos,4,Color("fffaed",.89))
-			draw_circle(pos,3,Color("857459",.78),false,1.35,true)
+			draw_circle(pos,_u(4),Color("fffaed",.89))
+			draw_circle(pos,_u(3),Color("857459",.78),false,_u(1.35),true)
 
 func _dimensions() -> void:
 	var c=lesson.studio
@@ -146,16 +168,18 @@ func _dimensions() -> void:
 	if not c.rect.grow(-14).has_point(a) or not c.rect.grow(-20).has_point(top):
 		return
 	for br in [[a,b],[base,top],[base,mid]]:
-		line(br[0],br[1],OCHRE,1.14)
+		line(br[0],br[1],OCHRE,_u(1.14))
 		for v in br:
-			line(v-Vector2(3,-4),v+Vector2(3,-4),OCHRE,1.45)
-	var r=Rect2((a+b)*.5-Vector2(31,12),Vector2(62,24))
+			line(v-_u(Vector2(-3,4)),v+_u(Vector2(3,-4)),OCHRE,_u(1.45))
+	var fs=_fs(15)
+	var r=Rect2((a+b)*.5-_u(Vector2(31,12)),_u(Vector2(62,24)))
 	box(r,Color("faf5e9"))
-	center("30 分",r,15,OCHRE)
+	center("30 分",r,fs,OCHRE)
 	for k in [base,top,mid]:
-		line(k+Vector2.RIGHT*5,Vector2(c.project(Vector3(-24,0,0)).x,k.y),Color(RULE,.77),.87)
-	center("材 15",Rect2((base+top)*.5-Vector2(62,13),Vector2(57,26)),16,OCHRE)
-	center("契 6",Rect2((base+mid)*.5-Vector2(61,13),Vector2(57,26)),16,OCHRE)
+		line(k+_u(Vector2(5,0)),Vector2(c.project(Vector3(-24,0,0)).x,k.y),Color(RULE,.77),_u(.87))
+	var fs2=_fs(16)
+	center("材 15",Rect2((base+top)*.5-_u(Vector2(62,13)),_u(Vector2(57,26))),fs2,OCHRE)
+	center("契 6",Rect2((base+mid)*.5-_u(Vector2(61,13)),_u(Vector2(57,26))),fs2,OCHRE)
 
 func _relation() -> void:
 	# The outer second bearing is supported by the ang itself, not by its tip.
@@ -186,12 +210,13 @@ func _relation() -> void:
 			target.y=pos.y-66
 		if not screen.grow(-37).has_point(pos) or not screen.grow(-50).has_point(target):
 			return
-		var r=Rect2(target-Vector2(46,18),Vector2(92,36))
-		line(pos,target,JADE,1.65)
-		draw_circle(pos,6,IVORY)
-		draw_circle(pos,4,JADE)
+		var fs=_fs(17)
+		var r=Rect2(target-_u(Vector2(46,18)),_u(Vector2(92,36)))
+		line(pos,target,JADE,_u(1.65))
+		draw_circle(pos,_u(6),IVORY)
+		draw_circle(pos,_u(4),JADE)
 		box(r,IVORY,JADE,4)
-		center(d.title,r,17,JADE,SERIF)
+		center(d.title,r,fs,JADE,SERIF)
 
 func targets() -> void:
 	var c=lesson.studio
@@ -219,20 +244,32 @@ func targets() -> void:
 			_wire(i,JADE,.96 if hot else .65)
 		var strong=lesson.hint or hot or lesson.warning!=""
 		var co=JADE if not hot else Color("0f7a60")
-		var r=16.0 if strong else 10.0
-		draw_circle(pos,r+2,Color(IVORY,.87),true,-1,true)
+		var r=_u(16.0 if strong else 10.0)
+		draw_circle(pos,r+_u(2),Color(IVORY,.87),true,-1,true)
 		draw_circle(pos,r,Color(co,.25 if strong else .095),true,-1,true)
-		draw_circle(pos,r,co,false,1.9,true)
-		diamond(pos,4.5 if not hot else 6,co)
+		draw_circle(pos,r,co,false,_u(1.9),true)
+		diamond(pos,_u(4.5 if not hot else 6),co)
 		if strong:
 			for v in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
-				line(pos+v*(r-4),pos+v*(r+5),co,1.7)
+				line(pos+v*(r-_u(4)),pos+v*(r+_u(5)),co,_u(1.7))
 	if lesson.dragging:
 		var mouse=lesson.cursor
 		var hot=lesson.hover_slot!=-1
 		var id=lesson.hover_slot if hot else lesson.slots()[0]
-		var r=Rect2(mouse+Vector2(15,-56),Vector2(172,50))
+		# On touch the caption sits above the judged point, which already stands clear
+		# of the finger to one side, so the student sees the ring and the name together.
+		var r=Rect2(mouse+_u(Vector2(15,-56)),_u(Vector2(172,50)))
+		if touch:
+			# Above the ring, unless that would cover the tool strip; then below it,
+			# and only if the ring is near the bottom edge, to its left.
+			var cs=_u(Vector2(196,58))
+			var gap=lesson.mm(6.0)
+			var at=Vector2(mouse.x-cs.x*.5,mouse.y-cs.y-gap)
+			if at.y<c.rect.position.y:
+				var below=Vector2(mouse.x-cs.x*.5,mouse.y+gap)
+				at=below if below.y+cs.y<=c.rect.end.y else Vector2(mouse.x-cs.x-gap,mouse.y-cs.y*.5)
+			r=Rect2(at,cs)
 		r.position=r.position.clamp(Vector2(8,8),size-r.size-Vector2(8,8))
-		box(r,IVORY,JADE if hot else RULE,5,1,4)
-		_print_piece(lesson.plan.pieces[id],r.position+Vector2(33,25),.78)
-		center("松手落位" if hot else lesson.held,Rect2(r.position+Vector2(68,0),Vector2(96,50)),17,JADE if hot else INK,SERIF)
+		box(r,IVORY,JADE if hot else RULE,5,1,_u(4))
+		_print_piece(lesson.plan.pieces[id],r.position+_u(Vector2(33,25)) if not touch else r.position+_u(Vector2(38,30)),.78 if not touch else 1.3)
+		center("松手落位" if hot else lesson.held,Rect2(r.position+_u(Vector2(68,0)),_u(Vector2(96,50)) if not touch else _u(Vector2(148,58))),_fs(17),JADE if hot else INK,SERIF)

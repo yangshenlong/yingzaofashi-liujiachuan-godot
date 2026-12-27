@@ -23,17 +23,18 @@ func _ring(poly:PackedVector2Array,c:Color,w:float,fill:Color) -> void:
 	out.append(out[0])
 	page.draw_polyline(out,c,w,true)
 
-func paint(paper,rect:Rect2,pattern,fitted:Dictionary,selected:int,enlarged:bool,finished:bool,with_grid:=true) -> void:
+func paint(paper,rect:Rect2,pattern,fitted:Dictionary,selected:int,enlarged:bool,finished:bool,with_grid:=true,weight:=1.0) -> void:
 	page=paper
 	large=enlarged
 	thick=finished
 	active=selected
 	focus=rect.get_center()
 	unit=minf(rect.size.x/189.0,rect.size.y/124.0)
-	curve=1.6 if large else .98
+	# Phone windows draw the same sheet larger; weight keeps the lines readable there.
+	curve=(1.6 if large else .98)*weight
 	var ink=Color("303c39")
 	var axis=Color("a6a595") if large else Color("c3bfad")
-	var guide=1.0 if large else .75
+	var guide=(1.0 if large else .75)*weight
 	if with_grid:
 		for x in [-60,-30,0,30,60]:
 			_stroke(Vector2(x,-15 if x==0 else (11 if abs(x)==30 else 32)),Vector2(x,99),axis,guide)

@@ -1,4 +1,5 @@
 extends "res://scripts/illustration.gd"
+const STAGES=["识读轴线","横向构件","安放各枓","出跳构件","安放盖斗板"]
 
 func hit(p:Vector2) -> String:
 	var keys=regions.keys()
@@ -105,8 +106,8 @@ func _board() -> void:
 	targets()
 	var a=bottom-44
 	line(Vector2(x+31,a-13),Vector2(right-31,a-13),Color(RULE,.7))
-	icon("orbit",Vector2(x+47,a+9),FAINT,1.5)
-	text("拖动空白处旋转    ·    滚轮缩放    ·    中键平移",x+72,a-3,16,FAINT)
+	_icon("orbit",Vector2(x+47,a+9),FAINT,1.5)
+	text("单点拖动旋转    ·    双点开合缩放与平移    ·    连点两下回侧视" if touch else "拖动空白处旋转    ·    滚轮缩放    ·    中键平移",x+72,a-3,16,FAINT)
 	button("undo",Rect2(right-236,a-9,88,38),"撤销","undo","plain",not lesson.history.is_empty(),16)
 	button("reset",Rect2(right-147,a-9,124,38),"重置本步","reset","plain",true,16)
 	if lesson.step>0 or not side:
@@ -222,7 +223,7 @@ func _tray(x:float,y:float,w:float) -> void:
 		var fit=ids.is_empty()
 		var active=label==lesson.held
 		var r=Rect2(x+(i%columns)*(col_w+8),y+floori(i/float(columns))*(h+8),col_w,h)
-		var hot=r.has_point(get_local_mouse_position()) and not fit
+		var hot=r.has_point(_pointer()) and not fit
 		var bg=Color("e8f1e8") if active else (Color("f3efe3") if fit else Color("fffdf6"))
 		if not fit:
 			regions["item/"+label]=r
@@ -233,15 +234,20 @@ func _tray(x:float,y:float,w:float) -> void:
 		if fit:
 			box(r.grow(-1),Color("f9f7ed",.44),Color.TRANSPARENT,5)
 			draw_circle(r.position+Vector2(col_w-16,16),10,JADE)
-			icon("check",r.position+Vector2(col_w-16,16),IVORY,.5)
+			_icon("check",r.position+Vector2(col_w-16,16),IVORY,.5)
 		elif all.size()>1:
 			text("×"+str(ids.size()),r.end.x-46,r.position.y+3,14,JADE,SANS,38,2)
-	if s==3 and not lesson.study.caption.is_empty():
+	if s==3:
 		# The unused tray cell displays the joint without creating a sixth action.
-		var slot=Rect2(x+col_w+8,y+2*(h+8),col_w,h)
-		var frame=Rect2(slot.position+Vector2(4,0),Vector2(col_w-8,60))
-		draw_texture_rect(lesson.study.vp.get_texture(),frame,false)
-		center("局部 · "+lesson.study.caption,Rect2(slot.position+Vector2(0,62),Vector2(col_w,28)),15,OCHRE,SERIF)
+		var frame=study_rect(x,y,w)
+		if not lesson.study.caption.is_empty():
+			draw_texture_rect(lesson.study.vp.get_texture(),frame,false)
+		elif touch:
+			center("选中构件后看榫卯局部",frame,15,MUTE,SERIF)
+		if not lesson.study.caption.is_empty():
+			center("局部 · "+lesson.study.caption,Rect2(frame.position+Vector2(-4,62),Vector2(frame.size.x+8,28)),15,OCHRE,SERIF)
+		elif touch:
+			center("榫卯局部",Rect2(frame.position+Vector2(-4,62),Vector2(frame.size.x+8,28)),15,OCHRE,SERIF)
 	if s==2:
 		para("同一侧视位置可有前后两枚散枓。转至斜视观察，或在同一标记逐枚放置。",x,y+249,w,16,OCHRE,6)
 	elif s==4:
@@ -252,6 +258,29 @@ func _tray(x:float,y:float,w:float) -> void:
 			line(Vector2(x,k),Vector2(x+69,k),INK,1.3+2.5*i)
 			text(["定位线与可见轮廓","被剖切的断面轮廓"][i],x+91,k-14,17,INK)
 	_detail(x,lesson.rail.end.y-237,w)
+
+## The joint close-up in the tray's spare cell, fourth stage. Not a control.
+func study_rect(x:float,y:float,w:float) -> Rect2:
+	var col_w=(w-8)*.5
+	return Rect2(x+col_w+12,y+2*(92+8),col_w-8,60)
+
+func study_box() -> Rect2:
+	var r=lesson.rail
+	return study_rect(r.position.x+24,r.position.y+19+70+68,r.size.x-48)
+
+## Every card of the tray, spent ones included, where _tray() paints it.
+func card_rects() -> Array[Rect2]:
+	var out:Array[Rect2]=[]
+	var s=lesson.step
+	var order=lesson.plan.groups[s]
+	var columns=3 if s==1 else (1 if s==4 else 2)
+	var h=96 if s==1 else (112 if s==2 else (92 if s==3 else 129))
+	var x=lesson.rail.position.x+24
+	var col_w=((lesson.rail.size.x-48)-8*(columns-1))/columns
+	var y=lesson.rail.position.y+19+70+68
+	for i in order.size():
+		out.append(Rect2(x+(i%columns)*(col_w+8),y+floori(i/float(columns))*(h+8),col_w,h))
+	return out
 
 func _detail(x:float,y:float,w:float) -> void:
 	line(Vector2(x,y),Vector2(x+w,y),RULE)
@@ -267,12 +296,14 @@ func _detail(x:float,y:float,w:float) -> void:
 		text(d.title,x,y,23,JADE,SERIF)
 		text("已选中",x+104,y+5,16,FAINT,SANS,w-104,2)
 		var caption="拖到青色标记处松开鼠标。落位后可查看构件的名称和承托关系。"
+		if touch:
+			caption="拖到青色标记处松开，或直接点选标记落位。落位后可查看构件的名称和承托关系。"
 		if lesson.hint or lesson.warning!="":
 			caption="可放位置   "+d.where+"。"+d.note
 		para(caption,x,y+41,w,16,INK,7)
 	else:
 		text("构件小识",x,y,22,INK,SERIF)
-		para("从上方选取构件，拖到图中落位。放好后可点选木件，再看它与相邻构件的关系。",x,y+42,w,16,FAINT,8)
+		para("从上方选取构件，拖到图中落位。放好后可点选木件，再看它与相邻构件的关系。" if not touch else "点选上方构件，再点图中标记落位，或直接拖过去。放好后点一下木件看讲解，按住不放看细部说明。",x,y+42,w,16,FAINT,8)
 
 func _finish(x:float,y:float,w:float) -> void:
 	text("五步成图",x,y,34,CIN,BRUSH)
@@ -296,6 +327,8 @@ func _modal() -> void:
 		dims=Vector2(792,680)
 	elif state=="licences":
 		dims=Vector2(960,680)
+	elif state=="detail":
+		dims=Vector2(640,430)
 	var r=Rect2((size-dims)*.5,dims)
 	box(r,PAGE,RULE,6,1,16)
 	draw_rect(r.grow(-9),RULE,false,1)
@@ -304,7 +337,7 @@ func _modal() -> void:
 	var y=r.position.y+33
 	var w=dims.x-96
 	button("dismiss",Rect2(r.end.x-78,y-2,46,44),"","close","plain")
-	var title={"licences":"软件与字体许可","help":"操作与图例","sheet":"补间铺作  ·  侧剖图","reset":"重置当前阶段","home":"返回首页","restart":"再练一次"}[state]
+	var title={"licences":"软件与字体许可","help":"操作与图例","sheet":"补间铺作  ·  侧剖图","reset":"重置当前阶段","home":"返回首页","restart":"再练一次","detail":"构件说明","about":STAGES[lesson.step]}[state]
 	text(title,x,y,31,INK,SERIF)
 	line(Vector2(x,y+64),Vector2(x+w,y+64),RULE)
 	y+=92
@@ -320,17 +353,49 @@ func _modal() -> void:
 		button("close",Rect2(r.end.x-212,r.end.y-86,160,49),"返回画台","back","teal",true,19)
 	elif state=="help":
 		button("licences",Rect2(x-8,r.end.y-86,145,49),"软件与字体许可","","plain",true,16)
-		for row in [
+		var rows=[
 			["安放构件","从构件盘拖到圆形标记，或先选构件，再点落位。横向构件可跨层放置。"],
 			["观察细节","拖空白处或按住右键旋转，滚轮缩放，中键平移。方向键也可旋转，Home 回侧视。"],
 			["辨认构件","停在当前视角继续拖放。按 Esc 取消选择，再点任一已装构件查看讲解。"],
 			["侧剖图","左下角图纸可放大或收起。图中五件横材各有位置，沿面阔放置，断面彼此留白。"],
 			["控制进度","按 Ctrl + Z 撤销，回车进入下一步。F11 切换全屏。本练习不保存进度。"],
 			["图样说明","据《营造法式》卷四及同型图例绘制。统一足材，榫卯和板件作教学简化，压槽枋为同型推定。"]
-		]:
+		]
+		if touch:
+			rows=[
+				["安放构件","点选构件盘中的构件，再点图中圆形标记落位，也可直接拖过去。横向构件可跨层放置。"],
+				["观察细节","单点拖动空白处旋转，双点开合缩放，双点同向拖动平移。连点两下空白处回到侧视。"],
+				["辨认构件","停在当前视角继续拖放。点空白处取消选择，点一下已装构件看讲解，按住不放看细部说明。"],
+				["侧剖图","左下角图纸可放大或收起。图中五件横材各有位置，沿面阔放置，断面彼此留白。"],
+				["控制进度","右上角可撤销与重置本步。本练习不保存进度。"],
+				["图样说明","据《营造法式》卷四及同型图例绘制。统一足材，榫卯和板件作教学简化，压槽枋为同型推定。"]
+			]
+		for row in rows:
 			text(row[0],x,y,20,CIN,SERIF)
 			para(row[1],x+125,y,w-125,17,INK,8)
 			y+=73
+		button("close",Rect2(r.end.x-212,r.end.y-86,160,49),"返回画台","back","teal",true,19)
+	elif state=="detail" and lesson.detail>=0:
+		# Long press: the full record of one piece, in the teaching text's own words.
+		var d=lesson.plan.pieces[lesson.detail]
+		box(Rect2(x,y,86,86),Color("f5f0df"),Color("e0d5bb"),4)
+		_print_piece(d,Vector2(x+43,y+52),1.5)
+		text(d.title,x+108,y+2,30,CIN,SERIF)
+		var room=w-108
+		if lesson.study.DETAILS.has(d.kind):
+			# A piece with a fitted joint gets its close-up beside the name.
+			var sw=minf(250.0,room*.4)
+			draw_texture_rect(lesson.study.vp.get_texture(),Rect2(x+w-sw,y,sw,sw*246.0/640.0),false)
+			room-=sw+16
+		text(lesson.plan.NAMES[d.step]+"   ·   "+d.where,x+108,y+50,17,MUTE,SANS,room)
+		var bottom=y+112
+		line(Vector2(x,bottom-18),Vector2(x+w,bottom-18),RULE)
+		para(d.note,x,bottom,w,19,INK,10)
+		button("close",Rect2(r.end.x-212,r.end.y-86,160,49),"返回画台","back","teal",true,19)
+	elif state=="about":
+		# The stage's own introduction. The tray already shows it on this layout, so
+		# the sheet only answers the action if something asks for it.
+		para(lesson.plan.INSTRUCTIONS[lesson.step],x,y,w,20,INK,10)
 		button("close",Rect2(r.end.x-212,r.end.y-86,160,49),"返回画台","back","teal",true,19)
 	else:
 		var note="将清除本步已放置的构件，前面各步保持不变。"
@@ -340,4 +405,5 @@ func _modal() -> void:
 			note="将从定位轴线重新开始，本次成图会被清除。"
 		para(note,x,y,w,19,INK,9)
 		button("close",Rect2(x+w-315,r.end.y-96,138,50),"取消")
-		button("accept",Rect2(x+w-161,r.end.y-96,161,50),{"home":"返回首页","reset":"重置本步","restart":"重新开始"}[state],"","cta",true,18)
+		var caption={"home":"返回首页","reset":"重置本步","restart":"重新开始"}.get(state,"继续")
+		button("accept",Rect2(x+w-161,r.end.y-96,161,50),caption,"","cta",true,18)
