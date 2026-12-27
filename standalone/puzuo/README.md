@@ -2,7 +2,9 @@
 
 [下载 v0.0.3 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.3/Yingzao-Puzuo-v0.0.3-Windows-x64.exe)　·　[发行说明](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)　·　[历史版本 v0.0.2](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.2)
 
-双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。安卓和 iOS 暂未发布。
+双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。
+
+已发布的版本只有 Windows x64。本分支在其上加入了 Android 与 iOS 适配（v0.0.4，尚未发布）：安装包、操作方式、构建与测试见下文「移动端」。
 
 ## 五步成图
 
@@ -29,13 +31,31 @@
 
 `tools/generate_joinery.py` 生成开口、承座与剖面数据，结果保存在 `project/assets/joinery.json`。`pattern.gd` 管理构件和讲解，`timber.gd` 建立显示与拾取共用的网格，`joint_study.gd` 用同一网格呈现局部特写。`studio.gd` 管理主视角，`sheet.gd` 画侧剖图，`lesson.gd` 管理交互，`desk.gd`、`paper.gd` 和 `illustration.gd` 绘制界面。普通运行和导出无需 Python 或 Blender。
 
-安装[同版本标准导出模板](https://godotengine.org/download/archive/4.8-stable/)后，在此目录用 PowerShell 7 运行下面的命令。也可用 `-Template` 指定官方 `windows_release_x86_64.exe` 的本地路径。
+安装[同版本标准导出模板](https://godotengine.org/download/archive/4.8-stable/)后，在此目录用 PowerShell 5.1 或更高运行下面的命令。也可用 `-Template` 指定官方 `windows_release_x86_64.exe` 的本地路径。
 
 ```powershell
 ./tools/build.ps1 -Godot 'C:/Godot/Godot_v4.8-stable_win64_console.exe'
 ```
 
 脚本会导入项目、在窗口中发送鼠标与键盘事件、验证十二个视角的落点和撤销，再导出到 `windows/`。需要可用的桌面图形环境。生成的可执行文件内嵌 PCK。
+
+## 移动端
+
+Android 手机、Android 平板、iPhone 与 iPad 共用 `project/` 里的同一套源码，教学内容与 Windows 版逐字相同。新增的部分：
+
+- `device.gd` 回答所有与设备有关的问题：像素密度、物理尺寸、安全区、手机 / 平板 / 桌面三种版面。教学逻辑不直接判断平台。
+- `touch.gd` 把原始触摸事件翻译成手势：单指旋转、双指缩放与平移、双击回侧视、点选、长按。`lesson.gd` 只接收手势结果，与鼠标输入走同一个 `place()`。
+- `handdesk.gd` 是手机版面（抽屉式构件盘、可折叠侧剖窗、讲解卡）；平板沿用 `desk.gd` 的桌面版面，扩大触摸范围。
+- `tools/touch_test.gd` 是移动端专项测试，用合成触摸事件走完五步、榫卯局部、异常路径与版面检查，并审计字体缺字。`tools/input_test.gd` 保留 Windows 回归。`tools/emulator_test.ps1` 在无窗口的 Android 模拟器上以手机与平板两种规格实际运行应用，用 `adb` 驱动点按、拖放、翻转与返回键，每步截图。
+
+```powershell
+./tools/build_mobile.ps1 -Godot '...' -Configuration Debug               # 跑全部测试，导出 Android 调试包
+./tools/build_mobile.ps1 -Godot '...' -Targets AAB -Configuration Release -Keystore …   # 商店包
+./tools/build_ios.ps1 -Godot '...'                                        # 生成 Xcode 工程（IPA 仍需 macOS）
+./tools/emulator_test.ps1 -Godot '...'                                    # Android 模拟器实测（手机与平板规格）
+```
+
+详见[移动端操作说明](docs/mobile-play.md)、[构建说明](docs/build.md)、[测试报告](docs/test-report.md)与[已知问题](docs/known-issues.md)。
 
 ## 资源说明
 
