@@ -2,6 +2,8 @@
 
 日期：2026-12-28。分支 `feature/mobile-v0.0.4`，基于远端 `d548367`（v0.0.3，榫卯与承昂构造修订）。
 
+该分支经 PR #1 合并进 `main`（合并提交 `ecf46d2`，标签 `v0.0.4`，预发布）。合并后在标签所在的提交上把四套测试又跑了一遍，结果与下表相同；发布页上的两个安装包也是在这个提交上重新构建并校验的。
+
 ## 先说清楚测了什么、没测什么
 
 | 类别 | 状态 | 说明 |
@@ -142,14 +144,16 @@ APK 的包信息（`aapt dump badging`）：包名 `com.yangshenlong.yingzao.puz
 
 AAB 的清单经 protobuf 解析核对：同样的包名、版本、SDK 级别，`screenOrientation` 也是 0。
 
-SHA256：
+SHA256。前两个是 v0.0.4 预发布页上的安装包，在 `ecf46d2` 上构建，发布后从发布页重新下载核对过；后两个产物只在本机，不随发布分发：
 
 ```
 faf749d150359a237d4bf58744aaa6c8826a7e2ff258e97b03f6583867f82046  windows/Yingzao-Puzuo-v0.0.4-Windows-x64.exe
-9604fa13e2936ff3e49ba6500d0152f85253df2c7d0654a139c318396cd13ade  android/Yingzao-Puzuo-v0.0.4-arm-debug.apk
-0dfef61c5d9505b411ae3e2933c5d8b8b2069e596593ac7642f2cc1f41ce261a  android/Yingzao-Puzuo-v0.0.4-arm-release.apk
+f0e2ac8f8ecef9a0fc075a0f1ddec616965398fd3a7a3406e653cb3372b1faa1  android/Yingzao-Puzuo-v0.0.4-arm-release.apk
+9f6da25701fad875474915c3b7884c8f37c379fd04132452e1232c66197d1a53  android/Yingzao-Puzuo-v0.0.4-arm-debug.apk
 36a3ba81124f63b75e0284fa6dd110f8cd29506b78367f9d629068bc3bd2182c  android/Yingzao-Puzuo-v0.0.4-release.aab
 ```
+
+可执行文件与 AAB 可以逐字节复现，同样的源码两次构建哈希相同。APK 是 zip 包，条目带构建时间，每次构建的哈希都不同，以发布页上的 `SHA256SUMS.txt` 为准。
 
 没有产出、也没有伪造的：IPA、iOS 运行记录、实机截图或录屏、arm64 设备上的任何运行。
 
