@@ -1,0 +1,7 @@
+# Build outputs the root .gitignore does not cover: the iOS packages, the
+# Xcode project exported into ios/ (hundreds of megabytes of engine libraries,
+# rebuilt by tools/build_ios.ps1 or tools/build_ios.sh), and the signing side
+# files of the Android packages.
+*.ipa
+*.idsig
+ios/

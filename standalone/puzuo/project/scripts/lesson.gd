@@ -4,9 +4,19 @@ const Pattern = preload("res://scripts/pattern.gd")
 const Studio = preload("res://scripts/studio.gd")
 const JointStudy = preload("res://scripts/joint_study.gd")
 const Hud = preload("res://scripts/desk.gd")
+const HandHud = preload("res://scripts/handdesk.gd")
+const Device = preload("res://scripts/device.gd")
+const Touch = preload("res://scripts/touch.gd")
 const SCROLL = preload("res://assets/scroll.png")
+const FAR := Vector2(-1e5,-1e5)
+## Touch only. A dragged piece is judged this many millimetres to the left of the
+## finger, so the ring it snaps to stays visible beside the fingertip. aim() and
+## the drop test read the same figure, and so does the touch suite.
+const AIM_MM := 13.0
 var plan = Pattern.new()
 var studio = Studio.new()
+var device = Device.new()
+var gestures
 var hud
 var study = JointStudy.new()
 var step := -1
@@ -36,9 +46,32 @@ var notices:TextEdit
 var pressed_button := ""
 var hovered := ""
 var drag_amount := 0.0
+# Touch layouts. Mouse and keyboard never read these.
+var pointer := FAR            # where the touching finger is, for pressed-state drawing
+var drawer := true            # phone: the piece tray is open
+var card := false             # phone: the explanation card is expanded
+var mini_hidden := false      # phone: the section sketch is folded away
+var mini_at := Vector2(-1,-1) # phone: section sketch position, -1 keeps the home corner
+var detail := -1              # phone: the piece shown by the long-press detail sheet
+var handle := Rect2()         # phone: the tray handle strip
+var page := Rect2()           # phone: the area inside cut-outs and rounded corners
+var suspended := false
+var on_handheld := false      # running on Android or iOS, as opposed to a desktop test of a phone layout
 
 func _ready() -> void:
+	device.detect(self)
+	gestures=Touch.new()
+	gestures.lesson=self
 	var win=get_window()
+	on_handheld=OS.has_feature("android") or OS.has_feature("ios")
+	if on_handheld:
+		# Android's back gesture is handled here instead of closing the lesson.
+		get_tree().quit_on_go_back=false
+		# Both landscape ways up. The project setting says the same, but a desktop
+		# export writes the desktop's own orientation into the package, so the
+		# request is repeated here where the handheld OS is listening. Only on a
+		# real handheld: the desktop display server would warn about it.
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
 	if DisplayServer.get_name()!="headless" and not "--resolution" in OS.get_cmdline_args() and not OS.has_feature("editor"):
 		var usable=DisplayServer.screen_get_usable_rect(win.current_screen)
 		if usable.size.x>=960 and usable.size.y>=620 and win.mode==Window.MODE_WINDOWED:
@@ -46,10 +79,11 @@ func _ready() -> void:
 			var w=clampi(int(usable.size.x*.88),960,1664)
 			win.size=Vector2i(w,h)
 			win.position=usable.position+(usable.size-win.size)/2
-	win.min_size=Vector2i(960,600)
-	studio.setup(self,plan)
+	if not device.handheld():
+		win.min_size=Vector2i(960,600)
+	studio.setup(self,plan,not device.handheld())
 	study.setup(self,studio.members)
-	hud=Hud.new()
+	hud=(HandHud if device.profile==Device.Profile.PHONE else Hud).new()
 	hud.name="DrawingDesk"
 	hud.lesson=self
 	hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -70,9 +104,45 @@ func _ready() -> void:
 func _notification(what:int) -> void:
 	if what==NOTIFICATION_PREDELETE and is_instance_valid(hud):
 		hud.lesson=null
+	elif what==NOTIFICATION_APPLICATION_PAUSED:
+		# The OS took the screen away: no gesture may resume or fire on return.
+		suspended=true
+		if gestures:
+			gestures.cancel()
+		_cancel_motion()
+	elif what==NOTIFICATION_APPLICATION_RESUMED:
+		suspended=false
+		studio.request()
+		redraw()
+	elif what==NOTIFICATION_WM_SIZE_CHANGED and is_node_ready():
+		layout()
+	elif what==NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
+		back()
+
+## Android back button: close the topmost thing instead of leaving the lesson.
+func back() -> void:
+	if notices.visible:
+		notices.visible=false
+		dialog=""
+		redraw()
+		return
+	if dialog!="":
+		action("close")
+		return
+	if dragging or held!="" or inspect!=-1:
+		action("unselect")
+		return
+	if step>=0:
+		action("home")
+		return
+	get_tree().quit()
 
 func layout() -> void:
 	if not is_node_ready():
+		return
+	device.detect(self)
+	if device.profile==Device.Profile.PHONE:
+		_phone_layout()
 		return
 	var pad=maxf(0,(size.x-2000)*.5)
 	var end=size.x-pad
@@ -82,9 +152,61 @@ func layout() -> void:
 	if step<0:
 		r=Rect2(size.x*.409,size.y*.061,size.x*.57,size.y*.826)
 	var dpi=clampf(get_viewport().get_final_transform().get_scale().x,1.0,1.6)
-	notices.position=size*.5-Vector2(430,208)
-	notices.size=Vector2(860,444)
-	studio.resize(r,dpi)
+	if device.profile==Device.Profile.TABLET:
+		dpi=clampf(dpi,1.0,1.5)
+	_finish_layout(r,dpi)
+
+## Phone: full-width sketch area, a tray that slides away, everything sized in millimetres.
+func _phone_layout() -> void:
+	var m=device.px_per_mm
+	var gap=mm(1.5)
+	var page=device.safe.grow(-gap)
+	self.page=page
+	var top=mm(10.0)
+	var strip=mm(7.0)
+	var y=page.position.y+top+gap
+	var h=page.size.y-top-gap*2
+	var tray_w=clampf(mm(44.0),page.size.x*.26,page.size.x*.44)
+	if step<0:
+		board=Rect2()
+		rail=Rect2()
+		handle=Rect2()
+		# Title and introduction on the left, the rotating model on the right.
+		var r=Rect2(page.position+Vector2(page.size.x*.44,0),Vector2(page.size.x*.56,page.size.y))
+		_finish_layout(r,1.0)
+		return
+	if drawer:
+		rail=Rect2(page.end.x-tray_w,y,tray_w,h)
+		handle=Rect2(rail.position.x-strip-gap,y,strip,mm(14.0))
+		board=Rect2(page.position.x,y,handle.position.x-gap-page.position.x,h)
+	else:
+		rail=Rect2()
+		handle=Rect2(page.end.x-strip,y,strip,mm(14.0))
+		board=Rect2(page.position.x,y,handle.position.x-gap-page.position.x,h)
+	# Tool strip on top, a hair of margin below; the sketch itself gets the rest.
+	var r=Rect2(board.position+Vector2(mm(1.5),mm(10.0)),board.size-Vector2(mm(3.0),mm(11.0)))
+	_finish_layout(r,1.0)
+
+func mm(value:float) -> float:
+	return device.mm(value)
+
+func _finish_layout(r:Rect2, scale_factor:float) -> void:
+	hud.touch=device.touch
+	hud.unit=device.px_per_mm*0.94 if device.touch else 5.5
+	hud.reach=device.finger() if device.touch else 0.0
+	studio.compact=device.profile==Device.Profile.PHONE
+	if device.profile==Device.Profile.PHONE:
+		# Inside the sheet the phone layout paints for the licences: under its title,
+		# clear of the close icon and of the button in the lower right corner.
+		var sheet:Rect2=hud.licence_rect()
+		notices.position=sheet.position
+		notices.size=sheet.size
+		notices.add_theme_font_size_override("font_size",int(maxf(14.0,mm(2.9))))
+	else:
+		notices.position=size*.5-Vector2(430,208)
+		notices.size=Vector2(860,444)
+		notices.add_theme_font_size_override("font_size",16)
+	studio.resize(r,scale_factor)
 	redraw()
 
 func start(new_step:int) -> void:
@@ -155,7 +277,42 @@ func slots() -> Array:
 
 func _radius() -> float:
 	var scale=studio.rect.size.y/studio.camera.size
-	return clampf((10.5 if step==2 else 12.0)*scale,24,48)
+	var reach=(10.5 if step==2 else 12.0)*scale
+	if device.touch:
+		# A finger is far blunter than a pointer. A wider ring cannot cause a wrong
+		# fit: slot_at() still refuses any position closer to a different empty slot.
+		reach=maxf(reach,mm(4.2))
+		return clampf(reach,24.0,maxf(48.0,mm(4.2)))
+	return clampf(reach,24,48)
+
+## Which part of the page a point belongs to. The gesture layer only sees these names.
+## "scroll" is the licence text: a finger there scrolls it instead of pressing.
+func zone(p:Vector2) -> String:
+	var key=hud.hit(p)
+	if dialog!="":
+		if key!="" and key!="block":
+			return "hud:"+key
+		return "scroll" if dialog=="licences" and Rect2(notices.position,notices.size).has_point(p) else ""
+	if key.begins_with("item/"):
+		return "item:"+key.trim_prefix("item/")
+	if key!="" and key!="block":
+		return "hud:"+key
+	return "board" if (step>=0 and studio.rect.has_point(p)) else ""
+
+## Where a dragged piece is judged: beside the finger rather than under it, so the
+## target ring stays visible. The offset is horizontal because the lowest rows sit
+## only a few millimetres above the bottom edge of the screen.
+## A ring on the right edge of the board pulls the finger just past that edge, so
+## the finger may hang over the left or right edge by up to the offset. Further out
+## no drop counts, and FAR comes back: the preview and the snap switch off too, so
+## the student is never shown a green "松手落位" that the release then refuses.
+func aim(p:Vector2) -> Vector2:
+	if not device.touch:
+		return p
+	if not board.grow_individual(mm(AIM_MM),0,mm(AIM_MM),0).has_point(p):
+		return FAR
+	var q=p+Vector2(-mm(AIM_MM),0)
+	return Vector2(clampf(q.x,studio.rect.position.x,studio.rect.end.x),clampf(q.y,studio.rect.position.y,studio.rect.end.y))
 
 func slot_at(p:Vector2) -> int:
 	if held=="" or step<1 or not studio.rect.has_point(p):
@@ -201,6 +358,137 @@ func place(p:Vector2) -> bool:
 	sync()
 	return true
 
+# ---- Operation primitives driven by the touch gesture layer ----
+# Each one reuses the same state the mouse path uses, and every placement still
+# goes through place() -> slot_at().
+
+func touch_item_begin(p:Vector2, title:String) -> void:
+	if dialog!="":
+		return
+	select(title)
+	from_tray=true
+	dragging=true
+	down_position=p
+	cursor=aim(p)
+	hover_slot=slot_at(cursor)
+	redraw()
+
+func touch_item_move(p:Vector2) -> void:
+	cursor=aim(p)
+	hover_slot=slot_at(cursor)
+	redraw()
+
+func touch_item_cancel() -> void:
+	dragging=false
+	from_tray=false
+	hover_slot=-1
+	studio.in_hand(-1)
+	redraw()
+
+func touch_item_end(p:Vector2, cancelled:bool) -> void:
+	dragging=false
+	from_tray=false
+	hover_slot=-1
+	studio.in_hand(-1)
+	if cancelled:
+		redraw()
+		return
+	var q=aim(p)
+	if q!=FAR:
+		place(q)
+		return
+	# Dropped outside the work area: keep the selection so the student can retry.
+	warning="构件已移出画板，请重新放置。"
+	sync()
+
+## A finger dragged across the licence text scrolls it. The text box never sees
+## the touch itself, so nothing in it gets selected.
+func scroll_text(delta:Vector2) -> void:
+	var bar=notices.get_v_scroll_bar()
+	bar.value-=delta.y
+
+func touch_orbit_begin() -> void:
+	orbiting=true
+	panning=false
+
+func touch_orbit(delta:Vector2) -> void:
+	studio.orbit(delta)
+	hover_slot=slot_at(aim(cursor)) if held!="" else -1
+	redraw()
+
+func touch_camera_begin() -> void:
+	orbiting=false
+	panning=false
+	dragging=false
+	from_tray=false
+	hover_slot=-1
+	studio.in_hand(-1)
+	redraw()
+
+func touch_transform(delta:Vector2, ratio:float, focus:Vector2) -> void:
+	studio.slide(delta)
+	if absf(ratio-1.0)>.001:
+		studio.magnify_at(ratio,focus)
+	hover_slot=slot_at(aim(cursor)) if held!="" else -1
+	redraw()
+
+func touch_camera_end() -> void:
+	orbiting=false
+	panning=false
+	redraw()
+
+## A tap on the sketch area. Returns true when it hit empty space (so a second
+## tap may be read as "restore the side view").
+func touch_tap(p:Vector2) -> bool:
+	if dialog!="" or step<0 or not studio.rect.has_point(p):
+		return false
+	if held!="":
+		place(p)
+		return false
+	inspect=studio.pick(p,fitted)
+	warning=""
+	sync()
+	return inspect<0
+
+func touch_hold(p:Vector2) -> void:
+	if dialog!="" or step<1 or not studio.rect.has_point(p):
+		return
+	var hit=studio.pick(p,fitted)
+	if hit<0:
+		return
+	detail=hit
+	inspect=hit
+	held=""
+	dialog="detail"
+	sync()
+
+func touch_hold_item(title:String) -> void:
+	if dialog!="":
+		return
+	var ids=plan.needed(step,title,fitted)
+	if ids.is_empty():
+		return
+	detail=ids[0]
+	dialog="detail"
+	_refresh_study()
+	redraw()
+
+func gesture_cancelled(was_item:bool, was_camera:bool) -> void:
+	_cancel_motion()
+	redraw()
+
+func mini_drag_begin() -> void:
+	if mini_at.x<0:
+		mini_at=hud.mini_rect().position
+
+func move_mini(delta:Vector2) -> void:
+	mini_at=hud.mini_rect().position+delta
+	redraw()
+
+func mini_drag_end() -> void:
+	mini_at=hud.settle_mini().position
+	redraw()
+
 func undo() -> void:
 	if history.is_empty():
 		return
@@ -221,14 +509,20 @@ func reset_step() -> void:
 
 func sync() -> void:
 	studio.sync(fitted,inspect)
-	if step==3:
-		var id = inspect
+	_refresh_study()
+	redraw()
+
+## Which joint the close-up shows: the piece explained by the open detail sheet,
+## otherwise the inspected piece, otherwise the first slot of the held piece.
+func _refresh_study() -> void:
+	var id = detail if dialog=="detail" else -1
+	if id<0 and step==3:
+		id = inspect
 		if id<0 and held!="":
 			var candidates=slots()
 			if not candidates.is_empty():
 				id=candidates[0]
-		study.show_kind(plan.pieces[id].kind if id>=0 else "")
-	redraw()
+	study.show_kind(plan.pieces[id].kind if id>=0 else "")
 
 func _preview() -> void:
 	if not dragging or held.is_empty() or not studio.rect.has_point(cursor) or dialog!="":
@@ -249,6 +543,8 @@ func redraw() -> void:
 		hud.queue_redraw()
 
 func _process(_delta:float) -> void:
+	if gestures:
+		gestures.tick()
 	if anim<1:
 		anim=minf(1.0,(Time.get_ticks_msec()-last_fit_time)/480.0)
 		hud.queue_redraw()
@@ -371,10 +667,30 @@ func action(key:String) -> void:
 		"unselect":
 			_clear()
 			sync()
+		"drawer":
+			drawer=not drawer
+			layout()
+		"card": card=not card
+		"mini_fold": mini_hidden=not mini_hidden
+		"about": dialog="about"
+	_refresh_study()
 	redraw()
 
 func _input(event:InputEvent) -> void:
 	if not is_instance_valid(hud):
+		return
+	if device.touch and gestures.handle(event):
+		# Touch is never emulated as a mouse, so each gesture is handled exactly once.
+		# The drawing reads the finger from the HUD, for pressed states on touch.
+		if event is InputEventScreenDrag or (event is InputEventScreenTouch and event.pressed):
+			pointer=event.position
+			hud.pointer=pointer
+			hud.queue_redraw()
+		elif gestures.fingers.is_empty() and pointer!=FAR:
+			pointer=FAR
+			hud.pointer=pointer
+			hud.queue_redraw()
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed:
 		_key(event)

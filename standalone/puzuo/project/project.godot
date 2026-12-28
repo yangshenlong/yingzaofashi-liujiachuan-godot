@@ -1,10 +1,11 @@
 ; Standalone drawing lesson. This project does not load its parent project.
+; Settings carrying a ".mobile" suffix apply on Android and iOS only.
 config_version=5
 
 [application]
 config/name="宋式补间铺作"
 config/description="营造法式 · 三维绘图练习"
-config/version="0.0.3"
+config/version="0.0.4"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/use_custom_user_dir=true
@@ -23,6 +24,16 @@ window/size/resizable=true
 window/dpi/allow_hidpi=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+handheld/orientation=4
+ios/allow_high_refresh_rate=false
+ios/hide_home_indicator=true
+ios/hide_status_bar=true
+ios/suppress_ui_gesture=true
+
+[input_devices]
+pointing/emulate_mouse_from_touch=false
+pointing/android/enable_long_press_as_right_click=false
+pointing/android/enable_pan_and_scale_gestures=false
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
@@ -30,6 +41,10 @@ renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.965,0.941,0.87,1)
 anti_aliasing/quality/msaa_3d=2
 textures/default_filters/use_nearest_mipmap_filter=false
+; Handheld GPUs need ETC2/ASTC variants of any VRAM-compressed texture.
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size.mobile=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=1
 
 [physics]
 common/enable_pause_aware_picking=true

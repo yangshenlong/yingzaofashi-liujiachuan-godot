@@ -16,6 +16,30 @@ const BRUSH=preload("res://assets/brush.ttf")
 const SEAL=preload("res://assets/seal.svg")
 var regions:Dictionary={}
 var styles:Dictionary={}
+# Touch drawing. On a phone there is no mouse: the pressed state follows the finger,
+# and every control is guaranteed a minimum physical size under the fingertip.
+var pointer := Vector2(-1e5,-1e5)
+var touch := false
+var reach := 0.0             # minimum hit size in canvas units, 0 keeps the drawn rect
+var unit := 5.5              # canvas units per design unit (5.5 keeps desktop proportions)
+
+func _pointer() -> Vector2:
+	return pointer if touch else get_local_mouse_position()
+
+func _reach(r:Rect2) -> Rect2:
+	if reach<=0:
+		return r
+	var grow=Vector2(maxf(0.0,reach-r.size.x),maxf(0.0,reach-r.size.y))*.5
+	return r.grow_individual(grow.x,grow.y,grow.x,grow.y)
+
+## Type size in canvas units: desktop keeps the original pixels, touch scales the
+## same size by physical millimetres so it reads the same on every screen.
+func _fs(px:int) -> int:
+	return int(roundf(px*unit/5.5)) if touch else px
+
+## Line widths and radii scale with type so drawings keep their proportions.
+func _u(v:Variant) -> Variant:
+	return v*(unit/5.5) if touch else v
 
 func box(r:Rect2,fill:Color,line:=Color.TRANSPARENT,radius:=0,stroke:=1,blur:=0) -> void:
 	if radius==0 and blur==0:
@@ -52,7 +76,7 @@ func para(s:String,x:float,y:float,w:float,px:int=17,col:Color=FAINT,spacing:=6,
 	var row=""
 	var yy=y
 	for c in s:
-		if c=="\n" or (font.get_string_size(row+c,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w and not c in ["，","。","、","？","！","。","）"]):
+		if c=="\n" or (font.get_string_size(row+c,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w and not c in ["，","。","、","？","！","。","）","」"]):
 			text(row,x,yy,px,col,font)
 			yy+=px+spacing
 			row=""
@@ -148,8 +172,9 @@ func icon(key:String,c:Vector2,co:Color,w:float=1.8) -> void:
 
 func button(id:String,r:Rect2,caption:String,symbol:String="",state:String="",enabled:=true,sz:int=17) -> void:
 	if enabled:
-		regions[id]=r
-	var hot=enabled and r.has_point(get_local_mouse_position())
+		regions[id]=_reach(r)
+	var hot=enabled and r.has_point(_pointer())
+	sz=_fs(sz)
 	var bg=Color.TRANSPARENT
 	var border=Color.TRANSPARENT
 	var fg=INK
@@ -176,14 +201,24 @@ func button(id:String,r:Rect2,caption:String,symbol:String="",state:String="",en
 		var length=face.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x
 		var a=r.get_center()
 		if not caption.is_empty():
-			a.x-=length*.5+5
-			ofs=13
+			a.x-=length*.5+_u(5)
+			ofs=_u(13)
 			if symbol=="next":
-				a.x=r.get_center().x+length*.5+5
-				ofs=-14
-		icon(symbol,a,fg)
+				a.x=r.get_center().x+length*.5+_u(5)
+				ofs=-_u(14)
+		_icon(symbol,a,fg)
 	if not caption.is_empty():
 		center(caption,Rect2(r.position+Vector2(ofs,0),r.size),sz,fg,face)
 	if state=="cta" and r.size.y>54:
 		draw_rect(r.grow(-5),Color("efc48c"),false,1)
 		motif(r.grow(-8),Color("f4d5a6"),13)
+
+## Icons drawn at the same physical size as the text next to them.
+func _icon(key:String,c:Vector2,co:Color,w:float=1.8) -> void:
+	var k=unit/5.5 if touch else 1.0
+	if k==1.0:
+		icon(key,c,co,w)
+		return
+	draw_set_transform(c,0.0,Vector2(k,k))
+	icon(key,Vector2.ZERO,co,w)
+	draw_set_transform(Vector2.ZERO)

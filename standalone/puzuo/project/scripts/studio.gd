@@ -19,13 +19,16 @@ var preview: StandardMaterial3D
 var light:DirectionalLight3D
 var accent:DirectionalLight3D
 var multiplier := 1.0
+var compact := false        # phone: a slightly closer default frame for a narrow sketch
+var faces:Array = []        # cached get_faces() per member, used by pick()
 
-func setup(host:Control,pattern) -> void:
+func setup(host:Control,pattern, fine:=true) -> void:
 	vp=SubViewport.new()
 	vp.name="TimberRenderer"
 	vp.own_world_3d = true
 	vp.transparent_bg=true
-	vp.msaa_3d=Viewport.MSAA_4X
+	# Handheld GPUs keep the edges clean with half the samples.
+	vp.msaa_3d=Viewport.MSAA_4X if fine else Viewport.MSAA_2X
 	vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	vp.handle_input_locally=false
 	host.add_child(vp)
@@ -121,7 +124,7 @@ func view() -> void:
 	if rect.size.y<1:
 		return
 	var basis=Basis(Vector3.UP,azimuth)*Basis(Vector3.RIGHT,-elevation)
-	var frame_h = maxf(138.0,208.0*rect.size.y/rect.size.x)
+	var frame_h = maxf(128.0 if compact else 138.0,208.0*rect.size.y/rect.size.x)
 	if intro:
 		frame_h=maxf(159.0,222.0*rect.size.y/rect.size.x)
 	elif absf(elevation)>.15:
@@ -145,6 +148,15 @@ func slide(delta:Vector2) -> void:
 
 func magnify(ratio:float) -> void:
 	zoom=clampf(zoom*ratio,.62,2.4)
+	view()
+
+## Pinch zoom that keeps the model point under the fingers still.
+func magnify_at(ratio:float, focus:Vector2) -> void:
+	var before=zoom
+	zoom=clampf(zoom*ratio,.62,2.4)
+	var real=zoom/before
+	var d=focus-rect.get_center()
+	pan=(pan*real+d*(1.0-real)).clamp(-rect.size*.5,rect.size*.5)
 	view()
 
 func project(p:Vector3) -> Vector2:
@@ -177,7 +189,7 @@ func pick(screen:Vector2, fitted:Dictionary) -> int:
 		var mesh = members[i].mesh
 		if mesh.get_aabb().intersects_segment(start,end)==null:
 			continue
-		var tris=mesh.get_faces()
+		var tris=_triangles(i)
 		for j in range(0,tris.size(),3):
 			var hit = Geometry3D.segment_intersects_triangle(start,end,tris[j],tris[j+1],tris[j+2])
 			if hit!=null:
@@ -186,3 +198,12 @@ func pick(screen:Vector2, fitted:Dictionary) -> int:
 					min_d=t
 					result=i
 	return result
+
+## Triangle soup is read once per piece; a long press or tap on a phone must not
+## rebuild forty-nine arrays from the meshes every time.
+func _triangles(i:int) -> PackedVector3Array:
+	if faces.size()!=members.size():
+		faces.resize(members.size())
+	if faces[i]==null:
+		faces[i]=members[i].mesh.get_faces()
+	return faces[i]
