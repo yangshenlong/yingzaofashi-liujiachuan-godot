@@ -133,8 +133,10 @@ func axes_legend() -> void:
 			if c.rect.grow(0).has_point(p-(lift if touch else _u(lift))):
 				center(label,band,fs,ink,SERIF)
 				diamond(p,_u(3),ink)
-			if lesson.step==0:
-				_dimensions()
+		# Once for the whole legend, not once per column: the same stroke painted
+		# five times over reads as a thick, fuzzy line.
+		if lesson.step==0:
+			_dimensions()
 	if lesson.step>0 and not lesson.completed():
 		for i in lesson.plan.stages[lesson.step]:
 			if lesson.fitted.has(i):
@@ -179,7 +181,7 @@ func _dimensions() -> void:
 		line(k+_u(Vector2(5,0)),Vector2(c.project(Vector3(-24,0,0)).x,k.y),Color(RULE,.77),_u(.87))
 	var fs2=_fs(16)
 	center("材 15",Rect2((base+top)*.5-_u(Vector2(62,13)),_u(Vector2(57,26))),fs2,OCHRE)
-	center("契 6",Rect2((base+mid)*.5-_u(Vector2(61,13)),_u(Vector2(57,26))),fs2,OCHRE)
+	center("栔 6",Rect2((base+mid)*.5-_u(Vector2(61,13)),_u(Vector2(57,26))),fs2,OCHRE)
 
 func _relation() -> void:
 	# The outer second bearing is supported by the ang itself, not by its tip.

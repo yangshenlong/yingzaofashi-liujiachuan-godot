@@ -81,6 +81,9 @@ def covered(font_path: pathlib.Path) -> set:
 def build(key: str, source_dir: pathlib.Path, chars: set) -> TTFont:
     file_name, weight = FONTS[key]
     font = TTFont(source_dir / file_name)
+    # Keep the source's own timestamp: a rebuild from the same inputs gives the
+    # same bytes, so a face that gained nothing stays out of the diff.
+    font.recalcTimestamp = False
     if weight is not None:
         # Leaves the name table alone, as the published subsets do, and only
         # updates the weight class: the names still read "ExtraLight" / "Thin".

@@ -76,7 +76,7 @@ func para(s:String,x:float,y:float,w:float,px:int=17,col:Color=FAINT,spacing:=6,
 	var row=""
 	var yy=y
 	for c in s:
-		if c=="\n" or (font.get_string_size(row+c,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w and not c in ["，","。","、","？","！","。","）"]):
+		if c=="\n" or (font.get_string_size(row+c,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w and not c in ["，","。","、","？","！","。","）","」"]):
 			text(row,x,yy,px,col,font)
 			yy+=px+spacing
 			row=""

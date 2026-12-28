@@ -8,7 +8,8 @@ const ORBIT := 2       # one finger rotating the model
 const ITEM := 3        # a piece dragged out of the tray
 const MULTI := 4       # two fingers panning and pinching
 const MINI := 5        # the section sketch window being moved
-const DONE := 6        # the gesture is over, remaining fingers are ignored
+const SCROLL := 6      # one finger dragging the licence text
+const DONE := 7        # the gesture is over, remaining fingers are ignored
 
 const HOLD_MS := 450
 const TAP_MS := 400
@@ -70,7 +71,11 @@ func _down(e:InputEventScreenTouch) -> void:
 	fingers[e.index]={"start":e.position,"pos":e.position,"last":e.position,"time":Time.get_ticks_msec(),"zone":zone,"moved":0.0}
 	match mode:
 		IDLE:
-			if zone=="board" or zone.begins_with("item:") or zone=="hud:mini_drag":
+			if zone=="scroll":
+				# Not a press: the finger drags the text as soon as it moves.
+				primary=e.index
+				mode=SCROLL
+			elif zone=="board" or zone.begins_with("item:") or zone=="hud:mini_drag":
 				primary=e.index
 				mode=PENDING
 			else:
@@ -132,6 +137,8 @@ func _motion(e:InputEventScreenDrag) -> void:
 				lesson.touch_item_move(e.position)
 			MINI:
 				lesson.move_mini(delta)
+			SCROLL:
+				lesson.scroll_text(delta)
 	elif hud_pressed.has(e.index) and f.moved>lesson.device.slop():
 		hud_pressed.erase(e.index)
 

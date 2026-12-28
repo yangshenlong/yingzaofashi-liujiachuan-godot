@@ -36,7 +36,7 @@ func _wrap(s:String, w:float, px:int, font:Font=SANS) -> PackedStringArray:
 	var out:PackedStringArray=[]
 	var row=""
 	for c in s:
-		if c=="\n" or (font.get_string_size(row+c,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w and not c in ["，","。","、","？","！","。","）"]):
+		if c=="\n" or (font.get_string_size(row+c,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w and not c in ["，","。","、","？","！","。","）","」"]):
 			out.append(row)
 			row=""
 		if c!="\n":
@@ -164,7 +164,19 @@ func _sketch() -> void:
 		_timber_note()
 	_notice()
 
-## 材 15 分 plus 契 6 分 make one full timber, drawn beside the axes it describes.
+## The band inside the licence sheet where the text scrolls: below the title rule,
+## above the button in the lower right corner. _modal() paints the sheet around
+## these same measures, and the lesson places the text box on this rect.
+func licence_rect() -> Rect2:
+	var m=u(1.0)
+	var pg=lesson.page
+	var dims=pg.size-Vector2(m*10,m*6)
+	var r=Rect2(pg.get_center()-dims*.5,dims)
+	var top=r.position.y+m*11.4
+	var bottom=r.end.y-m*9.6-m*1.5
+	return Rect2(r.position.x+m*5.0,top,dims.x-m*12.0,bottom-top)
+
+## 材 15 分 plus 栔 6 分 make one full timber, drawn beside the axes it describes.
 func _timber_note() -> void:
 	var m=u(1.0)
 	var b=lesson.board
@@ -174,7 +186,7 @@ func _timber_note() -> void:
 	var y=b.end.y-m*17.5
 	box(Rect2(x,y,w,m*3.2),Color("7fa697"),JADE,2)
 	box(Rect2(x,y+m*3.2,w,m*7.6),Color("d7aa70"),OCHRE,2)
-	text("契 6 分",x+w+m*1.6,y-m*.2,int(m*2.9),JADE,SERIF)
+	text("栔 6 分",x+w+m*1.6,y-m*.2,int(m*2.9),JADE,SERIF)
 	text("材 15 分",x+w+m*1.6,y+m*5.0,int(m*2.9),OCHRE,SERIF)
 	text("合为足材 21 分",x-m*1.0,y+m*12.4,int(m*3.1),INK,SERIF)
 
@@ -480,7 +492,7 @@ func _modal() -> void:
 		var rows=[
 			["安放构件","点选构件盘中的构件，再点图中圆形标记落位，也可直接拖过去。横向构件可跨层放置。"],
 			["观察细节","单点拖动空白处旋转，双点开合缩放，双点同向拖动平移。连点两下空白处回到侧视。"],
-			["辨认构件","停在当前视角继续拖放。点空白处取消选择，点一下已装构件看讲解，按住不放看细部说明。"],
+			["辨认构件","停在当前视角继续拖放。点已装构件看讲解，点空白处收起；要取消待放构件，点「已选」旁的 ×。按住不放看细部说明。"],
 			["侧剖图","图纸窗口可放大、收起，按住窗口上端拖动可换位置。图中五件横材各有位置。"],
 			["控制进度","右上角可撤销与重置本步。构件盘右上角有本步讲解。本练习不保存进度。"],
 			["图样说明","据《营造法式》卷四及同型图例绘制。统一足材，榫卯和板件作教学简化，压槽枋为同型推定。"]
@@ -499,7 +511,7 @@ func _modal() -> void:
 		var end=para(lesson.plan.INSTRUCTIONS[lesson.step],x,y,body,int(m*3.5),INK,int(m*1.6))
 		var extra=""
 		if lesson.step==0:
-			extra="材高十五分，加契六分，合为足材。本图层距取二十一分，出跳间距取三十分。
+			extra="材高十五分，加栔六分，合为足材。本图层距取二十一分，出跳间距取三十分。
 本图按足材统一练习，省去单材与足材的选择。先看轴线，再按图放置。"
 		elif lesson.step==2:
 			extra="同一侧视位置可有前后两枚散枓。转至斜视观察，或在同一标记逐枚放置。"
