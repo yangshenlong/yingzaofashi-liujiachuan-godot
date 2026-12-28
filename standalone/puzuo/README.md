@@ -1,10 +1,10 @@
 # 宋式补间铺作 · 三维绘图单关
 
-[下载 v0.0.3 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.3/Yingzao-Puzuo-v0.0.3-Windows-x64.exe)　·　[发行说明](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)　·　[历史版本 v0.0.2](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.2)
+[下载 v0.0.4 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-Windows-x64.exe)　·　[下载 v0.0.4 Android 版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-arm-release.apk)　·　[发行说明](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.4)　·　[历史版本 v0.0.3（Windows x64）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)
 
 双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。
 
-已发布的版本只有 Windows x64。本分支在其上加入了 Android 与 iOS 适配（v0.0.4，尚未发布）：安装包、操作方式、构建与测试见下文「移动端」。
+v0.0.4 是**预发布**版本：在 Windows x64 之外新增 Android 手机与平板的安装包，并带上 iOS 的导出配置。**移动端尚未经过实机测试**，测过什么、没测过什么见[测试报告](docs/test-report.md)。安装包、操作方式、构建与测试见下文「移动端」。
 
 ## 五步成图
 
