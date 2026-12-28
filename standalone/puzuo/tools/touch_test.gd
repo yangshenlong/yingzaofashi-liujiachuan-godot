@@ -303,6 +303,81 @@ func inked(c:Color,hex:String) -> bool:
 	var d=c-Color(hex)
 	return d.r*d.r+d.g*d.g+d.b*d.b<.004
 
+## Mean colour of a rect on screen, to tell a pressed control from a resting one.
+func tint(r:Rect2) -> Color:
+	await pause(2)
+	await RenderingServer.frame_post_draw
+	var img=root.get_texture().get_image()
+	var area=Rect2i(Vector2i(px(r.position)),Vector2i(r.size*root.get_final_transform().get_scale())).intersection(Rect2i(Vector2i.ZERO,img.get_size()))
+	var sum=Vector3.ZERO
+	var n=0
+	for y in range(0,area.size.y,2):
+		for x in range(0,area.size.x,2):
+			var c=img.get_pixel(area.position.x+x,area.position.y+y)
+			sum+=Vector3(c.r,c.g,c.b)
+			n+=1
+	return Color(sum.x/n,sum.y/n,sum.z/n) if n>0 else Color.BLACK
+
+## Press a control and hold it: its drawing must change under the finger before
+## anything fires, or a student cannot tell the touch landed. Then let go, which
+## fires it like any tap.
+func press(key:String,note:String) -> void:
+	check(g.hud.regions.has(key),"control "+key)
+	if not g.hud.regions.has(key):
+		return
+	var r:Rect2=g.hud.regions[key]
+	var resting=await tint(r)
+	down(0,r.get_center())
+	var under=await tint(r)
+	var changed=Vector3(under.r,under.g,under.b).distance_to(Vector3(resting.r,resting.g,resting.b))
+	check(changed>.004,note+" changes colour under the finger "+str(snappedf(changed,.3)))
+	check(g.hud.pointer.distance_to(r.get_center())<1.0,note+" is drawn at the finger")
+	up(0,r.get_center())
+	await pause(3)
+
+## The vertical 材 15 dimension line of the first stage: the ink it carries across
+## its width, in screen pixels, at one position of the line. However the renderer
+## antialiases it, one stroke of a line weighs its own width.
+func stroke_weight(p:Vector2,width:float) -> float:
+	await pause(2)
+	await RenderingServer.frame_post_draw
+	var img=root.get_texture().get_image()
+	var reach=int(ceil(width*2.0))+3
+	var q=px(p)
+	var v=Vector3(Color("946330").r,Color("946330").g,Color("946330").b)
+	var bg=(img.get_pixel(int(q.x)+reach*2,int(q.y))+img.get_pixel(int(q.x)-reach*2,int(q.y)))*.5
+	v-=Vector3(bg.r,bg.g,bg.b)
+	var total=0.0
+	for k in range(-reach,reach+1):
+		var c=img.get_pixel(int(q.x)+k,int(q.y))
+		total+=clampf((Vector3(c.r,c.g,c.b)-Vector3(bg.r,bg.g,bg.b)).dot(v)/v.dot(v),0.0,1.0)
+	return total
+
+## The same line weighed at eight sub-pixel positions and averaged. Measured on this
+## renderer: one stroke carries its own width (a hair more for a line thinner than
+## about 1.3 px), and the stroke repeated five times carries a third to a half
+## more again. The limit sits between the two with room on either side.
+func stroke_check() -> void:
+	var s=g.studio
+	var a=s.project(Vector3(-54,15,0))
+	var b=s.project(Vector3(-54,0,0))
+	check(s.rect.has_point(a) and s.rect.has_point(b),"dimension line on screen")
+	if not (s.rect.has_point(a) and s.rect.has_point(b)):
+		return
+	var sc=root.get_final_transform().get_scale().x
+	var width=1.14*g.hud.unit/5.5*sc
+	var step=1.0/sc/8.0
+	var ink=0.0
+	for i in 8:
+		ink+=await stroke_weight(s.project(Vector3(-54,7.5,0)),width)
+		s.slide(Vector2(step,0))
+		g.sync()
+	g.action("camera")
+	var mean=ink/8.0
+	var limit=maxf(width*1.2,width+0.35)
+	print("STROKE_INK mean=",snappedf(mean,.05)," line=",snappedf(width,.05)," limit=",snappedf(limit,.05))
+	check(mean<limit,"dimension line painted once: "+str(snappedf(mean,.2))+" px of ink for a "+str(snappedf(width,.2))+" px line, limit "+str(snappedf(limit,.2)))
+
 ## What the student sees around a target while a piece is held and while it is
 ## dragged there: the marks are painted, the hovered one turns deep green and a
 ## caption appears above it. State alone cannot show any of this.
@@ -400,14 +475,20 @@ func run() -> void:
 	layout_check("front")
 	await shot("01_front")
 	check(g.hud.regions.size()==1,"single entrance")
-	await hit("start")
+	await press("start","start button")
 	check(g.step==0 and g.fitted.is_empty(),"start by touch")
 	layout_check("axes")
+	await stroke_check()
 	await shot("02_axes")
 	await hit("advance")
 	check(g.step==1,"stage two")
 	layout_check("tray")
 	await shot("03_tray")
+	# A card answers the finger the way a button does.
+	await press("item/令栱","tray card")
+	check(g.held=="令栱","card pressed and released selects it")
+	await hit("unselect")
+	check(g.held=="","card press leaves nothing held")
 	if phone:
 		# Push the model towards the lower left and pick a low, left-hand piece:
 		# the section window must step aside from the mark the student is aiming at.
@@ -442,6 +523,29 @@ func run() -> void:
 	await marks_check(anchor(13))
 	check(g.history.is_empty(),"examining the marks fits nothing")
 	await hit("unselect")
+	# ---- a ring right at the edge of the sketch: the finger hangs over the edge ----
+	# The judged point stands 13 mm left of the finger, so the finger leaves the board
+	# when the ring is on its right edge. What turns green must then still fit, and a
+	# finger further out must not be shown a snap it cannot use.
+	g.studio.slide(Vector2(g.studio.rect.end.x-g.mm(3.0)-anchor(0).x,0))
+	g.sync()
+	check(g.studio.rect.has_point(anchor(0)) and not g.board.has_point(anchor(0)+Vector2(g.mm(13.0),0)),"ring moved to the right edge")
+	var edge=g.history.size()
+	await place_by_drag("泥道栱",anchor(0))
+	check(g.history.size()==edge+1 and g.history.back()==0,"released with the finger over the edge, the piece fits")
+	await hit("undo")
+	await hit("unselect")
+	check(g.history.is_empty() and g.held=="","edge fit undone")
+	await carry("泥道栱",anchor(0)+Vector2(g.mm(12.0),0))
+	check(g.hover_slot==-1 and not g.studio.ghost.visible,"no snap offered while the finger is far off the board")
+	await release()
+	check(g.history.is_empty() and g.warning!="" and g.held=="泥道栱","finger far off the board drops nothing")
+	# The warning band takes the place of the selected band and its button, so the
+	# back key is what clears the selection here.
+	g.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(g.held=="" and g.warning=="","back key clears the selection after a refused drop")
+	g.action("camera")
+	check(g.studio.pan==Vector2.ZERO,"side view restored")
 	# ---- double tap on empty space restores the side view ----
 	await orbit(Vector2(50,-15))
 	check(absf(g.studio.azimuth)>.2 or absf(g.studio.elevation)>.05,"rotated before reset")
@@ -598,8 +702,31 @@ func run() -> void:
 	await hit("help")
 	check(g.dialog=="help","help opens")
 	await shot("13_help")
+	# ---- licences: the text sits inside the sheet and scrolls under a finger ----
+	await hit("licences")
+	check(g.dialog=="licences" and g.notices.visible,"licences open by touch")
+	await pause(4)
+	var sheet=Rect2(g.notices.position,g.notices.size)
+	check(Rect2(Vector2.ZERO,g.size).encloses(sheet),"licence text on screen")
+	if g.hud.regions.has("dismiss") and g.hud.regions.has("close"):
+		check(not sheet.intersects(g.hud.regions["dismiss"]),"licence text clear of the close icon")
+		check(not sheet.intersects(g.hud.regions["close"]),"licence text clear of the back button")
+		check(sheet.position.y>=g.hud.regions["dismiss"].end.y,"licence text starts below the title")
+	var bar:ScrollBar=g.notices.get_v_scroll_bar()
+	check(bar.max_value-bar.page>g.mm(20.0),"licence text is long enough to scroll")
+	var v0=bar.value
+	var from=sheet.get_center()
+	down(0,from)
+	await pause(1)
+	for k in range(1,7):
+		drag(0,from+Vector2(0,-g.mm(20.0))*k/6.0)
+	up(0,from+Vector2(0,-g.mm(20.0)))
+	await pause(3)
+	check(bar.value>v0,"finger drag scrolls the licence text "+str(snappedf(bar.value-v0,.1)))
+	check(g.dialog=="licences" and g.finalised() and g.history.size()==49,"scrolling changes nothing else")
+	await shot("13b_licences")
 	await hit("dismiss")
-	check(g.dialog=="","help closes")
+	check(g.dialog=="","licences close by touch")
 	# ---- undo after completion, then replay ----
 	await hit("undo")
 	check(not g.finalised() and not g.hud.drawing.thick and g.step==4,"undo after cap")

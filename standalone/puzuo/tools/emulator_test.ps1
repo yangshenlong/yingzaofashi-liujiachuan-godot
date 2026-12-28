@@ -8,11 +8,14 @@
     phone-sized and a tablet-sized AVD without a window, installs an x86_64
     build of the lesson, starts it, and then taps, drags and turns it the way a
     finger would. After every step it saves a screenshot under
-    build/emulator/ and checks what can be checked without reading pixels:
-    the process is alive, the display is in landscape, the screen changed
-    where the step should have changed it (screenshot hash), and logcat holds
-    no Godot or runtime error. The screenshots are the visual evidence; look
-    at them after a run.
+    build/emulator/ and checks what can be checked: the process is alive, the
+    display is in landscape, the screen changed where the step should have changed
+    it (screenshot hash), and logcat holds no Godot or runtime error. Two kinds of
+    step go further: a finger held on a control is photographed while it is still
+    down, and the control's rectangle must have changed colour against the resting
+    screen; and a step may require the screen to be identical, hash for hash, to
+    the screen there was before the model was turned. The screenshots are the
+    visual evidence; look at them after a run.
 
     adb sends one finger at a time. Two-finger gestures, a second finger during
     a drag and double taps are covered by tools/touch_test.gd with synthetic
@@ -65,6 +68,7 @@ $package = 'com.yangshenlong.yingzao.puzuo'
 $failures = 0
 $checks = 0
 $retries = 0
+Add-Type -AssemblyName System.Drawing
 
 function Note([string] $Text) { Write-Output $Text }
 function Check([bool] $Condition, [string] $What) {
@@ -126,6 +130,22 @@ function Wait-Alive([string] $Serial, [int] $Seconds) {
         $alive = Alive $Serial
     }
     return $alive
+}
+function Mean-Colour([string] $Path, [int[]] $Box) {
+    # Mean colour of a rectangle of screen pixels, x y width height.
+    $bitmap = New-Object System.Drawing.Bitmap $Path
+    try {
+        $r = 0.0; $g = 0.0; $b = 0.0; $count = 0
+        for ($y = $Box[1]; $y -lt ($Box[1] + $Box[3]); $y += 4) {
+            for ($x = $Box[0]; $x -lt ($Box[0] + $Box[2]); $x += 4) {
+                $c = $bitmap.GetPixel($x, $y)
+                $r += $c.R; $g += $c.G; $b += $c.B; $count++
+            }
+        }
+        # A comma binds tighter than a slash in PowerShell: each quotient needs its brackets.
+        return @(($r / $count), ($g / $count), ($b / $count))
+    }
+    finally { $bitmap.Dispose() }
 }
 
 # The shipped presets exclude x86_64. It is switched on in the APK preset for
@@ -242,7 +262,18 @@ foreach ($p in $profiles) {
                 @{ what = 'back closed the sheet'; keys = @(4); shot = 0 },
                 @{ what = 'back cleared the selection'; keys = @(4); shot = 0 },
                 @{ what = 'back asked about leaving'; changes = $true; keys = @(4); shot = 1 },
-                @{ what = 'drawer folded'; changes = $true; taps = @(1578, 714), @(1580, 330); shot = 1 }
+                @{ what = 'drawer folded'; changes = $true; taps = @(1578, 714), @(1580, 330); shot = 1 },
+                # A finger held on the top-bar help button: the button must change
+                # colour while the finger is down. Letting go opens the help sheet,
+                # whose licence button and close icon are then used in place.
+                @{ what = 'help button held down'; hold = @(2262, 112, 3000); pressBox = @(2190, 60, 150, 100); changes = $true; shot = 1 },
+                @{ what = 'licences opened'; changes = $true; taps = ,@(1956, 134); shot = 1 },
+                @{ what = 'licence text scrolled'; changes = $true; swipes = ,@(1500, 800, 1500, 200, 600); shot = 1 },
+                @{ what = 'licences closed'; changes = $true; taps = ,@(2218, 134); shot = 1 },
+                # One finger across the sketch turns the model; the side-view key
+                # brings back exactly the screen there was before.
+                @{ what = 'sketch dragged, model turned'; turns = $true; swipes = ,@(700, 700, 1000, 560, 500); shot = 1 },
+                @{ what = 'side view restored'; restores = $true; taps = ,@(1368, 298); shot = 1 }
             ) }
             'tablet' { @(
                 @{ what = 'front'; taps = @(); shot = 1 },
@@ -250,7 +281,14 @@ foreach ($p in $profiles) {
                 @{ what = 'start tapped'; changes = $true; taps = ,@(438, 1078); shot = 1 },
                 @{ what = 'stage 2 opened'; changes = $true; taps = ,@(2157, 1446); shot = 1 },
                 @{ what = 'card tapped'; changes = $true; taps = ,@(2340, 963); shot = 1 },
-                @{ what = 'marker tapped, piece placed'; changes = $true; taps = ,@(913, 497); shot = 1 }
+                @{ what = 'marker tapped, piece placed'; changes = $true; taps = ,@(913, 497); shot = 1 },
+                @{ what = 'help button held down'; hold = @(2213, 108, 3000); pressBox = @(2128, 71, 174, 75); changes = $true; shot = 1 },
+                @{ what = 'licences opened'; changes = $true; taps = ,@(776, 1295); shot = 1 },
+                @{ what = 'licence text scrolled'; changes = $true; swipes = ,@(1280, 1100, 1280, 500, 600); shot = 1 },
+                # The licence sheet is wider than the help sheet, so its close icon sits further right.
+                @{ what = 'licences closed'; changes = $true; taps = ,@(2035, 292); shot = 1 },
+                @{ what = 'sketch dragged, model turned'; turns = $true; swipes = ,@(700, 900, 1000, 760, 500); shot = 1 },
+                @{ what = 'side view restored'; restores = $true; taps = ,@(1126, 296); shot = 1 }
             ) }
         }
         # In PowerShell, @(@(x, y)) collapses to a flat list, which would turn a
@@ -259,12 +297,36 @@ foreach ($p in $profiles) {
         foreach ($step in $steps) {
             if ($step.taps) { foreach ($t in $step.taps) { if ($t.Count -ne 2) { throw "Step '$($step.what)': a tap needs two numbers." } } }
             if ($step.swipes) { foreach ($s in $step.swipes) { if ($s.Count -ne 5) { throw "Step '$($step.what)': a swipe needs five numbers." } } }
+            if ($step.hold -and $step.hold.Count -ne 3) { throw "Step '$($step.what)': a hold needs three numbers." }
+            if ($step.pressBox -and $step.pressBox.Count -ne 4) { throw "Step '$($step.what)': pressBox needs four numbers." }
         }
         $n = 0
         $firstRotation = ''
         $script:lastHash = ''
         foreach ($step in $steps) {
             $n += $step.shot
+            if ($step.turns) { $script:markHash = $script:lastHash }
+            if ($step.hold) {
+                # One finger that stays down: a swipe of one pixel over a long
+                # duration, started in the background. The screenshot is taken while
+                # the finger is still down, so the pressed control can be compared
+                # with the resting screen; the finger then lifts by itself.
+                $resting = Shot $serial ("{0}_press_resting" -f $name)
+                $h = $step.hold
+                $finger = Start-Process -FilePath $adb -ArgumentList @('-s', $serial, 'shell', 'input', 'swipe', "$($h[0])", "$($h[1])", "$([int]$h[0] + 1)", "$($h[1])", "$($h[2])") -RedirectStandardOutput (Join-Path $work 'hold.out') -RedirectStandardError (Join-Path $work 'hold.err') -NoNewWindow -PassThru
+                $null = $finger.Handle
+                Start-Sleep -Milliseconds ([int]($h[2] * 0.55))
+                $held = Shot $serial ("{0}_{1:D2}_held_{2}" -f $name, $n, ($step.what -replace '[^a-z]+', '_').Trim('_'))
+                if (-not $finger.WaitForExit(20000)) { Note "$tag the held touch has not ended" }
+                Start-Sleep -Milliseconds 1500
+                if ($step.pressBox) {
+                    $box = $step.pressBox
+                    $a = Mean-Colour $resting $box
+                    $b = Mean-Colour $held $box
+                    $delta = [Math]::Sqrt(($a[0] - $b[0]) * ($a[0] - $b[0]) + ($a[1] - $b[1]) * ($a[1] - $b[1]) + ($a[2] - $b[2]) * ($a[2] - $b[2]))
+                    Check ($delta -gt 6) ("{0} control changed colour while the finger was down ({1:N1} of 255)" -f $name, $delta)
+                }
+            }
             if ($step.taps) { foreach ($t in $step.taps) { $null = Adb $serial @('shell', 'input', 'tap', "$($t[0])", "$($t[1])"); Start-Sleep -Milliseconds 1800 } }
             if ($step.swipes) { foreach ($s in $step.swipes) { $null = Adb $serial @('shell', 'input', 'swipe', "$($s[0])", "$($s[1])", "$($s[2])", "$($s[3])", "$($s[4])"); Start-Sleep -Milliseconds 2200 } }
             if ($step.keys) { foreach ($k in $step.keys) { $null = Adb $serial @('shell', 'input', 'keyevent', "$k"); Start-Sleep -Milliseconds 1500 } }
@@ -292,6 +354,9 @@ foreach ($p in $profiles) {
                 $hash = (Get-FileHash -LiteralPath $file -Algorithm MD5).Hash
                 if ($step.changes) {
                     Check ($hash -ne $script:lastHash) ("{0} screen changed after '{1}'" -f $name, $step.what)
+                }
+                if ($step.restores) {
+                    Check ($hash -eq $script:markHash) ("{0} screen back to what it was before the model was turned" -f $name)
                 }
                 $script:lastHash = $hash
             }
