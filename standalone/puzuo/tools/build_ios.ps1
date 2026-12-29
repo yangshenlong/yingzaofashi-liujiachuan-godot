@@ -37,7 +37,7 @@ param(
     [string] $BundleIdentifier = 'com.yangshenlong.yingzao.puzuo'
 )
 $ErrorActionPreference = 'Stop'
-$Version = '0.0.4'
+$Version = '0.0.5'
 $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root 'project'
 $editor = (Resolve-Path -LiteralPath $Godot).Path

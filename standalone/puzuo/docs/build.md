@@ -1,4 +1,4 @@
-# 构建说明（v0.0.4）
+# 构建说明（v0.0.5）
 
 三个终端共用 `project/` 下的同一套源码，由 `export_presets.cfg` 里的四个导出预设分别产出：Windows Desktop、Android APK、Android AAB、iOS。
 
@@ -98,35 +98,55 @@ GitHub 不通时加 `-Mirror`：脚本在构建期间把 Gradle 包装器指向�
 
 ## iOS
 
-Godot 可以在任何桌面上导出 Xcode 工程；编译、签名、生成 IPA 需要 macOS 与 Xcode。本版的 Xcode 工程是在 Windows 上生成的，生成后立即校验。
+Godot 可以在任何桌面上导出 Xcode 工程；编译、签名、生成 IPA 需要 macOS 与 Xcode。v0.0.5 在 macOS（Apple M2，macOS 26.6.2，Xcode 27.3，`iPhoneOS27.3.sdk`）与 Godot `4.8.stable.official.6b1d9928d` 下完成了 Release 真机 `arm64` 编译与未签名 `.ipa` 打包校验。
+
+### 应用图标（一次性生成或修改 `seal.svg` 后重建）
+
+Godot 4.8 的 iOS 导出预设读取 **`icons/icon_1024x1024`**（不是 `application/icon`），且 Apple 要求 1024×1024 不含 Alpha 通道。仓库的 `seal.svg` 四角为透明圆角，因此使用脚本生成满底朱红不透明 RGB PNG：
+
+```bash
+python3 tools/make_ios_icon.py      # 输出 project/assets/ios_icon_1024.png（1024x1024，8-bit RGB，无 Alpha）
+```
+
+### 导出 Xcode 工程与打包未签名 `.ipa`
 
 ```powershell
-# Windows
+# Windows：仅导出 Xcode 工程（IPA 仍需 macOS）
 ./tools/build_ios.ps1 -Godot 'C:/Godot/Godot_v4.8-stable_win64_console.exe'
 # 填入自己的 Team ID 与 Bundle ID，Xcode 里就不用再改
 ./tools/build_ios.ps1 -Godot '...' -Team A1B2C3D4E5 -BundleIdentifier com.example.puzuo
 ```
 
 ```bash
-# macOS
+# macOS：导出 Xcode 工程（供 Xcode 手动签名、Archive 或真机运行）
 tools/build_ios.sh /Applications/Godot.app/Contents/MacOS/Godot [TEAM_ID BUNDLE_ID]
+
+# macOS：先跑 4 套自动化测试门禁，导出并修补 Xcode 工程，编译未签名 arm64 真机 .ipa 并做深度审计
+tools/build_ios.sh /Applications/Godot.app/Contents/MacOS/Godot --ipa
+
+# 跳过测试快速重建（不建议用于发布）
+tools/build_ios.sh /Applications/Godot.app/Contents/MacOS/Godot --ipa --skip-tests
+
+# macOS：尝试导出并构建 iOS Simulator 调试包（参见下文已知限制）
+tools/build_ios.sh /Applications/Godot.app/Contents/MacOS/Godot --simulator
 ```
 
-两个脚本做的事相同：
+脚本执行流程：
 
-1. 把 Team ID 与 Bundle ID 临时写进 iOS 预设（Godot 没有这两项就拒绝导出；不传参数时用占位值），导出后还原。
-2. 导出到 `ios/Xcode/Yingzao-Puzuo-v0_0_4/`：`Yingzao-Puzuo-v0_0_4.xcodeproj`、同名 `.pck`、`.xcframework`，以及 `AccessKit`、`MoltenVK` 等依赖。工程名里的点号换成下划线，因为 Xcode 会把它当作文件扩展名截掉。
-3. 运行 `tools/ios_project_fix.py`：修正 plist 的方向，并核对 pbxproj 里的设备族（iPhone 与 iPad）、Team、产品名、版本号、包名，`.pck` 里的榫卯数据与脚本，以及 arm64 真机静态库。任何一项缺失脚本即失败。
+1. `--ipa` 模式下先顺序执行 `input_test.gd` 与 3 套 `touch_test.gd`（含 `TEXT_AUDIT missing=0`），任一失败立即中止。
+2. 将 Team ID 与 Bundle ID 临时写进 `[preset.3.options]`（Godot 没有这两项会拒绝导出；未传参数时使用占位值），并在 `trap` 中保证导出结束后原样还原 `export_presets.cfg`。
+3. 导出到 `ios/Xcode/Yingzao-Puzuo-v0_0_5/`（工程名中的点号替换为下划线，避免 Xcode 截断扩展名）。iOS 预设已配置 `icons/icon_1024x1024="res://assets/ios_icon_1024.png"`、`application/min_ios_version="15.0"`（对齐 Godot 4.8 iOS 模板最低版本）以及 `ITSAppUsesNonExemptEncryption=false`。
+4. 运行 `tools/ios_project_fix.py`：把 `Info.plist` 的 `UISupportedInterfaceOrientations` 与 `UISupportedInterfaceOrientations~ipad` 修补为双横屏；移除空的 `NS*UsageDescription` 权限键（`NSCameraUsageDescription`、`NSMicrophoneUsageDescription`、`NSPhotoLibraryUsageDescription`），保持与 Android 一致的零权限申请；并核对 `UIRequiresFullScreen`、`ITSAppUsesNonExemptEncryption`、`TARGETED_DEVICE_FAMILY="1,2"`、`IPHONEOS_DEPLOYMENT_TARGET=15.0`、不透明 1024×1024 RGB `Icon-1024.png`、`.pck` 关键成员及 `ios-arm64` 真机切片。
+5. `--ipa` 模式下调用 `xcodebuild clean build -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""`，将 `Release-iphoneos/Yingzao-Puzuo-v0_0_5.app` 打包为 `ios/Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa`，再运行 `tools/ios_project_fix.py --verify-ipa <ipa>` 校验 ZIP 完整性、`Payload/<App>.app` 结构、`Info.plist`、`Assets.car`、`PrivacyInfo.xcprivacy`、`.pck` 内容以及 Mach-O `arm64` / `platform 2 (IOS)` / `minos 15.0`，最后输出 SHA256。
 
-之后在 Mac 上：
+> **关于 Godot 4.8.stable 模拟器模板的已知限制**：官方 `ios.zip` 中模拟器切片存在上游架构不匹配——`libgodot.ios.{debug,release}.xcframework/ios-arm64_x86_64-simulator/libgodot.a` 仅含 `x86_64`，而 `AccessKit.xcframework/ios-arm64-simulator/libaccesskit.a` 仅含 `arm64`（`MoltenVK` 为双架构）。因此使用官方模板无法在 `arm64` 或 `x86_64` 下链接 iOS Simulator 目标；`build_ios.sh --simulator` 会先计算两者架构交集并在交集为空时快速报错提示。真机 `ios-arm64` 切片均为完整的 `arm64`，不受影响。
 
-1. 用 Xcode 打开 `.xcodeproj`，在 Signing & Capabilities 里选择你的 Team。
-2. **应用图标**：准备一张 1024×1024 的 PNG，填到 iOS 预设的 Icon，或在 Xcode 的 Asset Catalog 里设置。仓库里只有用于 Windows 和 Android 的印章图标。
-3. Product → Archive，导出 IPA 并上传。正式包的 Bundle ID 需要改为你自己名下的。
+`ios_project_fix.py` 的两种校验模式：
 
-`ios_project_fix.py <目录> --check` 只校验不修改，退出码非 0 表示有缺失项。
+- `python3 tools/ios_project_fix.py <Xcode 工程目录> --check`：只校验不修改，退出码非 0 表示有缺失项。
+- `python3 tools/ios_project_fix.py --verify-ipa <ipa 文件>`：审计已打包 `.ipa` 的结构、清单、图标、隐私清单、PCK 与 Mach-O 架构/平台。
 
-没有提供“一条命令出 IPA”的脚本：Godot 自己的 IPA 构建在内部生成 Xcode 工程，无法在打包前修正 plist，产出的包在 iPhone 上只能朝一个方向横屏。
+若需上架 App Store 或 TestFlight，请用 Xcode 打开导出的 `.xcodeproj`，在 Signing & Capabilities 里选择付费开发者 Team 并改为自有 Bundle ID，再执行 Product → Archive（不直接使用 Godot 内置 IPA 导出，因为它无法在打包前修补双横屏 `Info.plist` 与清理空权限键）。
 
 ## 版本号
 

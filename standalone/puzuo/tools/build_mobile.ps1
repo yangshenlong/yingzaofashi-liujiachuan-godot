@@ -63,7 +63,7 @@ param(
     [switch] $SkipTests
 )
 $ErrorActionPreference = 'Stop'
-$Version = '0.0.4'
+$Version = '0.0.5'
 $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root 'project'
 $destination = Join-Path $root 'android'

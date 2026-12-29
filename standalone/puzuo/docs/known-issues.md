@@ -30,14 +30,20 @@
 
 如果在真机上只能朝一个方向横屏，问题就在这里。
 
-### 3. iOS 有 Xcode 工程，没有编译过，也没有 IPA
+### 3. iOS（v0.0.5）：已编译并产出未签名真机 `.ipa`，但尚未在模拟器或真机运行过
 
-- Xcode 工程由 `tools/build_ios.ps1` 在 Windows 上生成，`ios_project_fix.py` 核对了 pbxproj 与包内容，但 **`project.pbxproj` 从未经过 Xcode 检验**，在 Mac 上第一次打开时可能提示格式或设置问题。
-- 没有 IPA：编译、签名与打包需要 macOS、Xcode 与开发者证书。
-- 没有 iOS 应用图标（需要 1024×1024 的 PNG），目前是 Godot 导出器的默认空图标。
-- Team ID 是占位值 `XXXXXXXXXX`，Bundle ID 沿用 Android 包名 `com.yangshenlong.yingzao.puzuo`，上架前都要换成自己的。
-- `tools/build_ios.sh`（macOS 用）没有在 macOS 上运行过。
-- iOS 上的物理尺寸换算依赖系统报告的像素密度，Godot 在 iOS 上报告的密度可能与真实值有偏差，导致按毫米设计的控件偏大或偏小，尤其是 iPad。
+相比 v0.0.4 已完成的部分：
+
+- 已在 macOS（Apple M2，Xcode 27.3，`iPhoneOS27.3.sdk`，Godot `4.8.stable`）上验证 `tools/build_ios.sh --ipa` 全流程，通过 `IOS_PROJECT OK`（18 项）、Xcode `** BUILD SUCCEEDED **`（含 `-validate-for-store`）与 `IOS_IPA OK`（20 项）。
+- 已新增 `tools/make_ios_icon.py` 生成满底不透明 1024×1024 RGB 图标（`project/assets/ios_icon_1024.png`），并改用 Godot 4.8 实际读取的 `icons/icon_1024x1024` 预设键。
+- 已将 `application/min_ios_version` 对齐至 `15.0`，补充 `ITSAppUsesNonExemptEncryption = false`，并在 `ios_project_fix.py` 中自动移除空的 `NSCameraUsageDescription`、`NSMicrophoneUsageDescription`、`NSPhotoLibraryUsageDescription` 权限键。
+- 已产出未签名真机 `arm64` 安装包 `Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa`（可用 AltStore / SideStore / Sideloadly / TrollStore 侧载）。
+
+仍然存在 / 未验证的部分：
+
+- **iOS 模拟器无法使用官方 Godot 4.8.stable 模板链接**：官方 `ios.zip` 中 `libgodot.a` 的模拟器切片仅含 `x86_64`，而 `AccessKit.xcframework` 的模拟器切片仅含 `arm64`（详见 [test-report.md](test-report.md#ios-模拟器切片检查记录失败原因)）。
+- **未在真实 iPhone 或 iPad 上运行过**：包括启动渲染（`gl_compatibility` / `wood.gdshader`）、帧率、发热、双向横屏翻转、刘海/灵动岛与底部手势条安全区避让，以及 iOS 上 `DisplayServer.screen_get_dpi()` 的物理毫米换算是否准确（特别是 iPad）。
+- **未做苹果正式签名 / 上架**：仓库中 Team ID 仍为空（构建脚本临时写入占位值），Bundle ID 仍沿用 `com.yangshenlong.yingzao.puzuo`。如需上 TestFlight / App Store，需配置付费开发者账号并替换为自有 Bundle ID 后在 Xcode 中 Archive。
 
 ### 4. 模拟器刚开机就拉起时，Godot 有一次没能启动
 

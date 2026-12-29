@@ -186,3 +186,69 @@ $p = 'C:/path/to/standalone/puzuo'          # --script 需要绝对路径，相�
 ```
 
 需要 Windows Hypervisor Platform（`emulator -accel-check` 报告可用），以及 SDK 包 `emulator`、`system-images;android-34;default;x86_64`。脚本结束时输出 `EMULATOR profiles=N checks=N failures=N retries=N`（retries 是首次启动失败后重试的次数），截图在 `build/emulator/`。本版最终一轮为 `profiles=2 checks=87 failures=0 retries=0`。
+
+---
+
+## v0.0.5 补充：iOS 未签名安装包构建与校验记录（2026-12-29）
+
+本次在 macOS 上补齐了 iOS 图标、合规清单、`min_ios_version=15.0`、空权限键清理以及 `tools/build_ios.sh --ipa` / `tools/ios_project_fix.py --verify-ipa` 流程；**教学逻辑、模型与交互文案未作改动**。
+
+### 先说清楚测了什么、没测什么
+
+| 类别 | 状态 | 说明 |
+| --- | --- | --- |
+| macOS 自动化测试（合成事件） | **已做，全部通过** | 4 套全部在 Apple M2 / macOS 26.6.2 上通过，`failures=0`，`TEXT_AUDIT missing=0` |
+| iOS Xcode 编译与打包校验 | **已做，全部通过** | Xcode 27.3（`iPhoneOS27.3.sdk`）Release `iphoneos` `arm64` 编译通过（含 Xcode `-validate-for-store`），`IOS_PROJECT OK`、`IOS_IPA OK` |
+| iOS 模拟器运行测试 | **未做（上游阻塞）** | Godot `4.8.stable` 官方 `ios.zip` 的模拟器切片架构不匹配：`libgodot.a` 仅含 `x86_64`，`AccessKit.xcframework` 仅含 `arm64`，导致 `arm64` 与 `x86_64` 均无法链接模拟器目标 |
+| iOS 真机实测 | **未做** | 未在真实的 iPhone 或 iPad 上运行或侧载安装过。帧率、发热、真实手指手感、刘海/灵动岛安全区避让、DPI 毫米比例、双向横屏翻转及 AltStore/Sideloadly 侧载体验均**无数据** |
+
+### macOS 构建环境
+
+| 项 | 值 |
+| --- | --- |
+| 硬件与系统 | Apple M2（arm64），macOS 26.6.2（Build 25G83） |
+| Xcode / SDK | Xcode 27.3（Build 27C47），`iPhoneOS27.3.sdk` |
+| 引擎 | Godot 4.8 stable `4.8.stable.official.6b1d9928d`（macOS arm64，SHA512 已核对） |
+| 导出模板 | 官方 4.8 stable `Godot_v4.8-stable_export_templates.tpz`（SHA512 已核对） |
+
+### macOS 自动化测试门禁（`build_ios.sh --ipa` 内执行）
+
+| 测试 | 布局 | 窗口 / 模拟密度 | 结果 |
+| --- | --- | --- | --- |
+| `tools/input_test.gd` 鼠标键盘回归 | macOS 桌面 | 1280×800 | `QA_END count=3391 failed=0 backend=macOS`；`MOUSE_DONE checks=931 failures=0`；`JOINTS_OK study=5 pick_points=7 placement_actions=48`；`ANGLE_CASES 12 FIT_EVENTS 588` |
+| `tools/touch_test.gd` 触摸专项 | 手机 | 1280×576，强制 236 dpi | `TOUCH_DONE profile=phone fits=46 checks=1345 failures=0 backend=macOS`；`STROKE_INK mean=1.75 line=1.8 limit=2.15` |
+| `tools/touch_test.gd` 触摸专项 | 平板 | 1600×960，强制 152 dpi | `TOUCH_DONE profile=tablet fits=46 checks=1255 failures=0 backend=macOS`；`STROKE_INK mean=1.3 line=1.15 limit=1.5` |
+| `tools/touch_test.gd` 触摸专项 | 大屏手机（20:9） | 1440×648，强制 236 dpi | `TOUCH_DONE profile=phone fits=46 checks=1345 failures=0 backend=macOS`；`STROKE_INK mean=1.8 line=1.8 limit=2.15` |
+| 文案缺字审计（含在触摸测试内） | 三者 | — | `TEXT_AUDIT missing=0` |
+
+> 注：更早一次与后台 Godot 导出并发运行 `touch_tablet` 时出现过 2 项拖拽帧时机偶发失败；改为串行单独执行以及 `build_ios.sh --ipa` 全流程门禁执行时，4 套均一次 0 失败通过。
+
+### iOS 工程与未签名 `.ipa` 审计
+
+| 产物 | 大小 | 校验 |
+| --- | --- | --- |
+| `ios/Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa` | 26,328,110 字节（25.1 MB） | `IOS_PROJECT OK`（18 项）、Xcode `** BUILD SUCCEEDED **`（含 `builtin-validationUtility -validate-for-store`）、`IOS_IPA OK`（20 项） |
+
+`ios_project_fix.py --verify-ipa` 关键核对结果：
+
+- ZIP 完整性通过，单一顶层包 `Payload/Yingzao-Puzuo-v0_0_5.app/`。
+- Mach-O 二进制为 `arm64`，`LC_BUILD_VERSION` 为 `platform 2 (IOS)`、`minos 15.0`。
+- `Info.plist`：`UISupportedInterfaceOrientations` 与 `UISupportedInterfaceOrientations~ipad` 均为双横屏（`LandscapeLeft` / `LandscapeRight`）；`UIRequiresFullScreen = True`；`ITSAppUsesNonExemptEncryption = False`；已移除空的 `NSCameraUsageDescription`、`NSMicrophoneUsageDescription`、`NSPhotoLibraryUsageDescription`；`MinimumOSVersion = '15.0'`；`CFBundleIdentifier = com.yangshenlong.yingzao.puzuo`；`CFBundleShortVersionString = 0.0.5`；`CFBundleVersion = 5`。
+- 图标与隐私清单：`Icon-1024.png` 为 1024×1024 8-bit RGB（无 Alpha 通道），包内含 `Assets.car` 与 `PrivacyInfo.xcprivacy`。
+- 游戏数据：`Yingzao-Puzuo-v0_0_5.pck` 含 `joinery.json`、`OFL-serif.txt`、`joint_study.gdc`、`handdesk.gdc`。
+
+```
+9f0e6a5f9a8b2ba92bbeaad3c1a57aca40fdd9153f62d3fd7f0f649e0baa476b  Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa
+```
+
+### iOS 模拟器切片检查记录（失败原因）
+
+导出 Debug 工程后用 `lipo -info` 检查三个 `.xcframework` 的模拟器切片：
+
+| 框架 | 模拟器切片架构 |
+| --- | --- |
+| `Yingzao-Puzuo-v0_0_5.xcframework/ios-arm64_x86_64-simulator/libgodot.a` | 仅 `x86_64`（缺 `arm64`） |
+| `AccessKit.xcframework/ios-arm64-simulator/libaccesskit.a` | 仅 `arm64`（缺 `x86_64`） |
+| `MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a` | `x86_64` + `arm64` |
+
+`libgodot.a` 与 `libaccesskit.a` 的模拟器切片架构交集为空，导致链接阶段报 `Undefined symbols for architecture x86_64: _accesskit_*`。真机 `ios-arm64` 切片三者均为 `arm64`，因此真机包编译完全正常。

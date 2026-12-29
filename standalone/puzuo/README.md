@@ -1,10 +1,10 @@
 # 宋式补间铺作 · 三维绘图单关
 
-[下载 v0.0.4 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-Windows-x64.exe)　·　[下载 v0.0.4 Android 版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-arm-release.apk)　·　[发行说明](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.4)　·　[历史版本 v0.0.3（Windows x64）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)
+[下载 v0.0.5 iOS 未签名安装包（侧载）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.5/Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa)　·　[下载 v0.0.4 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-Windows-x64.exe)　·　[下载 v0.0.4 Android 版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-arm-release.apk)　·　[发行说明（v0.0.4）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.4)　·　[历史版本 v0.0.3（Windows x64）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)
 
 双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。
 
-v0.0.4 是**预发布**版本：在 Windows x64 之外新增 Android 手机与平板的安装包，并带上 iOS 的导出配置。**移动端尚未经过实机测试**，测过什么、没测过什么见[测试报告](docs/test-report.md)。安装包、操作方式、构建与测试见下文「移动端」。
+v0.0.5 是**预发布**版本：在 v0.0.4（Windows x64 与 Android）的基础上补齐了 macOS Xcode 27.3 编译、1024×1024 不透明 iOS 图标、合规清单与未签名 `arm64` 真机 `.ipa` 安装包（教学内容与 v0.0.4 完全一致）。由于 iOS 系统强制要求代码签名，下载 `.ipa` 后需使用 **AltStore / SideStore / Sideloadly**（配合自己的免费 Apple ID 重签，7 天有效）或受支持版本上的 **TrollStore** 侧载安装；**iOS 尚未在真机或模拟器上运行过**，测过什么、没测过什么见[测试报告](docs/test-report.md)。安装包、操作方式、构建与测试见下文「移动端」。
 
 ## 五步成图
 
@@ -51,8 +51,13 @@ Android 手机、Android 平板、iPhone 与 iPad 共用 `project/` 里的同一
 ```powershell
 ./tools/build_mobile.ps1 -Godot '...' -Configuration Debug               # 跑全部测试，导出 Android 调试包
 ./tools/build_mobile.ps1 -Godot '...' -Targets AAB -Configuration Release -Keystore …   # 商店包
-./tools/build_ios.ps1 -Godot '...'                                        # 生成 Xcode 工程（IPA 仍需 macOS）
+./tools/build_ios.ps1 -Godot '...'                                        # Windows 上导出 Xcode 工程
 ./tools/emulator_test.ps1 -Godot '...'                                    # Android 模拟器实测（手机与平板规格）
+```
+
+```bash
+# macOS（需要 Xcode 与 Godot 4.8.stable）
+tools/build_ios.sh /Applications/Godot.app/Contents/MacOS/Godot --ipa     # 跑全部测试，编译并审计未签名 arm64 .ipa
 ```
 
 详见[移动端操作说明](docs/mobile-play.md)、[构建说明](docs/build.md)、[测试报告](docs/test-report.md)与[已知问题](docs/known-issues.md)。
