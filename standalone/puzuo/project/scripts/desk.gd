@@ -10,7 +10,7 @@ func hit(p:Vector2) -> String:
 	return ""
 
 func _draw() -> void:
-	regions.clear()
+	_forget()
 	if not lesson:
 		return
 	if lesson.step<0:
@@ -316,7 +316,7 @@ func _finish(x:float,y:float,w:float) -> void:
 
 func _modal() -> void:
 	var state=lesson.dialog
-	regions.clear()
+	_forget()
 	var screen=Rect2(Vector2.ZERO,size)
 	regions["block"]=screen
 	draw_rect(screen,Color("152823",.47))

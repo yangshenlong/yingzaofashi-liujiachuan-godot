@@ -16,6 +16,8 @@ const BRUSH=preload("res://assets/brush.ttf")
 const SEAL=preload("res://assets/seal.svg")
 var regions:Dictionary={}
 var styles:Dictionary={}
+var drawn:Dictionary={}         # every control's rect as painted, before the reach grows it
+var overflow:Dictionary={}      # controls whose icon and caption are wider than the control
 # Touch drawing. On a phone there is no mouse: the pressed state follows the finger,
 # and every control is guaranteed a minimum physical size under the fingertip.
 var pointer := Vector2(-1e5,-1e5)
@@ -31,6 +33,12 @@ func _reach(r:Rect2) -> Rect2:
 		return r
 	var grow=Vector2(maxf(0.0,reach-r.size.x),maxf(0.0,reach-r.size.y))*.5
 	return r.grow_individual(grow.x,grow.y,grow.x,grow.y)
+
+## Start the frame's list of controls over (a modal sheet does this for the page under it).
+func _forget() -> void:
+	regions.clear()
+	drawn.clear()
+	overflow.clear()
 
 ## Type size in canvas units: desktop keeps the original pixels, touch scales the
 ## same size by physical millimetres so it reads the same on every screen.
@@ -173,6 +181,7 @@ func icon(key:String,c:Vector2,co:Color,w:float=1.8) -> void:
 func button(id:String,r:Rect2,caption:String,symbol:String="",state:String="",enabled:=true,sz:int=17) -> void:
 	if enabled:
 		regions[id]=_reach(r)
+	drawn[id]=r
 	var hot=enabled and r.has_point(_pointer())
 	sz=_fs(sz)
 	var bg=Color.TRANSPARENT
@@ -199,6 +208,13 @@ func button(id:String,r:Rect2,caption:String,symbol:String="",state:String="",en
 	var face:Font=SERIF if state in ["cta","teal"] else SANS
 	if not symbol.is_empty():
 		var length=face.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x
+		# The icon spans nine units either side of its centre and the caption box is
+		# shifted 13 units, so an icon plus its caption takes the caption and 27 units.
+		# A control narrower than that, with a unit to spare at each end, is on record
+		# for the layout tests: the phone sketch strip used to let the caption of one
+		# key run into the next on a screen narrower than it was laid out for.
+		if not caption.is_empty() and length+_u(31.0)>r.size.x:
+			overflow[id]=r
 		var a=r.get_center()
 		if not caption.is_empty():
 			a.x-=length*.5+_u(5)

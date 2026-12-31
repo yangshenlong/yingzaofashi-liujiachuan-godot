@@ -55,6 +55,8 @@ var mini_at := Vector2(-1,-1) # phone: section sketch position, -1 keeps the hom
 var detail := -1              # phone: the piece shown by the long-press detail sheet
 var handle := Rect2()         # phone: the tray handle strip
 var page := Rect2()           # phone: the area inside cut-outs and rounded corners
+var bar := 0.0                # phone: height of the top bar
+var compact := false          # phone: the page is under 58 mm high, the tray folds up (see handdesk.gd)
 var suspended := false
 var on_handheld := false      # running on Android or iOS, as opposed to a desktop test of a phone layout
 
@@ -157,12 +159,16 @@ func layout() -> void:
 	_finish_layout(r,dpi)
 
 ## Phone: full-width sketch area, a tray that slides away, everything sized in millimetres.
+## The page is laid out for a screen at least 60 mm high. Shorter ones (a small
+## phone, or a larger display-size setting, which shrinks the screen as the app
+## measures it) switch to the compact tray: see compact below.
 func _phone_layout() -> void:
-	var m=device.px_per_mm
 	var gap=mm(1.5)
 	var page=device.safe.grow(-gap)
 	self.page=page
-	var top=mm(10.0)
+	compact=page.size.y<mm(58.0)
+	var top=mm(9.0 if compact else 10.0)
+	bar=top
 	var strip=mm(7.0)
 	var y=page.position.y+top+gap
 	var h=page.size.y-top-gap*2
@@ -171,8 +177,9 @@ func _phone_layout() -> void:
 		board=Rect2()
 		rail=Rect2()
 		handle=Rect2()
-		# Title and introduction on the left, the rotating model on the right.
-		var r=Rect2(page.position+Vector2(page.size.x*.44,0),Vector2(page.size.x*.56,page.size.y))
+		# Title and introduction on the left, the rotating model on the right. The
+		# model stops short of the foot, where the two lines of names are written.
+		var r=Rect2(page.position+Vector2(page.size.x*.44,0),Vector2(page.size.x*.56,page.size.y-mm(9.5)))
 		_finish_layout(r,1.0)
 		return
 	if drawer:

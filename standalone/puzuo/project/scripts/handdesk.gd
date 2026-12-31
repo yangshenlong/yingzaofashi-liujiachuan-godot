@@ -46,7 +46,7 @@ func _wrap(s:String, w:float, px:int, font:Font=SANS) -> PackedStringArray:
 	return out
 
 func _draw() -> void:
-	regions.clear()
+	_forget()
 	if not lesson:
 		return
 	if lesson.step<0:
@@ -58,9 +58,13 @@ func _draw() -> void:
 	if lesson.dialog!="":
 		_modal()
 
+## The title page, written in millimetres for a page at least 61 mm high and 130 mm
+## wide. A smaller page scales the whole thing down to fit: as laid out, the start
+## button reached 59 mm from the top of the page, and on a phone that measures
+## 55 mm it was cut off by the bottom of the screen.
 func _front() -> void:
-	var m=u(1.0)
 	var pg=lesson.page
+	var m=u(1.0)*clampf(minf(pg.size.y/u(61.0),pg.size.x/u(130.0)),.7,1.0)
 	var frame=pg.grow(-m*1.5)
 	draw_rect(frame,Color("aa915c",.8),false,maxf(1.0,m*.2),true)
 	motif(frame.grow(-m*1.2),Color("a58248"),m*7.0)
@@ -85,7 +89,7 @@ func _top() -> void:
 	var m=u(1.0)
 	var pg=lesson.page
 	var step=lesson.step
-	var top=Rect2(pg.position,Vector2(pg.size.x,m*10.0))
+	var top=Rect2(pg.position,Vector2(pg.size.x,lesson.bar))
 	box(top,Color("fffaf0",.97))
 	draw_rect(Rect2(top.position+Vector2(0,top.size.y-m*.3),Vector2(top.size.x,m*.3)),Color("bfab86"))
 	var x=top.position.x+m*1.5
@@ -101,15 +105,22 @@ func _top() -> void:
 	text(stage,x,top.position.y+m*.8,int(m*2.9),OCHRE,SERIF)
 	text(title,x,top.position.y+m*4.2,int(m*3.9),INK,SERIF)
 	x+=m*30.0
-	# Five dots stand in for the desktop stage bar.
-	for i in 5:
-		var passed=i<step or (i==step and lesson.completed())
-		var col=JADE if passed else (CIN if i==step else RULE)
-		draw_circle(Vector2(x+m*1.5+i*m*3.2,top.get_center().y),m*(1.05 if i==step else .75),col,true,-1,true)
 	var bh=m*7.5
 	var by=top.get_center().y-bh*.5
 	var bw=m*11.0
 	var right=top.end.x-m*1.0
+	# The four keys on the right, so the dots know where they have to stop.
+	var keys_left=right-(bw*4.0+m*.7*3.0)
+	# Five dots stand in for the desktop stage bar. On a narrow page they close
+	# ranks, and give way altogether before they reach the keys.
+	var dots_x=x+m*1.5
+	var room=keys_left-m*.6-dots_x
+	var pitch=clampf((room-m*1.05)/4.0,m*2.2,m*3.2)
+	if room>=m*(1.05+2.2*4.0):
+		for i in 5:
+			var passed=i<step or (i==step and lesson.completed())
+			var col=JADE if passed else (CIN if i==step else RULE)
+			draw_circle(Vector2(dots_x+i*pitch,top.get_center().y),m*(1.05 if i==step else .75),col,true,-1,true)
 	button("help",Rect2(right-bw,by,bw,bh),"操作","","plain",true,17)
 	right-=bw+m*.7
 	button("home",Rect2(right-bw,by,bw,bh),"首页","","plain",true,17)
@@ -130,17 +141,29 @@ func _sketch() -> void:
 	var side=absf(s.azimuth)<.005 and absf(s.elevation)<.005
 	var ty=b.position.y+m*.9
 	var bh=m*7.8
-	# The strip shares the width out: the view caption goes first on a narrow
-	# screen, then the zoom keys (two fingers zoom anyway), and the rest shrink
-	# no further than a fingertip.
+	# The strip shares the width out. A key with a caption is never narrower than
+	# the icon and two characters it holds (paper.button() measures the same
+	# width); on a narrow board the view caption goes first, then the zoom keys
+	# (two fingers zoom anyway), then the captions, and what is left shrinks no
+	# further than a fingertip. Until the caption was measured, "侧视" ran into
+	# "斜视" on any screen narrower than the strip had been laid out for.
 	var gap=m*.7
 	var avail=b.size.x-m*2.4
-	var wz=clampf((avail-m*18.0-m*2.0-gap*4)/(3.0*1.35+2.0),m*7.0,m*9.0)
-	var ww=wz*1.35
+	var key=m*7.0
+	var fs=_fs(17)
+	var text_w=SANS.get_string_size("侧视",HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x+_u(29.0)+m*1.0
+	var wz=clampf((avail-m*18.0-m*2.0-gap*4)/(3.0*1.35+2.0),key,m*9.0)
+	var ww=maxf(wz*1.35,text_w)
 	var caption=avail>=wz*2.0+ww*3.0+gap*4+m*18.0+m*2.0
 	var zoom=avail>=wz*2.0+ww*3.0+gap*3
+	var words=true
 	if not zoom:
-		ww=clampf((avail-gap*2)/3.0,m*7.0,m*12.0)
+		ww=(avail-gap*2)/3.0
+		if ww<text_w:
+			words=false
+			ww=clampf(ww,key,m*12.0)
+		else:
+			ww=minf(ww,m*12.0)
 	if caption:
 		_label("侧剖视角" if side else "自由视角",Rect2(b.position.x+m*2.0,ty,m*16.0,bh),int(m*3.5),INK,SERIF)
 	var right=b.end.x-m*1.2
@@ -149,11 +172,11 @@ func _sketch() -> void:
 		right-=wz+gap
 		button("zoom_out",Rect2(right-wz,ty,wz,bh),"","zoom_out")
 		right-=wz+gap
-	button("axis",Rect2(right-ww,ty,ww,bh),"轴线","","on" if lesson.axis else "",true,17)
+	button("axis",Rect2(right-ww,ty,ww,bh),"轴线" if words else "","" if words else "axes","on" if lesson.axis else "",true,17)
 	right-=ww+gap
-	button("oblique",Rect2(right-ww,ty,ww,bh),"斜视","cube","on" if not side else "",true,17)
+	button("oblique",Rect2(right-ww,ty,ww,bh),"斜视" if words else "","cube","on" if not side else "",true,17)
 	right-=ww+gap
-	button("camera",Rect2(right-ww,ty,ww,bh),"侧视","side","on" if side else "",true,17)
+	button("camera",Rect2(right-ww,ty,ww,bh),"侧视" if words else "","side","on" if side else "",true,17)
 	axes_legend()
 	targets()
 	if lesson.inspect>=0 and not lesson.dragging and lesson.held=="":
@@ -304,16 +327,23 @@ func _tray() -> void:
 	box(r,Color("fffaf0",.97),Color("bfab86"),6,1,m*1.2)
 	var x=r.position.x+m*2.0
 	var w=r.size.x-m*4.0
-	var y=r.position.y+m*1.2
+	var y=r.position.y+m*1.0
 	var title="绘图完成" if lesson.finalised() else TITLES[step]
 	var total=lesson.plan.stages[step].size()
 	var count=total-lesson.plan.needed(step,"",lesson.fitted).size()
 	text(title,x,y,int(m*3.8),INK,SERIF)
 	# The handle beside the tray folds it, so the title line only carries the lesson tools.
 	var bs=m*7.0
-	var tools=Rect2(r.end.x-m*1.6-bs,y+m*.3,bs,bs)
+	var tools=Rect2(r.end.x-m*1.6-bs,y+m*.4,bs,bs)
+	# On a short tray the fifth row of cards leaves no room for the forward button
+	# at the foot, so once the stage is complete the button takes the place of the
+	# tools instead, and the cards keep the whole tray. The next stage's name then
+	# reads in the title bar, once the student has gone on.
+	var head=lesson.compact and lesson.completed() and not lesson.finalised()
 	if lesson.finalised():
 		button("restart",tools,"重练","","plain",true,17)
+	elif head:
+		button("advance",Rect2(tools.position.x-m*11.0,tools.position.y,m*18.0,bs),"下一步","next","cta",true,16)
 	elif lesson.completed():
 		pass
 	else:
@@ -321,47 +351,50 @@ func _tray() -> void:
 		if step>0:
 			tools.position.x-=bs+m*.5
 			button("hint",tools,"","hint","on" if lesson.hint else "",true,17)
-	y+=m*8.6
+	y+=m*7.8
 	draw_rect(Rect2(x,y,w,m*.35),Color("e0d6c2"))
 	if total>0:
 		draw_rect(Rect2(x,y,w*count/total,m*.35),JADE)
-	y+=m*1.9
-	var bottom=r.end.y-m*1.2
+	y+=m*1.6
+	var bottom=r.end.y-m*1.0
 	if step==0 or lesson.finalised():
 		# A forward button sits at the foot of the tray, so the text stops above it.
-		bottom=r.end.y-m*10.8
+		bottom=r.end.y-m*10.6
 		_first(x,y,w,bottom) if step==0 else _finish(x,y,w,bottom)
 	elif not lesson.finalised():
-		study_at=_study_rect(x,y,w,bottom) if step==3 else Rect2()
+		# A compact tray has no height for five rows of cards: they go three abreast.
+		var cols=3 if lesson.compact else 2
+		study_at=_study_rect(x,y,w,bottom,cols,lesson.completed() and not head) if step==3 else Rect2()
 		if study_at.size.x>0:
 			bottom=study_at.position.y-m*1.2
-		_grid(x,y,w,bottom)
+		_grid(x,y,w,bottom,cols)
 		_study(study_at)
 	# The forward button only exists once there is somewhere to go; until then the
 	# cards may use the whole tray.
-	var btn=Rect2(x,r.end.y-m*9.4,w,m*8.2)
-	if step==0:
-		button("advance",btn,"开始放置栱与枋","next","cta",true,19)
-	elif lesson.finalised():
-		button("advance",btn,"查看完整侧剖图","expand","cta",true,19)
-	elif lesson.completed():
-		button("advance",btn,"下一步  ·  "+lesson.plan.NAMES[step+1],"next","cta",true,18)
+	if not head:
+		var btn=Rect2(x,r.end.y-m*9.2,w,m*8.0)
+		if step==0:
+			button("advance",btn,"开始放置栱与枋","next","cta",true,19)
+		elif lesson.finalised():
+			button("advance",btn,"查看完整侧剖图","expand","cta",true,19)
+		elif lesson.completed():
+			button("advance",btn,"下一步  ·  "+lesson.plan.NAMES[step+1],"next","cta",true,18)
 	_handle(lesson.handle,"next","隐藏")
 
 ## Height of the tray cards' smallest size. Every card is spent once the stage is
 ## complete, so they may then give up touch size to make room for the forward button.
 func _card_least() -> float:
-	return u(4.6) if lesson.completed() else u(6.2)
+	return u(4.6) if lesson.completed() else u(6.0)
 
 ## The joint close-up sits under the cards in the fourth stage, as the desk shows
 ## it in the spare tray cell. It takes what is left once the cards keep their
 ## smallest height, and yields entirely when that is less than a readable strip.
-func _study_rect(x:float,y:float,w:float,bottom:float) -> Rect2:
+func _study_rect(x:float,y:float,w:float,bottom:float,cols:int,foot:bool) -> Rect2:
 	var m=u(1.0)
-	if lesson.completed():
+	if foot:
 		bottom-=m*9.2
-	var rows=ceili(lesson.plan.groups[lesson.step].size()/2.0)
-	var spare=bottom-y-(_card_least()*rows+m*.4*(rows-1))-m*1.4
+	var rows=ceili(lesson.plan.groups[lesson.step].size()/float(cols))
+	var spare=bottom-y-(_card_least()*rows+m*.3*(rows-1))-m*1.4
 	var caption=m*3.6
 	var h=clampf(spare-caption,0.0,w*246.0/640.0)
 	if h<m*8.0:
@@ -391,17 +424,22 @@ func _handle(h:Rect2, arrow:String, caption:String) -> void:
 	text(caption,h.position.x,h.position.y+m*7.0,int(m*2.8),JADE,SERIF,h.size.x,1)
 	regions["drawer"]=_reach(h)
 
-func _grid(x:float,y:float,w:float,bottom:float) -> void:
+## The cards, `cols` abreast. Two abreast, a thumbnail beside its name, is the
+## layout; three abreast, the thumbnail over the name, is the compact tray's, too
+## short for five rows (the second stage has nine kinds of piece). Spent cards are
+## not controls, so once the stage is complete and the forward button waits at the
+## foot, they may be shorter.
+func _grid(x:float,y:float,w:float,bottom:float,cols:int) -> void:
 	var m=u(1.0)
 	var s=lesson.step
 	var order=lesson.plan.groups[s]
-	if lesson.completed():
+	if lesson.completed() and not lesson.compact:
 		# The forward button takes the foot of the tray; spent cards stay above it.
 		bottom-=m*9.2
-	var gap=m*.4
-	var rows=ceili(order.size()/2.0)
+	var gap=m*.3
+	var rows=ceili(order.size()/float(cols))
 	var ch=clampf((bottom-y-gap*(rows-1))/rows,_card_least(),m*15.0)
-	var cw=(w-gap)*.5
+	var cw=(w-gap*(cols-1))/cols
 	cards.clear()
 	for i in order.size():
 		var label=order[i]
@@ -409,7 +447,7 @@ func _grid(x:float,y:float,w:float,bottom:float) -> void:
 		var all=lesson.plan.needed(s,label,{})
 		var fit=ids.is_empty()
 		var active=label==lesson.held
-		var r=Rect2(x+(i%2)*(cw+gap),y+floori(i/2.0)*(ch+gap),cw,ch)
+		var r=Rect2(x+(i%cols)*(cw+gap),y+floori(i/float(cols))*(ch+gap),cw,ch)
 		cards.append(r)
 		var hot=not fit and r.has_point(_pointer())
 		if not fit:
@@ -417,13 +455,21 @@ func _grid(x:float,y:float,w:float,bottom:float) -> void:
 		box(r,Color("e8f1e8") if active else (Color("f3efe3") if fit else Color("fffdf6")),JADE if active else (OCHRE if hot else Color("d6c5a6")),5,m*.4 if active else maxf(1.0,m*.18))
 		var iw=minf(cw*.36,m*9.0)
 		var k=minf(iw/64.0,(ch-m*1.6)/23.0)
-		_print_piece(lesson.plan.pieces[all[0]],Vector2(r.position.x+iw*.5+m*1.2,r.get_center().y+m*.8),k)
-		_label(label,Rect2(r.position.x+iw+m*1.8,r.position.y,cw-iw-m*2.0,ch),int(m*3.3),FAINT if fit else INK,SERIF)
+		var at=Vector2(r.position.x+iw*.5+m*1.2,r.get_center().y+m*.8)
+		if cols==3:
+			# Over the name, centred. A 栱 print is 72 units wide and stands 28 high.
+			k=minf((cw-m*1.0)/72.0,(ch-m*4.4)/28.0)
+			at=Vector2(r.get_center().x,r.position.y+m*.3+14.0*k)
+		_print_piece(lesson.plan.pieces[all[0]],at,k)
+		if cols==3:
+			center(label,Rect2(r.position.x,r.end.y-m*3.8,r.size.x,m*3.4),int(m*3.3),FAINT if fit else INK,SERIF)
+		else:
+			_label(label,Rect2(r.position.x+iw+m*1.8,r.position.y,cw-iw-m*2.0,ch),int(m*3.3),FAINT if fit else INK,SERIF)
 		if fit:
 			box(r.grow(-m*.2),Color("f9f7ed",.5),Color.TRANSPARENT,5)
-			_icon("check",Vector2(r.position.x+iw*.5+m*1.2,r.get_center().y+m*.8),JADE,1.2)
+			_icon("check",at,JADE,1.2)
 		elif all.size()>1:
-			text("×"+str(ids.size()),r.position.x+m*.4,r.position.y+m*.1,int(m*2.4),JADE,SANS,iw+m*1.6,2)
+			text("×"+str(ids.size()),r.position.x+m*.4,r.position.y+m*.1,int(m*2.4),JADE,SANS,cw-m*.8 if cols==3 else iw+m*1.6,2)
 
 func _first(x:float,y:float,w:float,bottom:float) -> void:
 	var m=u(1.0)
@@ -445,7 +491,7 @@ func _finish(x:float,y:float,w:float,bottom:float) -> void:
 
 func _modal() -> void:
 	var state=lesson.dialog
-	regions.clear()
+	_forget()
 	regions["block"]=Rect2(Vector2.ZERO,size)
 	draw_rect(Rect2(Vector2.ZERO,size),Color("152823",.5))
 	var m=u(1.0)
