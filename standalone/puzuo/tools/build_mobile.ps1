@@ -63,7 +63,7 @@ param(
     [switch] $SkipTests
 )
 $ErrorActionPreference = 'Stop'
-$Version = '0.0.5'
+$Version = '0.0.6'
 $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root 'project'
 $destination = Join-Path $root 'android'
@@ -169,6 +169,13 @@ try {
         Assert-Marker $phone 'TOUCH_DONE profile=phone .* failures=0' 'touch_phone'
         $tablet = Invoke-Godot 'touch_tablet' @('--resolution', '1600x960', '--script', (Join-Path $PSScriptRoot 'touch_test.gd'), '--quit-after', '6000', '--', '--puzuo-profile=tablet', '--puzuo-dpi=152')
         Assert-Marker $tablet 'TOUCH_DONE profile=tablet .* failures=0' 'touch_tablet'
+        # The same phone window as a smaller screen measures: 57.6 mm across the short
+        # edge (a 6.67-inch phone as the app measures it), then 51.5 mm (a larger
+        # display-size setting). Both switch the phone layout to its compact tray.
+        $small = Invoke-Godot 'touch_small' @('--resolution', '1280x576', '--script', (Join-Path $PSScriptRoot 'touch_test.gd'), '--quit-after', '6000', '--', '--puzuo-profile=phone', '--puzuo-dpi=254')
+        Assert-Marker $small 'TOUCH_DONE profile=phone .* failures=0' 'touch_small'
+        $tiny = Invoke-Godot 'touch_tiny' @('--resolution', '1280x576', '--script', (Join-Path $PSScriptRoot 'touch_test.gd'), '--quit-after', '6000', '--', '--puzuo-profile=phone', '--puzuo-dpi=284')
+        Assert-Marker $tiny 'TOUCH_DONE profile=phone .* failures=0' 'touch_tiny'
     }
 
     # Signing identity goes into the presets for this export only.

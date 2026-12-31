@@ -81,15 +81,27 @@ func centre(k:String) -> Vector2:
 func anchor(id:int) -> Vector2:
 	return g.studio.project(g.plan.pieces[id].pivot)
 
+## A drop of `title` at q would snap to nothing: q is outside every ring the piece
+## still has. (slot_at() answers -1 for everything while nothing is held, so the
+## rings are measured here instead.)
+func off_slot(title:String,q:Vector2) -> bool:
+	for i in g.plan.needed(g.step,title,g.fitted):
+		if q.distance_to(anchor(i))<g._radius():
+			return false
+	return true
+
 ## A point inside the sketch well away from the model, the section window and the
 ## column labels: top right, just under the tool strip.
 func blank() -> Vector2:
 	var r=g.studio.rect
 	return Vector2(r.end.x-g.mm(5.0),r.position.y+g.mm(9.0))
 
-## One finger on empty sketch space turns the model.
+## One finger on empty sketch space turns the model. Pass the turn in millimetres:
+## a fixed pixel count is shorter than the slop (3 mm) on a small board, and the
+## finger is then read as a tap.
 func orbit(delta:Vector2) -> void:
 	var p=blank()
+	check(g.zone(p)=="board","orbit starts on empty sketch "+str(p)+" zone="+g.zone(p))
 	down(0,p)
 	await pause(1)
 	for k in range(1,7):
@@ -102,11 +114,18 @@ func orbit(delta:Vector2) -> void:
 	await pause(3)
 
 ## Two fingers: pan by shift, zoom by the ratio of the final to the initial span.
+## Both start on empty sketch: the centre is moved off any window or card that a
+## narrower board brings under a fingertip.
 func pinch(shift:Vector2,ratio:float) -> void:
-	var c=g.studio.rect.get_center()
 	var span=g.mm(30.0)
+	var c=g.studio.rect.get_center()
+	for q in [c,c+Vector2(g.mm(8),g.mm(-5)),c+Vector2(-g.mm(8),g.mm(-5)),c+Vector2(0,g.mm(-8)),c+Vector2(g.mm(8),g.mm(-8)),c+Vector2(0,g.mm(6))]:
+		if g.zone(q-Vector2(span*.5,0))=="board" and g.zone(q+Vector2(span*.5,0))=="board":
+			c=q
+			break
 	var a=c-Vector2(span*.5,0)
 	var b=c+Vector2(span*.5,0)
+	check(g.zone(a)=="board" and g.zone(b)=="board","both fingers start on empty sketch")
 	var grow=span*(ratio-1.0)*.5
 	var end_a=a+shift+Vector2(-grow,0)
 	var end_b=b+shift+Vector2(grow,0)
@@ -222,6 +241,15 @@ func layout_check(note:String) -> void:
 		var least=g.mm(6.0) if k.begins_with("item/") else g.mm(7.0)
 		var small=minf(r.size.x,r.size.y)/g.mm(1.0)
 		check(small>=least/g.mm(1.0),note+" touch size "+k+" "+str(snappedf(small,.1))+" mm")
+	# An icon and its caption stay inside the key that holds them. On a screen
+	# narrower than the strip was laid out for, "侧视" used to run into "斜视".
+	for k in g.hud.overflow:
+		check(false,note+" icon and caption spill out of "+str(k)+" "+str(g.hud.overflow[k]))
+	check(g.hud.overflow.is_empty(),note+" every key holds its icon and caption")
+	var strip=g.hud.drawn.keys().filter(func(k):return k in ["zoom_in","zoom_out","axis","oblique","camera"])
+	for a in strip.size():
+		for b in range(a+1,strip.size()):
+			check(not g.hud.drawn[strip[a]].intersects(g.hud.drawn[strip[b]]),note+" sketch keys overlap "+str(strip[a])+" "+str(strip[b]))
 	if g.step>=0:
 		check(not g.board.intersects(g.rail) and not g.board.intersects(g.handle),note+" board clear of tray")
 		check(not g.studio.rect.intersects(g.rail) and not g.studio.rect.intersects(g.handle),note+" sketch clear of tray")
@@ -547,7 +575,9 @@ func run() -> void:
 	g.action("camera")
 	check(g.studio.pan==Vector2.ZERO,"side view restored")
 	# ---- double tap on empty space restores the side view ----
-	await orbit(Vector2(50,-15))
+	# The turn is written in millimetres: a fixed 50 px is shorter than the slop
+	# (3 mm) on a small board, and the finger would be read as a tap.
+	await orbit(Vector2(g.mm(4.0),-g.mm(1.2)))
 	check(absf(g.studio.azimuth)>.2 or absf(g.studio.elevation)>.05,"rotated before reset")
 	await tap(blank_p)
 	await tap(blank_p)
@@ -556,7 +586,14 @@ func run() -> void:
 	# ---- in the side view: misses, cancel, drop outside, second finger ----
 	var before=g.history.size()
 	var wrong=Vector2((anchor(0).x+anchor(1).x)*.5,(anchor(0).y+anchor(2).y)*.5)
-	check(g.slot_at(wrong)==-1,"test point is not a slot")
+	# On a small board the 4.2 mm rings reach the midpoint between four slots, so
+	# "wrong" is the first of these points that no ring of the piece covers.
+	var r=g.studio.rect
+	for q in [wrong,Vector2(r.position.x+g.mm(6.0),r.position.y+g.mm(6.0)),Vector2(r.end.x-g.mm(6.0),r.position.y+g.mm(6.0)),blank_p]:
+		if r.has_point(q) and off_slot("泥道栱",q):
+			wrong=q
+			break
+	check(off_slot("泥道栱",wrong),"test point is not a slot")
 	await carry("泥道栱",wrong)
 	await release()
 	check(g.history.size()==before and g.warning!="" and g.held=="泥道栱","wrong place refused, piece kept")
@@ -582,7 +619,7 @@ func run() -> void:
 	check(g.history.size()==before,"two-finger gesture never fits")
 	await hit("unselect")
 	# ---- fits at a rotated view, both methods, lowest row included ----
-	await orbit(Vector2(44,18))
+	await orbit(Vector2(g.mm(3.0),g.mm(1.2)))
 	check(g.studio.elevation!=0 and g.studio.azimuth!=0,"rotated view")
 	await shot("04_rotated")
 	var b0=await place_by_drag("橑檐枋",anchor(13),"04b_dragging")
@@ -636,7 +673,7 @@ func run() -> void:
 	check(g.step==2,"stage three")
 	layout_check("dou")
 	await shot("08_stage3")
-	await orbit(Vector2(52,-14))
+	await orbit(Vector2(g.mm(3.4),-g.mm(1.0)))
 	await finish_stage()
 	check(not g.finalised(),"no thick line yet")
 	await cards_check("dou done")
@@ -647,7 +684,7 @@ func run() -> void:
 	await cards_check("ang")
 	await shot("08b_stage4")
 	await study_check()
-	await orbit(Vector2(-30,22))
+	await orbit(Vector2(-g.mm(3.0),g.mm(1.3)))
 	await finish_stage()
 	check(g.study.current==g.plan.pieces[g.inspect].kind,"joint follows the fitted piece")
 	await cards_check("ang done")
@@ -656,7 +693,7 @@ func run() -> void:
 	check(g.step==4 and g.study.current=="","stage five")
 	layout_check("cap")
 	await shot("09_stage5")
-	await orbit(Vector2(20,-8))
+	await orbit(Vector2(g.mm(3.0),-g.mm(1.2)))
 	var h=g.history.size()
 	await carry("盖斗板",anchor(13))
 	await release()

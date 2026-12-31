@@ -174,11 +174,13 @@ $p = 'C:/path/to/standalone/puzuo'          # --script 需要绝对路径，相�
 & $godot --path "$p/project" --resolution 1280x576  --script "$p/tools/touch_test.gd" --quit-after 6000 -- --puzuo-profile=phone  --puzuo-dpi=236
 & $godot --path "$p/project" --resolution 1600x960  --script "$p/tools/touch_test.gd" --quit-after 6000 -- --puzuo-profile=tablet --puzuo-dpi=152
 & $godot --path "$p/project" --resolution 1440x648  --script "$p/tools/touch_test.gd" --quit-after 6000 -- --puzuo-profile=phone  --puzuo-dpi=236
+& $godot --path "$p/project" --resolution 1280x576  --script "$p/tools/touch_test.gd" --quit-after 6000 -- --puzuo-profile=phone  --puzuo-dpi=254   # 小屏，短边约 57.6 mm
+& $godot --path "$p/project" --resolution 1280x576  --script "$p/tools/touch_test.gd" --quit-after 6000 -- --puzuo-profile=phone  --puzuo-dpi=284   # 更小，短边约 51.5 mm
 ```
 
 退出码非 0 表示有失败项，失败项同时以 `CHECK FAILED:` 输出。设置环境变量 `PUZUO_QA_DIR` 与 `PUZUO_QA_TAG` 可让触摸测试把截图存到指定目录，再用 `tools/docs_shots.ps1 -From <目录>` 转成文档图片。
 
-`tools/build_mobile.ps1` 会按顺序运行前三套测试，再导出安装包。模拟器测试：
+`tools/build_mobile.ps1` 会按顺序运行以上五套触摸与鼠标测试（后两套小屏档自 2026-12-31 起加入），再导出安装包。模拟器测试：
 
 ```powershell
 ./tools/emulator_test.ps1 -Godot $godot                     # 手机与平板两种规格
@@ -252,3 +254,70 @@ $p = 'C:/path/to/standalone/puzuo'          # --script 需要绝对路径，相�
 | `MoltenVK.xcframework/ios-arm64_x86_64-simulator/libMoltenVK.a` | `x86_64` + `arm64` |
 
 `libgodot.a` 与 `libaccesskit.a` 的模拟器切片架构交集为空，导致链接阶段报 `Undefined symbols for architecture x86_64: _accesskit_*`。真机 `ios-arm64` 切片三者均为 `arm64`，因此真机包编译完全正常。
+
+---
+
+## 机型适配修订（2026-12-31）
+
+针对 vivo S20 Pro 真机反馈的“图标串行”。根因、处理与仍然存在的限制见 [known-issues.md](known-issues.md#6-屏幕比设计更小时的版面紧凑版面来自-vivo-s20-pro-的真机反馈)，这里记录测试。
+
+### 先说清楚测了什么、没测什么
+
+| 类别 | 状态 | 说明 |
+| --- | --- | --- |
+| 实机测试 | **未做** | 用户的 vivo S20 Pro 只运行过 v0.0.4，并提供两张截图作为缺陷证据。修复后的版本没有在任何真机上运行过。 |
+| 模拟器测试 | **已做** | 与 v0.0.4 相同的两台模拟器复测，见下。两台模拟器的规格（短边约 65 mm 与 127 mm）都在完整版面一档，不会触发紧凑版面；紧凑版面只有桌面合成事件测试覆盖。 |
+| 自动化测试（合成事件） | **已做，全部通过** | 原有四套，加上新增的小屏两档，共六套。 |
+| 运行截图 | **已做** | `small_*`（短边约 57.6 mm，与 vivo S20 Pro 上量到的尺寸一致）与 `tiny_*`（约 51.5 mm）是桌面窗口按这两种尺寸与密度模拟出的运行画面；`phone_*`、`phoneL_*`、`tablet_*` 按修订后的版面重拍。**都不是实机截图**。 |
+
+### 先证明测试能看见问题
+
+`paper.button()` 现在会把“图标与文字放不下”的控件记入 `overflow`，触摸测试在每个版面状态下检查它为空，并检查工具条的键两两不相交。把这一测量加进代码、**版面尚未改动**时跑新增的两档：
+
+| 配置 | 短边 | 结果 |
+| --- | --- | --- |
+| 1280×576，254 dpi | 约 57.6 mm | `checks=1454 failures=31`：工具条“侧视”“斜视”溢出（每个版面状态各记一次）、首页“开始绘图”出屏、“压槽枋”卡片伸出抽屉、完成后卡片压到“下一步”，另有 4 项由测试脚本自身的几何假设引起（见下节）。 |
+| 1280×576，284 dpi | 约 51.5 mm | `checks=1470 failures=65`：上述各项加上测试脚本几何假设引起的连锁失败。 |
+
+版面修好后两档全过，原有的四套也都通过。
+
+### 结果
+
+| 测试 | 布局 | 窗口 / 模拟密度 | 结果 |
+| --- | --- | --- | --- |
+| `tools/input_test.gd` 鼠标键盘回归 | Windows 桌面 | 1280×800 | `QA_END count=3391 failed=0`；`MOUSE_DONE checks=931 failures=0`；`JOINTS_OK study=5 pick_points=7 placement_actions=48`；`ANGLE_CASES 12 FIT_EVENTS 588` |
+| `tools/touch_test.gd` 触摸专项 | 手机 | 1280×576，强制 236 dpi，短边约 62 mm | `TOUCH_DONE profile=phone fits=46 checks=1455 failures=0`；`STROKE_INK mean=1.75 line=1.8 limit=2.15` |
+| `tools/touch_test.gd` 触摸专项 | 平板 | 1600×960，强制 152 dpi，短边约 160 mm | `TOUCH_DONE profile=tablet fits=46 checks=1352 failures=0`；`STROKE_INK mean=1.3 line=1.15 limit=1.5` |
+| `tools/touch_test.gd` 触摸专项 | 大屏手机（20:9） | 1440×648，强制 236 dpi | `TOUCH_DONE profile=phone fits=46 checks=1466 failures=0`；`STROKE_INK mean=1.8 line=1.8 limit=2.15` |
+| `tools/touch_test.gd` 触摸专项 | 小屏手机（新增） | 1280×576，强制 254 dpi，短边约 57.6 mm | `TOUCH_DONE profile=phone fits=46 checks=1455 failures=0`；`STROKE_INK mean=1.9 line=1.95 limit=2.35` |
+| `tools/touch_test.gd` 触摸专项 | 更小屏（新增） | 1280×576，强制 284 dpi，短边约 51.5 mm | `TOUCH_DONE profile=phone fits=46 checks=1448 failures=0`；`STROKE_INK mean=2.15 line=2.2 limit=2.6` |
+| 文案缺字审计（含在触摸测试内） | 全部 | — | `TEXT_AUDIT missing=0` |
+
+与 v0.0.4 相比，手机 1345 → 1455、平板 1255 → 1352、大屏手机 1345 → 1466，多出的检查就是上面说的两项。Windows 鼠标回归的四项计数与 v0.0.3、v0.0.4 完全一致，桌面与平板版面的结构没有变化（抽屉标题区收紧 1.3 mm、卡片最小高度 6.2 → 6.0 mm 是两处与尺寸无关的小改动）。
+
+模拟器复测 `EMULATOR profiles=2 checks=87 failures=0 retries=0`，手机规格 15 步、平板规格 12 步，与 v0.0.4 那一轮完全相同；按住「操作」时的色差也相同（12.3 / 13.3）。模拟器包从修订后的版面导出，但导出发生在版本号改为 0.0.6 之前，所以 `emulator_*` 截图首页仍显示 v0.0.5。
+
+### 测试脚本自身的四处修正
+
+新增的两档暴露出测试脚本里按 62 mm 以上屏幕写死的几何假设，在更小的画板上会误报。四处都改在 `tools/touch_test.gd`，都不是产品缺陷：
+
+1. 双指手势的两指起点取画板正中、相距 30 mm。画板 65 mm 宽时左指正好落在左下角的侧剖图小窗上，手势被当成拖小窗；76 mm 宽时它距小窗只有 0.4 mm，此前通过纯属侥幸。现在先确认两指都落在空白画板上，否则换中心点。
+2. 旋转模型的拖动用固定像素（50、44、30、20 px）。3 mm 的判定死区在 51.5 mm 档是 52 px，50 px 的拖动被当成点按。改为按毫米给。
+3. “放错位置应拒绝”取四个落位点的中点。小画板上 4.2 mm 的落位圈够得到中点，松手吸附到了最近的空位。改为取第一个不在该构件任何落位圈内的点。
+4. `slot_at()` 在没有选中构件时对任何点都返回 -1，原来的“测试点不是落位点”断言因此恒真。改为直接量到各落位圈的距离。
+
+### 供真机验证的安装包
+
+| 文件 | 校验 |
+| --- | --- |
+| `android/Yingzao-Puzuo-v0.0.6-arm-release.apk` | 53,468,972 字节（51.0 MB）。`versionCode=6`，`versionName=0.0.6`，包名 `com.yangshenlong.yingzao.puzuo`，minSdk 24，targetSdk 36，arm64-v8a 与 armeabi-v7a。Godot 调试证书签名（`CN=Android Debug`），`apksigner verify` 通过。SHA256 `2e3e70a9734ef4076e765a14d9d58ec50bc7ae8798c47754a40c9b4a92f5a1c3`。 |
+
+用 `tools/build_mobile.ps1 -SkipTests` 构建，构建前后六套测试都在同一份源码上跑过（上表的数字）。它只为在 vivo S20 Pro 上验证这次修订而建，**没有在任何设备上运行过**，也没有发布。Windows 可执行文件与 iOS 包没有重建：桌面与平板版面的结构没有变化（`desk.gd` 只是改用了 `_forget()`）。
+
+### 仍然没有数据
+
+修复后在 vivo S20 Pro 或任何真机上的效果；系统“显示大小”各档下应用实际量到的尺寸；其他厂商系统；iOS。桌面模拟的 57.6 mm 是从截图反推的近似值，不是在那台手机上量到的——它之所以可信，是因为按这个尺寸跑出来的画面与真机截图的溢出位置一致。
+
+### 截图
+
+`screenshots/` 新增 `small_*` 19 张（与 `phone_*` 同样的时刻）和 `tiny_*` 6 张（首页、第二步抽屉、第二步完成、第四步、榫卯局部所在步、完成态）；`phone_*`、`phoneL_*`、`tablet_*`、`emulator_*` 按修订后的版面重拍。

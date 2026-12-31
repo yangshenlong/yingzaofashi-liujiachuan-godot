@@ -1,4 +1,4 @@
-# 构建说明（v0.0.5）
+# 构建说明（v0.0.6）
 
 三个终端共用 `project/` 下的同一套源码，由 `export_presets.cfg` 里的四个导出预设分别产出：Windows Desktop、Android APK、Android AAB、iOS。
 
@@ -23,7 +23,7 @@
 ./tools/build.ps1 -Godot 'C:/Godot/Godot_v4.8-stable_win64_console.exe'
 ```
 
-导入项目 → 运行鼠标与键盘回归 → 导出到 `windows/Yingzao-Puzuo-v0.0.4-Windows-x64.exe`，并校验文件版本 `0.0.4.0`。`-SkipInputTest` 跳过回归，`-Template` 指定自定义导出模板。
+导入项目 → 运行鼠标与键盘回归 → 导出到 `windows/Yingzao-Puzuo-v0.0.6-Windows-x64.exe`，并校验文件版本 `0.0.6.0`。`-SkipInputTest` 跳过回归，`-Template` 指定自定义导出模板。
 
 ## Android
 
@@ -48,7 +48,7 @@
 | `-Mirror` | 供 GitHub 与 Google 不通畅的网络使用，见下文 [AAB](#aab) |
 | `-SkipTests` | 跳过测试，不建议 |
 
-产物在 `android/`：`Yingzao-Puzuo-v0.0.4-arm-debug.apk`、`Yingzao-Puzuo-v0.0.4-arm-release.apk`、`Yingzao-Puzuo-v0.0.4-release.aab`。脚本会打开每个包，核对两种 ABI 的引擎库、榫卯数据、脚本和工程文件都在里面，最后输出每个文件的 SHA256。
+产物在 `android/`：`Yingzao-Puzuo-v0.0.6-arm-debug.apk`、`Yingzao-Puzuo-v0.0.6-arm-release.apk`、`Yingzao-Puzuo-v0.0.6-release.aab`。脚本会打开每个包，核对两种 ABI 的引擎库、榫卯数据、脚本和工程文件都在里面，最后输出每个文件的 SHA256。
 
 ### 签名
 

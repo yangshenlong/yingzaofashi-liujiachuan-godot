@@ -1,10 +1,12 @@
 # 宋式补间铺作 · 三维绘图单关
 
-[下载 v0.0.5 iOS 未签名安装包（侧载）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.5/Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa)　·　[下载 v0.0.4 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-Windows-x64.exe)　·　[下载 v0.0.4 Android 版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.4/Yingzao-Puzuo-v0.0.4-arm-release.apk)　·　[发行说明（v0.0.4）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.4)　·　[历史版本 v0.0.3（Windows x64）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)
+[下载 v0.0.6 Windows x64 单文件版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.6/Yingzao-Puzuo-v0.0.6-Windows-x64.exe)　·　[下载 v0.0.6 Android 版](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.6/Yingzao-Puzuo-v0.0.6-arm-release.apk)　·　[下载 v0.0.5 iOS 未签名安装包（侧载）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/download/v0.0.5/Yingzao-Puzuo-v0.0.5-iOS-arm64-unsigned.ipa)　·　[发行说明（v0.0.6）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.6)　·　[历史版本 v0.0.3（Windows x64）](https://github.com/yangshenlong/yingzaofashi-liujiachuan-godot/releases/tag/v0.0.3)
 
 双击可执行文件后，点「开始绘图」。本版只开放一个练习，全程离线。所有构件、文字和画面都已嵌入文件。进度只在当前窗口保留，返回首页或退出会清空。
 
-v0.0.5 是**预发布**版本：在 v0.0.4（Windows x64 与 Android）的基础上补齐了 macOS Xcode 27.3 编译、1024×1024 不透明 iOS 图标、合规清单与未签名 `arm64` 真机 `.ipa` 安装包（教学内容与 v0.0.4 完全一致）。由于 iOS 系统强制要求代码签名，下载 `.ipa` 后需使用 **AltStore / SideStore / Sideloadly**（配合自己的免费 Apple ID 重签，7 天有效）或受支持版本上的 **TrollStore** 侧载安装；**iOS 尚未在真机或模拟器上运行过**，测过什么、没测过什么见[测试报告](docs/test-report.md)。安装包、操作方式、构建与测试见下文「移动端」。
+v0.0.6 是**预发布**版本：修正手机版面在小屏上的三处溢出。反馈来自一台 vivo S20 Pro 的真机截图——应用在该机上量到的屏幕只有约 134×60 mm，画板工具条的「侧视」「斜视」串在一起，首页「开始绘图」被屏幕下缘裁掉，抽屉卡片伸出抽屉。现在工具条的键按内容定宽，首页随屏幕缩放，屏幕短边不足约 61 mm 时启用紧凑版面（三列卡片，「下一步」移到抽屉标题行）。教学内容与 v0.0.4 完全一致，Windows 与平板版面的结构不变。**修正后的版本尚未在真机上运行过**，测过什么、没测过什么见[测试报告](docs/test-report.md)，紧凑版面下仍有的限制见[已知问题](docs/known-issues.md)。
+
+v0.0.5 只比 v0.0.4 多了 iOS：macOS Xcode 27.3 编译、1024×1024 不透明 iOS 图标、合规清单与未签名 `arm64` 真机 `.ipa` 安装包。由于 iOS 系统强制要求代码签名，下载 `.ipa` 后需使用 **AltStore / SideStore / Sideloadly**（配合自己的免费 Apple ID 重签，7 天有效）或受支持版本上的 **TrollStore** 侧载安装；**iOS 尚未在真机或模拟器上运行过**。v0.0.6 的安装包只有 Windows 与 Android；iOS 包要在 macOS 上重建才会包含这次修正。安装包、操作方式、构建与测试见下文「移动端」。
 
 ## 五步成图
 

@@ -48,7 +48,7 @@ param(
     [switch] $SkipBuild
 )
 $ErrorActionPreference = 'Stop'
-$Version = '0.0.4'
+$Version = '0.0.6'
 $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root 'project'
 $work = Join-Path $root 'build\emulator'
