@@ -306,13 +306,16 @@ $p = 'C:/path/to/standalone/puzuo'          # --script 需要绝对路径，相�
 3. “放错位置应拒绝”取四个落位点的中点。小画板上 4.2 mm 的落位圈够得到中点，松手吸附到了最近的空位。改为取第一个不在该构件任何落位圈内的点。
 4. `slot_at()` 在没有选中构件时对任何点都返回 -1，原来的“测试点不是落位点”断言因此恒真。改为直接量到各落位圈的距离。
 
-### 供真机验证的安装包
+### 发布记录
+
+PR #2（`fix/small-screen-layout`）合并为 `9daeec2`；PR #3 只补了导出预设里的 Windows / iOS 版本字符串，合并为 `881bd58`；标签 `v0.0.6` 打在 `881bd58`。两个安装包都以预发布公开，`make_latest=false`，“最新正式版”仍是 v0.0.3；iOS 仍是 v0.0.5。
 
 | 文件 | 校验 |
 | --- | --- |
-| `android/Yingzao-Puzuo-v0.0.6-arm-release.apk` | 53,468,972 字节（51.0 MB）。`versionCode=6`，`versionName=0.0.6`，包名 `com.yangshenlong.yingzao.puzuo`，minSdk 24，targetSdk 36，arm64-v8a 与 armeabi-v7a。Godot 调试证书签名（`CN=Android Debug`），`apksigner verify` 通过。SHA256 `2e3e70a9734ef4076e765a14d9d58ec50bc7ae8798c47754a40c9b4a92f5a1c3`。 |
+| `windows/Yingzao-Puzuo-v0.0.6-Windows-x64.exe` | 106,608,712 字节。文件版本 `0.0.6.0`。构建自 `881bd58`，构建时跑了鼠标回归（四项计数与上表相同）。SHA256 `bee5e63292c1f294b0bd2d68548e586b3804822566c317c39e752a5a85ccb202`。 |
+| `android/Yingzao-Puzuo-v0.0.6-arm-release.apk` | 53,468,972 字节。`versionCode=6`，`versionName=0.0.6`，包名 `com.yangshenlong.yingzao.puzuo`，minSdk 24，targetSdk 36，arm64-v8a 与 armeabi-v7a。Godot 调试证书签名（`CN=Android Debug`），`apksigner verify` 通过。构建自 `9daeec2`，构建时跑了 `build_mobile.ps1` 的全部五套测试（手机 1455/0、平板 1352/0、小屏 1455/0、更小 1448/0，鼠标回归 3391/0）；`881bd58` 只改了预设里的字符串，Android 段与 `9daeec2` 相同。SHA256 `07e913a8b7348a3049fc4618b573368b7a027bc2ce40833b67b69283da40c610`。 |
 
-用 `tools/build_mobile.ps1 -SkipTests` 构建，构建前后六套测试都在同一份源码上跑过（上表的数字）。它只为在 vivo S20 Pro 上验证这次修订而建，**没有在任何设备上运行过**，也没有发布。Windows 可执行文件与 iOS 包没有重建：桌面与平板版面的结构没有变化（`desk.gd` 只是改用了 `_forget()`）。
+**这两个包都没有在任何设备上运行过。** AAB 与 iOS 包没有重建；Windows 可执行文件的版面与行为和 v0.0.4 相同（`desk.gd` 只是改用了 `_forget()`），只有版本号变了。
 
 ### 仍然没有数据
 
